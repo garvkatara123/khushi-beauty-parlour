@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Khushi Beauty Parlour</title>
+    <link rel="Short-cut icon" href="images/logo.png" type="image/logo">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dmuy/MDTimePicker@v1.0.2/mdtimepicker.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/dmuy/MDTimePicker@v1.0.2/mdtimepicker.js"></script>
+    <style>
+        :root { --pink: #ff4d7d; --dark: #1a1a1a; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1500') center/cover no-repeat fixed;
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .booking-card {
+    background: rgb(254 254 254 / 67%);
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    
+    width: 70%;
+}
+        .form-header { text-align: center; margin-bottom: 30px; }
+        .form-header h2 { font-family: 'Playfair Display', serif; color: var(--dark); font-weight: 700; }
+        .form-header div { width: 50px; height: 3px; background: var(--pink); margin: 10px auto; }
+        .form-control { border-radius: 8px; padding: 12px; margin-bottom: 5px; border: 1px solid #ddd; }
+        .label-text { font-weight: 600; font-size: 0.9rem; color: #2a0808; margin-bottom: 5px; display: block; }
+        
+        /* Promo Section Custom Styling */
+        .promo-group { display: flex; gap: 0; filter: drop-shadow(0 4px 10px rgba(255, 77, 125, 0.1)); }
+        .promo-group .form-control { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; text-transform: uppercase; font-weight: 600; }
+        .btn-outline-pink { border: 2px solid var(--pink) !important; color: var(--pink); font-weight: 700; border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
+        .btn-outline-pink:hover { background: var(--pink) !important; color: white !important; }
+        .btn-applied { background: #28a745 !important; border-color: #28a745 !important; color: white !important; cursor: not-allowed; }
+        
+        #promoMessage { font-size: 0.85rem; font-weight: 600; margin-top: 8px; display: none; padding: 5px 10px; border-radius: 5px; }
+        .success-msg { display: block !important; color: #155724; background: #d4edda; border: 1px solid #c3e6cb; animation: slideDown 0.4s ease; }
+        .error-msg { display: block !important; color: #721c24; background: #f8d7da; border: 1px solid #f5c6cb; }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Swipe Button */
+        .swipe-container {
+            width: 100%; height: 60px; background: #f0f0f0; border-radius: 30px;
+            position: relative; margin-top: 25px; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .swipe-bg { position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: #28a745; transition: 0.1s; }
+        .swipe-text { position: relative; z-index: 1; font-weight: 600; color: #888; user-select: none; }
+        .swipe-handle {
+            width: 52px; height: 52px; background: var(--pink); border-radius: 50%;
+            position: absolute; left: 4px; display: flex; align-items: center;
+            justify-content: center; color: white; cursor: pointer; z-index: 2;
+        }
+        .back-link { text-align: center; margin-top: 20px; }
+        .back-link a { color: var(--pink); text-decoration: none; font-weight: 600; }
+        /* --- Desktop & Tablet (Laptop view) --- */
+        @media (min-width: 768px) {
+            .booking-card { 
+                padding: 40px; 
+                width: 70% !important; /* Laptop par card 70% rahega */
+                max-width: 850px;       /* Zyada khiche na isliye max-width */
+            }
+            .swipe-container { height: 55px; }
+            .swipe-handle { width: 45px; height: 45px; }
+        }
+
+        /* --- Mobile View (Phone view) --- */
+        @media (max-width: 767px) {
+            .booking-card { 
+                padding: 20px 15px; 
+                width: 95% !important; /* Mobile par width 95% taaki space bache */
+                margin: 10px auto;
+            }
+            .form-header h2 { font-size: 1.5rem; }
+            .swipe-container { height: 60px; }
+            .swipe-handle { width: 52px; height: 52px; }
+        }
+        .swipe-container {
+            touch-action: none; /* Mobile scroll ko is element par band karega */
+            -webkit-user-select: none; 
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="booking-card">
+    <div class="form-header">
+        <h2>Book Your Slot</h2>
+        <div></div>
+        <p class="text-muted small">Fill details & swipe to send WhatsApp booking</p>
+    </div>
+
+    <form id="bookingForm">
+        <div class="row">
+            <div class="col-12 mb-3">
+                <label class="label-text">Full Name</label>
+                <input type="text" id="custName" class="form-control" placeholder="Enter your name" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="label-text">Phone Number</label>
+                <input type="tel" id="custPhone" class="form-control" maxlength="10" placeholder="10 Digit Number" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="label-text">Services <a href="services.html" class="small">(Choose)</a></label>
+                <input type="text" id="custService" class="form-control" placeholder="Selected Services" required>
+            </div>
+
+            <div class="col-6 mb-3">
+                <label class="label-text">Select Date</label>
+                <input type="date" id="custDate" class="form-control" required>
+            </div>
+
+            <div class="col-6 mb-3">
+                <label class="label-text">Select Time</label>
+                <input type="text" id="custTime" class="form-control" placeholder="10:30 AM" readonly required>
+            </div>
+            <div class="col-12 mb-3">
+                <label class="label-text">Special Note (Optional)</label>
+                <textarea id="custNote" class="form-control" rows="2" placeholder="Any special requests?"></textarea>
+            </div>
+
+            <div class="col-12 mb-3">
+                <label class="label-text">Apply Promo Code (Optional)</label>
+                <div class="input-group promo-group">
+                    <input type="text" id="promoCode" class="form-control" placeholder="Enter code">
+                    <button class="btn btn-outline-pink" type="button" id="applyBtn">Apply</button>
+                </div>
+                <div id="promoMessage"></div>
+            </div>
+        </div>
+
+        <div class="swipe-container" id="swipeContainer">
+            <div class="swipe-bg"></div>
+            <div class="swipe-text">Swipe to Book ✨</div>
+            <div class="swipe-handle" id="swipeHandle">→</div>
+        </div>
+    </form>
+
+    <div class="back-link">
+        <a href="index.html">← Back to Home</a>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function(){
+    // 1. Clock Initialize karna
+    $('#custTime').mdtimepicker({ 
+        format: 'hh:mm tt', // 12-hour format with AM/PM
+        theme: 'red',       // Aapki pink/red theme se match karega
+        hourPadding: true
+    }).on('timechanged', function(e){
+        // 2. Data save logic (session storage)
+        const currentData = JSON.parse(sessionStorage.getItem('tempBookingData') || '{}');
+        currentData.time = e.value;
+        sessionStorage.setItem('tempBookingData', JSON.stringify(currentData));
+    });
+
+    // 3. Restore Function update
+    restoreFormData();
+});
+
+function restoreFormData() {
+    const savedData = sessionStorage.getItem('tempBookingData');
+    if (savedData) {
+        const data = JSON.parse(savedData);
+        document.getElementById('custName').value = data.name || "";
+        document.getElementById('custPhone').value = data.phone || "";
+        document.getElementById('custDate').value = data.date || "";
+        
+        // Purana time wapas dikhane ke liye
+        if(data.time) {
+            $('#custTime').val(data.time).mdtimepicker('setValue', data.time);
+        }
+        
+        document.getElementById('custNote').value = data.note || "";
+    }
+    
+    const storedServices = localStorage.getItem('selectedServices');
+    if (storedServices) {
+        const services = JSON.parse(storedServices);
+        document.getElementById('custService').value = services.join(", ");
+    }
+}
+    // Aapka purana restoreFormData update karein
+    function restoreFormData() {
+        const savedData = sessionStorage.getItem('tempBookingData');
+        if (savedData) {
+            const data = JSON.parse(savedData);
+            document.getElementById('custName').value = data.name || "";
+            document.getElementById('custPhone').value = data.phone || "";
+            document.getElementById('custDate').value = data.date || "";
+            
+            // Time set karne ke liye Flatpickr ka use karein
+            if(data.time) {
+                timePicker.setDate(data.time);
+            }
+            
+            document.getElementById('custNote').value = data.note || "";
+        }
+        
+        const storedServices = localStorage.getItem('selectedServices');
+        if (storedServices) {
+            const services = JSON.parse(storedServices);
+            document.getElementById('custService').value = services.join(", ");
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', restoreFormData);
+
+    let appliedDiscount = "NONE";
+
+    // --- 1. FORM DATA AUTO-SAVE LOGIC (NEW) ---
+    // Jab user "Choose" link par click kare, tab data save hoga
+    document.querySelector('a[href="services.html"]').addEventListener('click', function() {
+        const formData = {
+            name: document.getElementById('custName').value,
+            phone: document.getElementById('custPhone').value,
+            date: document.getElementById('custDate').value,
+            time: document.getElementById('custTime').value,
+            note: document.getElementById('custNote').value
+        };
+        sessionStorage.setItem('tempBookingData', JSON.stringify(formData));
+    });
+
+    // Page load hote hi data wapas bharne ka function
+    function restoreFormData() {
+        const savedData = sessionStorage.getItem('tempBookingData');
+        if (savedData) {
+            const data = JSON.parse(savedData);
+            document.getElementById('custName').value = data.name || "";
+            document.getElementById('custPhone').value = data.phone || "";
+            document.getElementById('custDate').value = data.date || "";
+            document.getElementById('custTime').value = data.time || "";
+            document.getElementById('custNote').value = data.note || "";
+        }
+        
+        // Selected services ko localStorage se uthana (Jo pehle se tha)
+        const storedServices = localStorage.getItem('selectedServices');
+        if (storedServices) {
+            const services = JSON.parse(storedServices);
+            document.getElementById('custService').value = services.join(", ");
+        }
+    }
+
+    // DOMContentLoaded par restore function call karein
+    document.addEventListener('DOMContentLoaded', restoreFormData);
+
+    // --- 2. Promo Code Logic ---
+    document.getElementById('applyBtn').addEventListener('click', function() {
+        const codeInput = document.getElementById('promoCode');
+        const msg = document.getElementById('promoMessage');
+        const code = codeInput.value.trim().toUpperCase();
+
+        if (code === "GLOW10") {
+            appliedDiscount = "GLOW10 (10% OFF)";
+            msg.innerHTML = "✅ Code Applied! 10% discount added.";
+            msg.className = "success-msg";
+            this.innerHTML = "Applied";
+            this.classList.add('btn-applied');
+            this.disabled = true;
+            this.disabled = true;
+            codeInput.disabled = true;
+        } else if (code === "") {
+            msg.innerHTML = "Please enter a code.";
+            msg.className = "error-msg";
+            msg.style.display = "block";
+        } else {
+            msg.innerHTML = "❌ Invalid code. Try again.";
+            msg.className = "error-msg";
+            msg.style.display = "block";
+        }
+    });
+
+// --- 3. Optimized Swipe Logic (Mobile & Desktop) ---
+// --- Optimized Swipe Logic (Fixed for Mobile) ---
+const handle = document.getElementById('swipeHandle');
+const container = document.getElementById('swipeContainer');
+const bg = document.querySelector('.swipe-bg');
+const text = document.querySelector('.swipe-text');
+const form = document.getElementById('bookingForm');
+
+let isDragging = false;
+let startX = 0;
+let maxSlide = 0;
+
+// Helper function to get X position
+const getEventX = (e) => {
+    return e.touches ? e.touches[0].clientX : e.clientX;
+};
+
+function startDrag(e) {
+    isDragging = true;
+    startX = getEventX(e) - (parseInt(handle.style.left) || 4);
+    maxSlide = container.offsetWidth - handle.offsetWidth - 8;
+    
+    handle.style.transition = "none";
+    bg.style.transition = "none";
+}
+
+function drag(e) {
+    if (!isDragging) return;
+
+    // Mobile scroll ko block karne ke liye (important)
+    if (e.cancelable) e.preventDefault();
+
+    let currentX = getEventX(e);
+    let moveX = currentX - startX;
+
+    if (moveX < 4) moveX = 4;
+    if (moveX > maxSlide + 4) moveX = maxSlide + 4;
+
+    handle.style.left = moveX + 'px';
+    bg.style.width = (moveX + handle.offsetWidth / 2) + 'px';
+    text.style.opacity = 1 - (moveX / maxSlide);
+}
+
+function endDrag() {
+    if (!isDragging) return;
+    isDragging = false;
+
+    let currentLeft = parseInt(handle.style.left) || 4;
+    maxSlide = container.offsetWidth - handle.offsetWidth - 8;
+
+    // 85% swipe par trigger hoga
+    if (currentLeft >= maxSlide * 0.85) {
+        handle.style.transition = "all 0.2s ease";
+        bg.style.transition = "all 0.2s ease";
+        
+        handle.style.left = (maxSlide + 4) + 'px';
+        bg.style.width = '100%';
+        text.innerText = "Opening WhatsApp...";
+        
+        setTimeout(() => {
+            if(form.checkValidity()) {
+                sendToWhatsapp();
+            } else {
+                alert("Please fill all required fields first!");
+                resetSwipe();
+            }
+        }, 300);
+    } else {
+        handle.style.transition = "all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+        bg.style.transition = "all 0.3s ease";
+        resetSwipe();
+    }
+}
+
+// Event Listeners for Touch (Mobile)
+handle.addEventListener('touchstart', startDrag, { passive: false });
+window.addEventListener('touchmove', drag, { passive: false });
+window.addEventListener('touchend', endDrag);
+
+// Event Listeners for Mouse (Desktop)
+handle.addEventListener('mousedown', startDrag);
+window.addEventListener('mousemove', drag);
+window.addEventListener('mouseup', endDrag);
+
+function resetSwipe() {
+    handle.style.left = '4px';
+    bg.style.width = '0%';
+    text.style.opacity = 1;
+    text.innerText = "Swipe to Book ✨";
+    text.style.color = "#888";
+}
+
+    // --- 4. WhatsApp Redirect Function ---
+    function sendToWhatsapp() {
+        const name = document.getElementById('custName').value;
+        const phone = document.getElementById('custPhone').value;
+        const service = document.getElementById('custService').value;
+        const date = document.getElementById('custDate').value;
+        const time = document.getElementById('custTime').value;
+        const note = document.getElementById('custNote').value || "None";
+
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxjSZ4ES0PLYKLVoVT8CR75sWql_Txvb22WgkVt3tl3dt0eNhISf6jnBO-uXHCTVeMF8g/exec';
+        fetch(scriptURL, {
+        method: 'POST',
+        body: JSON.stringify({
+            "name": name,
+            "phone": phone,
+            "service": service,
+            "date": date,
+            "time": time,
+            "note": note,
+            "offer": appliedDiscount
+        })
+    })
+    .then(response => console.log('Data Saved to Sheet!'))
+    .catch(error => console.error('Error!', error.message));
+
+        const waNumber = "919410448040";
+        
+        let offerSection = "";
+        if(appliedDiscount !== "NONE") {
+            offerSection = `%0A🎁 *OFFER APPLIED:* ${appliedDiscount}`;
+        }
+
+        const message = `*✨ NEW APPOINTMENT ✨*%0A` +
+                        `--------------------------%0A` +
+                        `*👤 Name:* ${name}%0A` +
+                        `*📞 Phone:* ${phone}%0A` +
+                        `*💅 Service:* ${service}%0A` +
+                        `*📅 Date:* ${date}%0A` +
+                        `*⏰ Time:* ${time}%0A` +
+                        `*📝 Note:* ${note}` + 
+                        offerSection + `%0A` +
+                        `--------------------------`;
+
+        window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
+        
+        // Form submit hone ke baad storage clear kar dein
+        sessionStorage.removeItem('tempBookingData');
+        localStorage.removeItem('selectedServices');
+        
+        resetSwipe();
+    }
+    const bookingScriptURL = 'https://script.google.com/macros/s/AKfycbw6CsAUJeH1J02dnP8WlIIjDEcQcexEIKj8JqDY99jQJZfzgGP__VfgKuDXkwwTOoOclw/exec';
+
+    // Form submit hone par fetch request bhejein
+    fetch(bookingScriptURL, { 
+        method: 'POST', 
+        body: JSON.stringify(formData) 
+    })
+
+</script>
+
+</body>
+</html>

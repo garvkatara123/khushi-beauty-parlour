@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Khushi Beauty Parlour</title>
+    <link rel="Short-cut icon" href="images/logo.png" type="image/logo">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <style>
+        /* --- Root Variables --- */
+:root {
+    --pink: #ff4d7d;
+    --dark-pink: #c82356;
+    --light-pink: #fffafa;
+    --glass: rgba(255, 255, 255, 0.85);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* --- Global Styles --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    color: #333;
+}
+
+.py-100 {
+    padding: 100px 0;
+}
+
+.bg-light-pink {
+    background-color: var(--light-pink);
+}
+
+/* --- Responsive Typography --- */
+h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 1.1;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-family: 'Playfair Display', serif;
+}
+
+h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+/* --- Navbar Section --- */
+.custom-nav {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    transition: var(--transition);
+    padding: 12px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-icon {
+    color: white;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: 900;
+    margin-right: 12px;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #f15c5c;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.logo-text-wrapper small {
+    display: block;
+    font-size: 9px;
+    text-transform: uppercase;
+    color: var(--pink);
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.main-info-list {
+    list-style: none;
+    padding: 0 15px;
+}
+
+.main-info-list a i {
+    color: #000000 !important; /* Blue ki jagah black karne ke liye */
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+/* Jab mouse icon par jaye tab color change karne ke liye (Optional) */
+.main-info-list a i:hover {
+    color: blue /* Hover karne par pink ho jayega */
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #333 !important;
+}
+
+.nav-btn {
+    background: var(--pink);
+    color: white !important;
+    padding: 10px 25px !important;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(255, 77, 125, 0.3);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.hero-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-slideshow .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: translateX(100%); /* Shuruat mein screen ke bahar */
+    animation: slideAnimation 12s infinite; /* 12 second ka total loop */
+}
+
+.hero-slideshow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.2), rgba(0,0,0,0.5));
+    z-index: 5;
+}
+
+
+/* --- About Section Main --- */
+.about-section {
+    position: relative;
+    padding: 70px 0;
+    background-color: #fffafa;
+    overflow: hidden;
+}
+
+/* --- Layer 1: Cursive Watermark Animation --- */
+.watermark-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5; /* Bahut halka dikhega stylish look ke liye */
+    transform: rotate(-45deg);
+}
+
+.watermark-text {
+    font-family: 'Playfair Display', cursive;
+    font-size: 5rem;
+    white-space: nowrap;
+    padding: 20px 0;
+    animation: moveWatermark 15s linear infinite;
+    font-style: italic;
+    color: #ff4d7d;
+}
+
+@keyframes moveWatermark {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* --- Layer 2: Floating Boxes (As per image) --- */
+.animation-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.shape {
+    position: absolute;
+    border: 4px solid #7d8f92; /* Light Cyan color like your image */
+    border-radius: 8px;
+    opacity: 0.5;
+    animation: floatBox 8s ease-in-out infinite;
+}
+
+.box-1 { width: 90px; height: 90px; top: 12%; left: 7%; transform: rotate(15deg); }
+.box-2 { width: 60px; height: 60px; top: 60%; left: 5%; transform: rotate(-10deg); animation-delay: 2s; }
+.box-3 { width: 30px; height: 30px; top: 80%; left: 45%; transform: rotate(45deg); animation-delay: 4s; }
+.box-4 { width: 50px; height: 50px; top: 20%; right: 10%; transform: rotate(20deg); animation-delay: 1s; }
+.box-5 { width: 70px; height: 70px; top: 50%; right: 5%; transform: rotate(-25deg); animation-delay: 3s; }
+
+@keyframes floatBox {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(20deg); }
+}
+
+/* About heading */
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   FOUNDER DIVIDER SECTION STYLES
+   ========================================= */
+
+.founder-divider-layer {
+    width: 100%;
+    height: 250px; /* Section ki height */
+    position: relative;
+    overflow: hidden;
+    /* Rich pink gradient background */
+    background: linear-gradient(138deg, #f8f1f5 0%, #f8c8e3 100%); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Soft shadow */
+    z-index: 10; /* Taaki ye sections ke beech ek layer lage */
+}
+
+/* 1. Parallel Lines Animation Background */
+.lines-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%; /* Zyada width taaki animation smooth chale */
+    height: 100%;
+    /* CSS standard for creating diagonal parallel lines */
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 255, 255, 0.4) 10px,
+        rgba(255, 255, 255, 0.4) 20px
+    );
+    animation: moveLines 10s linear infinite;
+    opacity: 0.6;
+}
+
+/* Content Section */
+/* Services Grid Styling */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.service-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    border-bottom: 3px solid #ff758c;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+}
+
+.service-card i {
+    font-size: 2rem;
+    color: #ff4d6d;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Button Styling */
+.view-all-btn {
+    display: block;
+    margin: 20px auto;
+    background: linear-gradient(45deg, #ff758c, #ff4d6d);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+}
+
+/* Animation trigger (Pehele wale JS se connected) */
+.float-content.active {
+    display: block;
+    animation: slideInRightToLeft 0.7s ease-out forwards;
+}
+
+@keyframes slideInRightToLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/* Content section */
+/* Keyframes for Moving Lines from Right to Left */
+@keyframes moveLines {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Half width tak move karega */
+    }
+}
+
+/* 2. Content Styling */
+.founder-content {
+    position: relative;
+    z-index: 2; /* Lines ke upar dikhega */
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.founder-info-block {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center alignment */
+    gap: 30px; /* Image aur text ke beech ka gap */
+}
+
+/* Circular Image Wrapper */
+.founder-image-wrapper {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid #fff; /* White border */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    flex-shrink: 0; /* Image squeeze na ho */
+    transition: transform 0.3s ease;
+}
+
+/* Image styling */
+.founder-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Image fit ho jaye container mein */
+}
+
+/* Text Container Styling */
+.founder-text-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+/* "Founder:- Seema Katara" styling */
+.founder-name {
+    font-family: 'Playfair Display', serif; /* Premium Font */
+    font-size: 2rem;
+    font-weight: 700;
+    color: #831843; /* Darker pink/maroon for contrast */
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+/* Tagline styling */
+.founder-tagline {
+    font-size: 1rem;
+    color: #be185d;
+    font-weight: 300;
+    font-style: italic;
+}
+
+/* Simple Hover Effect on Image */
+.founder-divider-layer:hover .founder-image-wrapper {
+    transform: scale(1.05) rotate(5deg);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Mobile ke liye)
+   ========================================= */
+
+/* About heading style  */
+/* Container: Layer jo Home aur About ke beech fit hogi */
+.trending-founder-layer {
+    width: 100%;
+    min-height: 200px;
+    background: #fff5f7; /* Very light base color */
+    position: relative;
+    overflow: hidden; /* Bahar nikalte hue orbs ko chupane ke liye */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+/* Background Glow Orbs - Ye trendy feel dete hain */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 1;
+    opacity: 0.6;
+}
+
+.orb-1 {
+    width: 250px; height: 250px;
+    background: #ffcce5; /* Pinkish Glow */
+    top: -50px; left: 10%;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+    width: 300px; height: 300px;
+    background: #fff4cc; /* Golden Glow */
+    bottom: -80px; right: 15%;
+    animation: float 12s ease-in-out infinite alternate-reverse;
+}
+
+.orb-3 {
+    width: 150px; height: 150px;
+    background: #e0f2fe; /* Light Blue Glow for contrast */
+    top: 20%; right: 40%;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    from { transform: translate(0, 0); }
+    to { transform: translate(30px, 40px); }
+}
+
+/* Founder Glass Card - Modern Glassmorphism Look */
+.founder-card-glass {
+    position: relative;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px); /* Glass effect */
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 30px 60px;
+    border-radius: 100px; /* Capsule shape trending hai */
+    display: flex;
+    margin-top: 9px;
+    align-items: center;
+    gap: 40px;
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.1);
+
+}
+.position-relative {
+    position: relative;
+    margin-top: -85px; /* Founder card ko thoda upar laane ke liye */
+}
+
+
+/* Image Frame with Rotating Border */
+.circle-frame {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3, #ffd700);
+    position: relative;
+}
+
+.circle-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+}
+
+/* Text Styling */
+.badge {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ff4d6d;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.founder-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #333;
+    margin: 5px 0;
+}
+
+.experience-text {
+    font-size: 1.1rem;
+    color: #666;
+    font-style: italic;
+}
+/*  */
+
+/* --- Layer 3: About Content Glass Card --- */
+.about-glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(1px);
+    padding: 60px;
+    border-radius: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    z-index: 10;
+}
+
+.parlor-didi-badge {
+    background: #7d83e0;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.about-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    color: #2c3e50;
+}
+
+.accent-text {
+    color: #ff4d7d;
+}
+
+.fancy-divider {
+    height: 4px;
+    width: 100px;
+    background: #ff4d7d;
+    margin: 20px auto;
+    border-radius: 10px;
+    position: relative;
+}
+
+.fancy-divider span {
+    position: absolute;
+    width: 20px;
+    height: 10px;
+    background: #ff4d7d;
+    top: -3px;
+    left: 40%;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.about-description p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #555;
+    margin-bottom: 20px;
+}
+/* Best services section */
+body { background-color: #f8f9fa; padding-top: 50px; }
+
+        .stat-item {
+    position: relative;
+    z-index: 100; /* Isse shapes ke upar buttons aa jayenge */
+    padding: 25px;
+    background: #fff;
+    border-radius: 20px;
+    cursor: pointer !important; /* Cursor pointer forced */
+    transition: all 0.3s ease;
+    border: 2px solid #f0f0f0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+/* Background shapes ko click se hatane ke liye pointer-events none karein */
+.animation-shapes, .glow-orb {
+    pointer-events: none; 
+    z-index: 1;
+}
+
+        .stat-item i { font-size: 2rem; color: #ff758c; margin-bottom: 10px; }
+
+        /* Active Button State */
+        .stat-item.active {
+            border-color: #ff758c;
+            background: #fff5f7;
+            transform: scale(1.05);
+        }
+
+
+        /* Visible Content State */
+
+        .content-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .content-card img {
+            border-radius: 10px;
+            max-width: 150px;
+            height: auto;
+        }
+        /*                               */
+/* --- Services Section --- */
+.services-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.s-card {
+    position: relative;
+    height: 480px;
+    border-radius: 25px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+.s-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: var(--transition);
+}
+
+.s-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 30px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    color: white;
+    transform: translateY(40px);
+    transition: var(--transition);
+}
+
+.s-card:hover .s-img {
+    transform: scale(1.1);
+}
+
+.s-card:hover .s-info {
+    transform: translateY(0);
+    background: linear-gradient(transparent, var(--dark-pink));
+}
+
+.price {
+    margin-top: 15px;
+    font-weight: 600;
+    color: #ffdae4;
+    font-size: 1.1rem;
+}
+
+/* --- Badges & Elements --- */
+.badge-pink {
+    background: #957d82;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.badge-new {
+    background: var(--pink);
+    color: white;
+    font-size: 10px;
+    padding: 4px 12px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.divider {
+    width: 70px;
+    height: 3px;
+    background: var(--pink);
+    margin: 15px 0;
+}
+
+/* --- Offer Section --- */
+.offer-cta-section {
+    background: linear-gradient(rgba(255, 240, 245, 0.9), rgba(255, 240, 245, 0.9)), 
+                url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=1500');
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 80px 0;
+}
+
+.offer-box {
+    padding: 60px 40px;
+    border-radius: 50px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid #fce4ec;
+    background: linear-gradient(45deg, #ffafbd, #ffc3a0, #ffafbd);
+    background-size: 200% 200%;
+    animation: moveGradient 5s ease infinite;
+}
+
+@keyframes moveGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.blink-tag {
+    background-color: #ff0055;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-weight: bold;
+    animation: blinker 2s linear infinite;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+@keyframes blinker {
+    50% { opacity: 0; transform: scale(1.1); }
+}
+
+.promo-code-wrap {
+    display: inline-block;
+    padding: 10px 30px;
+    border: 2px dashed #ff69b4;
+    border-radius: 50px;
+    background: #fff5f8;
+}
+
+/* --- Footer & Social --- */
+.footer-simple {
+    background-color: #fff;
+    border-top: 1px solid #eee;
+}
+
+.social-links a {
+    color: #333;
+    font-size: 1.5rem;
+    margin: 0 15px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    color: var(--pink);
+}
+
+.text-pink {
+    color: var(--pink) !important;
+}
+/* Initial Hidden State */
+.tab-content {
+    display: none !important;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* Jab active ho tab dikhe */
+.tab-content.active-content {
+    display: block !important;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.4s ease;
+}
+.hero-slideshow .slide:nth-child(1) { animation-delay: 0s; }
+.hero-slideshow .slide:nth-child(2) { animation-delay: 4s; }
+.hero-slideshow .slide:nth-child(3) { animation-delay: 8s; }
+/* Agar 4th image hai toh delay 12s aur total time 16s kar dena */
+
+@keyframes slideAnimation {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    5% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    30% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    35% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+.hero-container {
+    position: relative;
+    z-index: 10; /* Ye slideshow ki overlay layer (z-index 5) se upar hona chahiye */
+}
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .nav-btn {
+        text-align: center;
+        margin-top: 10px;
+    }
+}
+@media (max-width: 991px) {
+    .navbar-collapse {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Shuruat mein screen ke bahar right mein */
+        width: 280px;
+        height: 100vh;
+        background: white;
+        transition: 0.4s ease-in-out;
+        display: block !important; /* Bootstrap default ko override karne ke liye */
+        z-index: 9999;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        padding: 20px;
+    }
+
+    /* Jab menu open ho (show class lagne par) */
+    .navbar-collapse.show {
+        right: 0; /* Screen ke andar aa jayega */
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+
+    .main-info-list {
+        width: 100%;
+        padding: 10px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .nav-btn {
+        width: 100%;
+        margin-top: 15px;
+    }
+}
+@media (max-width: 767px) {
+    /* 1. Parent Row ko flex-nowrap karke stack hone se rokna */
+    .container.mt-5 .row.text-center.g-3 {
+        display: flex !important;
+        flex-wrap: nowrap !important; /* Force cards to stay in one line */
+        overflow-x: auto; /* Agar screen bahut choti ho toh scroll mil jaye */
+        padding-bottom: 10px;
+    }
+
+    /* 2. Har column (col-md-4) ki width 33% fix karna */
+    .container.mt-5 .col-md-4 {
+        flex: 0 0 33.33% !important;
+        max-width: 33.33% !important;
+        padding: 0 5px !important; /* Gap manage karne ke liye */
+    }
+
+    /* 3. Stat Item (Card) ka size mobile ke hisab se chota karna */
+    .stat-item {
+        padding: 10px 5px !important; /* Padding kam ki taki text fit ho */
+        min-height: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .stat-item i {
+        font-size: 1.2rem !important;
+        margin-bottom: 5px !important;
+    }
+
+    .stat-item p {
+        font-size: 9px !important; /* Bahut chota font taki "Trusted Clients" ek line mein aaye */
+        line-height: 1.1;
+        font-weight: 600;
+        text-transform: uppercase;
+        white-space: normal; /* Text wrap hone dega */
+    }
+
+    /* 4. Content Display Area (Jahan logo hai) */
+    .content-display-wrapper {
+        margin-top: 15px !important;
+    }
+    
+    .content-card img {
+        max-width: 100px !important; /* AirroGo logo ka size mobile pe control */
+    }
+}
+     .counter-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* =========================================
+--- PREMIUM STATS SECTION STYLES --- 
+=========================================
+*/
+
+/* 1. SECTION BACKGROUND (Marble Texture) */
+.premium-stats-section {
+    position: relative;
+    background-color: #fdfafb; /* Fallback light pinkish color */
+    background-image: url('https://images.unsplash.com/photo-1722181366203-8822cc2256f7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aW5kaWFuJTIwYnJpZGFsJTIwbWFrZXVwfGVufDB8fDB8fHww'); /* High-quality Marble Texture */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect for trendy look */
+    overflow: hidden;
+}
+
+/* Add a soft gradient overlay for text readability */
+.premium-stats-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(rgba(255, 250, 250, 0.7), rgba(255, 255, 255, 0.9));
+    z-index: 1;
+}
+
+.premium-stats-section .container {
+    position: relative;
+    z-index: 2; /* Content above the overlay */
+}
+
+/* 2. COUNTER BOX STYLING */
+.counter-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease-out;
+}
+
+/* Glowing/Neumorphic Effect on Hover */
+.glow-effect:hover {
+    transform: translateY(-10px); /* Box moves up on hover */
+}
+
+/* 3. CIRCLE PROGRESS STYLING (Decorated) */
+.circle-progress {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    /* FILL COLOR ADJUSTMENT: Yahan se box ke andar ka color badlein */
+    background: #83f3f1f9; 
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(89, 252, 1, 0.13);
+}
+
+.circle-progress:hover {
+    box-shadow: 0 15px 45px rgba(255, 77, 125, 0.2); /* Enhanced glow on hover */
+}
+
+.circle-progress svg {
+    width: 150px;
+    height: 150px;
+    transform: rotate(-90deg); /* Start progress from top */
+}
+
+.circle-progress circle {
+    fill: none;
+    stroke: #eee; /* Light Grey background border */
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+/* 4. NEW GRADIENT FILLING (Gold to Pink) */
+.circle-progress .progress-bar-gradient {
+    /* PROGRESS COLOR: Yahan se bar ka color badlein */
+    stroke: #ff4d7d; 
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440; /* Initial */
+    transition: stroke-dashoffset 2s ease-out;
+}
+
+/* 5. TEXT STYLING */
+.counter-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.counter-text h2.count-num {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: -5px;
+    color: #2c3e50;
+    font-family: 'Playfair Display', serif; /* Premium Font */
+}
+
+.counter-text span {
+    font-size: 13px;
+    color: #888;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Container jo images ko screen se bahar jane par chupayega */
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    padding: 20px 0;
+    background: #f0eded; /* Aap apne according color change kar sakte hain */
+}
+
+/* Animation wrapper */
+.marquee-content {
+    display: inline-flex;
+    gap: 30px; /* Images ke beech ka gap */
+    animation: scroll-left 25s linear infinite; /* Speed yahan se control karein */
+}
+
+.marquee-content img {
+    width: 250px; /* Image size */
+    height: 250px;
+    object-fit: cover;
+    border-radius: 19px; /* Trendy rounded corners */
+    border: 2px solid #ff4d7d; /* Pink border */
+    transition: transform 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Hover karne par animation pause ho jaye aur image badi ho */
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+.marquee-content img:hover {
+    transform: scale(1.1);
+    border-color: #ffd700; /* Gold border on hover */
+}
+.py-5{
+    padding-top: 0rem !important;
+    padding-bottom: 0rem !important;
+}
+
+/* Animation Keyframes */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Half images cross hone par loop reset */
+    }
+}
+
+/* Mobile responsive fixes */
+@media (max-width: 768px) {
+    .marquee-content img {
+        width: 150px;
+        height: 150px;
+    }
+    .marquee-content {
+        animation: scroll-left 25s linear infinite; /* Mobile par thoda tez loop */
+    }
+    .marquee-container:hover .marquee-content {
+        animation-play-state: paused;
+    }
+
+}
+/* --- UPDATED MOBILE RESPONSIVE CODE --- */
+@media (max-width: 767px) {
+    /* 1. Parent Row: Ensure it doesn't cut off other circles */
+    .row:has(.circle-progress) {
+        display: flex !important;
+        flex-direction: row !important; 
+        flex-wrap: nowrap !important;   /* Stacking bilkul band */
+        justify-content: space-around !important; /* Proper spacing teeno ke beech */
+        align-items: center !important;
+        width: 100vw !important; /* Full screen width use karega */
+        margin: 0 !important;
+        padding: 10px 5px !important;
+        overflow: visible !important; /* Taki circles dikhein */
+    }
+
+    /* 2. Column Adjustment: Equal distribution */
+    .row:has(.circle-progress) > div[class*="col-"] {
+        flex: 1 1 33% !important; /* Teeno ko barabar 33% space dena */
+        max-width: 33% !important;
+        padding: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    /* 3. Circle Container: 80px size fits better for 3-in-a-row on mobile */
+    .circle-progress {
+        width: 80px !important; 
+        height: 80px !important;
+        background: #83f3f1 !important; /* Same Cyan as requested */
+        border-radius: 50% !important;
+        position: relative !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    
+    /* 4. Text Overlay: Perfect center fix */
+    .counter-text {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        text-align: center !important;
+        width: 100% !important;
+        z-index: 10 !important;
+    }
+
+    .counter-text h2.count-num {
+        font-size: 15px !important;
+        margin: 0 !important;
+        line-height: 1 !important;
+        font-weight: 800 !important;
+    }
+    
+    .counter-text span {
+        font-size: 6px !important; /* Text chota kiya taki circle ke andar rahe */
+        font-weight: 700 !important;
+        display: block !important;
+        text-transform: uppercase !important;
+        margin-top: 1px !important;
+    }
+
+    /* 5. SVG Progress: Responsive to 80px container */
+    .circle-progress svg {
+        width: 80px !important;
+        height: 80px !important;
+        position: absolute !important;
+        top: 0;
+        left: 0;
+        z-index: 5 !important;
+    }
+
+    .circle-progress svg circle {
+        r: 36 !important; /* Adjusted for 80px */
+        cx: 40 !important;
+        cy: 40 !important;
+        stroke-width: 4 !important;
+    }
+}
+/* 1. Logo Container styling */
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    padding: 5px; /* Thoda space logo ke charo taraf */
+}
+
+/* 2. Actual Image styling */
+.logo-icon img {
+    height: 60px; /* Header ke hisaab se height adjust karein */
+    width: auto;  /* Aspect ratio maintain rahega */
+    object-fit: contain;
+    transition: transform 0.2s ease; /* Hover effect ke liye */
+    border-radius: 50%; /* Thoda rounded corners for trendy look */
+}
+
+/* 3. Mobile optimization */
+@media (max-width: 767px) {
+    .logo-icon img {
+        height: 45px; /* Mobile par logo thoda chota dikhega */
+    }
+    .logo-icon{
+        padding: 3px;
+    }
+}
+
+/* 4. Optional: Hover effect (Trending look) */
+.logo-icon img:hover {
+    transform: scale(1.05); /* Mouse le jane par halka zoom */
+}
+@media (max-width: 767px) {
+    /* 1. Card Container: Padding kam ki taki screen space bache */
+    .about-glass-card {
+        padding: 20px 15px !important;
+        margin: 0 10px !important;
+        border-radius: 20px !important;
+    }
+
+    /* 2. Badge & Title: Font size chota kiya */
+    .parlor-didi-badge {
+        font-size: 10px !important;
+        padding: 4px 12px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .about-title {
+        font-size: 20px !important; /* Title ko compact kiya */
+        line-height: 1.3 !important;
+        margin-bottom: 15px !important;
+    }
+
+    .about-title br {
+        display: none; /* Mobile par line break hata diya taki title ek sath dikhe */
+    }
+
+    .accent-text {
+        font-size: 22px !important;
+        display: block;
+        margin-top: 5px;
+    }
+
+    /* 3. Description: Paragraph spacing aur size adjust kiya */
+    .about-description p {
+        font-size: 13px !important;
+        line-height: 1.6 !important;
+        margin-bottom: 12px !important;
+        text-align: justify;
+    }
+
+    /* 4. Stat Items (Icons & Text): Ek line mein lane ke liye */
+    .about-glass-card .row.mt-5 {
+        margin-top: 20px !important;
+        display: flex !important;
+        flex-wrap: nowrap !important; /* Items ko stack hone se roka */
+        overflow-x: auto; /* Agar screen bahut choti ho toh scroll ho jaye */
+        gap: 10px !important;
+    }
+
+    .stat-item {
+        padding: 12px 8px !important;
+        min-width: 100px; /* Sabhi boxes barabar rahein */
+    }
+
+    .stat-item i {
+        font-size: 20px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .stat-item h4 {
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        text-transform: uppercase;
+    }
+
+    /* 5. Fancy Divider: Chota aur neat kiya */
+    .fancy-divider {
+        margin: 15px auto !important;
+    }
+    
+    .fancy-divider span {
+        width: 50px !important;
+        height: 3px !important;
+    }
+}
+:root {
+            --primary-cyan: #83f3f1;
+            --soft-pink: #ff4d7d;   
+            --gold: #d4af37;
+            --dark: #1a1a1a;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fdfafb;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Trending Header --- */
+        .hero-services {
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom-left-radius: 50% 20px;
+            border-bottom-right-radius: 50% 20px;
+        }
+
+        .hero-services h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .hero-services p {
+            color: var(--soft-pink);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Compact Service Styles --- */
+        .compact-services-container {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin: 40px 0 20px;
+            border-left: 5px solid var(--soft-pink);
+            padding-left: 15px;
+        }
+
+        .services-list-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 15px;
+        }
+
+        .mini-service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .mini-service-card:hover {
+            border-color: var(--soft-pink);
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(255, 77, 125, 0.1);
+        }
+
+        .service-info h4 {
+            font-size: 1rem;
+            margin: 0;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .service-info .price {
+            color: var(--soft-pink);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .add-service-btn {
+            background: var(--primary-cyan);
+            color: var(--dark);
+            border: none;
+            padding: 6px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .mini-service-card.selected {
+            border-color: #28a745;
+            background: #f0fff4;
+        }
+
+        /* --- Floating Swipe Bar --- */
+        .floating-swipe-nav {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 40px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+            z-index: 9999;
+            transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .floating-swipe-nav.show { bottom: 30px; }
+
+        .swipe-track {
+            width: 100%;
+            height: 50px;
+            background: #eee;
+            border-radius: 25px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .swipe-thumb {
+            position: absolute;
+            left: 5px;
+            width: 40px;
+            height: 40px;
+            background: var(--soft-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: grab;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(255, 77, 125, 0.3);
+        }
+
+        .swipe-bg-fill {
+            position: absolute;
+            left: 0;
+            height: 100%;
+            width: 0;
+            background: #28a745;
+            transition: background 0.3s;
+        }
+
+        .swipe-text {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #666;
+            pointer-events: none;
+        }
+    
+        @media (max-width: 480px) {
+            .services-list-wrapper { grid-template-columns: 1fr; }
+            .hero-services h1 { font-size: 2rem; }
+        }
+
+        #swipeThumb {
+            touch-action: none; /* Mobile browser ka default scroll behavior band karne ke liye */
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top custom-nav">
+        <div class="container">
+            <a class="navbar-brand logo-box" href="index.html#">
+                <span class="logo-icon"><img src="images/logo.png" alt=""></span>
+                <div id="#home" class="logo-text-wrapper">
+                    <span class="logo-text">Khushi</span>
+                    <small>Beauty Parlour</small>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="d-lg-none text-end p-3">
+                    <button type="button" class="btn-close" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Close" style="font-size: 1.5rem;"></button>
+                </div>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <!-- <li class="main-info-list">
+                        <a href="index.html"><i class="fa-solid fa-house"></i></a>
+                    </li> -->
+                    <li class="main-info-list"><a class="nav-link" href="index.html#about">About Us</a></li>
+                    <li class="main-info-list"><a class="nav-link" href="index.html#Clients">Trusted Clients</a></li>
+                    <li class="main-info-list"><a class="nav-link" href="services.html">Services</a>
+                    <li class="main-info-list"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="main-info-list"><a class="nav-link" href="index.html#reviews">Reviews</a></li>
+                    <li class="main-info-list"><a class="nav-link" href="index.html#contact">Contact Us</a></li>
+                    <li class="main-info-list"><a class="nav-link nav-btn" href="booking.html">Book Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-services">
+        <p>Premium Doorstep Salon</p>
+        <h1>Our Signature <span style="color: var(--soft-pink);">Services</span></h1>
+    </section>
+    
+    <div class="floating-swipe-nav" id="floatingNav">
+        <div class="swipe-track" id="swipeTrack">
+            <div class="swipe-bg-fill" id="swipeFill"></div>
+            <div class="swipe-thumb" id="swipeThumb">→</div>
+            <span class="swipe-text">Swipe to Finalize (<span id="count">0</span>)</span>
+        </div>
+    </div>
+
+    <div class="compact-services-container">
+        
+        <h2 class="category-title">Skin & Facials</h2>
+        <div class="services-list-wrapper">
+            <div class="mini-service-card" data-name="Skin Aesthetics">
+                <div class="service-info">
+                    <h4>Skin Aesthetics (Advance Glow)</h4>
+                    <span class="price">₹1,999</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Skin Aesthetics')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Organic Facial">
+                <div class="service-info">
+                    <h4>Organic Facial (Natural)</h4>
+                    <span class="price">₹1,499</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Organic Facial')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Hydra Facial">
+                <div class="service-info">
+                    <h4>Premium Hydra Facial</h4>
+                    <span class="price">₹3,499</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Hydra Facial')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Skin Tightening">
+                <div class="service-info">
+                    <h4>Skin Tightening Treatment</h4>
+                    <span class="price">₹2,499</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Skin Tightening')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="D-Tan">
+                <div class="service-info">
+                    <h4>Full Face & Neck D-Tan</h4>
+                    <span class="price">₹899</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'D-Tan')">Add</button>
+            </div>
+        </div>
+
+        <h2 class="category-title">Hair Care & Styling</h2>
+        <div class="services-list-wrapper">
+            <div class="mini-service-card" data-name="Hair Spa">
+                <div class="service-info">
+                    <h4>Luxury Hair Spa</h4>
+                    <span class="price">₹1,199</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Hair Spa')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Keratin Treatment">
+                <div class="service-info">
+                    <h4>Keratin Smoothing</h4>
+                    <span class="price">₹3,999</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Keratin Treatment')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Hair Coloring">
+                <div class="service-info">
+                    <h4>Global Hair Color / Highlights</h4>
+                    <span class="price">₹2,499</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Hair Coloring')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Advanced Haircut">
+                <div class="service-info">
+                    <h4>Advanced Haircut & Styling</h4>
+                    <span class="price">₹699</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Advanced Haircut')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Smoothing/Rebonding">
+                <div class="service-info">
+                    <h4>Permanent Smoothing</h4>
+                    <span class="price">₹4,499</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Smoothing/Rebonding')">Add</button>
+            </div>
+        </div>
+
+        <h2 class="category-title">Bridal & Makeup</h2>
+        <div class="services-list-wrapper">
+            <div class="mini-service-card" data-name="Bridal Makeup">
+                <div class="service-info">
+                    <h4>Elite Bridal Makeup</h4>
+                    <span class="price">₹9,999</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Bridal Makeup')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Engagement Makeup">
+                <div class="service-info">
+                    <h4>Engagement / Roka Makeup</h4>
+                    <span class="price">₹4,999</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Engagement Makeup')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Party Makeup">
+                <div class="service-info">
+                    <h4>Glam Party Makeup</h4>
+                    <span class="price">₹2,999</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Party Makeup')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Sider Makeup">
+                <div class="service-info">
+                    <h4>Sider / Guest Makeup</h4>
+                    <span class="price">₹1,499</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Sider Makeup')">Add</button>
+            </div>
+        </div>
+
+        <h2 class="category-title">Other Services</h2>
+        <div class="services-list-wrapper">
+            <div class="mini-service-card" data-name="Waxing">
+                <div class="service-info">
+                    <h4>Full Body Waxing (Rica)</h4>
+                    <span class="price">₹1,299</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Waxing')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Manicure/Pedicure">
+                <div class="service-info">
+                    <h4>Spa Mani-Pedi</h4>
+                    <span class="price">₹999</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Manicure/Pedicure')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Threading">
+                <div class="service-info">
+                    <h4>Eyebrow & Threading</h4>
+                    <span class="price">₹49</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Threading')">Add</button>
+            </div>
+            <div class="mini-service-card" data-name="Nail Art">
+                <div class="service-info">
+                    <h4>Nail Extension & Art</h4>
+                    <span class="price">₹1,499</span>
+                </div>
+                <button class="add-service-btn" onclick="toggleService(this, 'Nail Art')">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedServices = [];
+
+        function toggleService(btn, serviceName) {
+            const card = btn.closest('.mini-service-card');
+            
+            if (selectedServices.includes(serviceName)) {
+                selectedServices = selectedServices.filter(s => s !== serviceName);
+                card.classList.remove('selected');
+                btn.innerText = "Add";
+                btn.style.background = "";
+                btn.style.color = "";
+            } else {
+                selectedServices.push(serviceName);
+                card.classList.add('selected');
+                btn.innerText = "Added";
+                btn.style.background = "#28a745";
+                btn.style.color = "white";
+            }
+            updateSwipeBar();
+        }
+
+        function updateSwipeBar() {
+            const nav = document.getElementById('floatingNav');
+            const countSpan = document.getElementById('count');
+            if (selectedServices.length > 0) {
+                nav.classList.add('show');
+                countSpan.innerText = selectedServices.length;
+            } else {
+                nav.classList.remove('show');
+            }
+        }
+
+        // --- Swipe Logic ---
+        // --- Optimized Swipe Logic (Services Page) ---
+const thumb = document.getElementById('swipeThumb');
+const track = document.getElementById('swipeTrack');
+const fill = document.getElementById('swipeFill');
+const swipeText = document.querySelector('.swipe-text');
+let isDragging = false;
+
+// Helper to get X position for both Touch and Mouse
+const getEventX = (e) => {
+    return e.touches ? e.touches[0].clientX : e.clientX;
+};
+
+thumb.addEventListener('mousedown', startSwipe);
+thumb.addEventListener('touchstart', startSwipe, { passive: false });
+
+// Window par listeners taaki agar finger thumb se bahar nikal jaye tab bhi swipe chale
+window.addEventListener('mousemove', moveSwipe);
+window.addEventListener('touchmove', moveSwipe, { passive: false });
+
+window.addEventListener('mouseup', endSwipe);
+window.addEventListener('touchend', endSwipe);
+
+function startSwipe(e) {
+    if (selectedServices.length === 0) return; // Bina service select kiye swipe na ho
+    isDragging = true;
+    thumb.style.transition = "none";
+    fill.style.transition = "none";
+}
+
+function moveSwipe(e) {
+    if (!isDragging) return;
+
+    // Mobile scroll ko block karna
+    if (e.cancelable) e.preventDefault();
+
+    const rect = track.getBoundingClientRect();
+    let clientX = getEventX(e);
+
+    // Thumb ki position calculate karna
+    let x = clientX - rect.left - (thumb.offsetWidth / 2); 
+
+    // Boundaries check (Track ke andar rahe)
+    const minX = 5;
+    const maxX = rect.width - thumb.offsetWidth - 5;
+
+    if (x < minX) x = minX;
+    if (x > maxX) x = maxX;
+
+    thumb.style.left = x + 'px';
+    fill.style.width = (x + (thumb.offsetWidth / 2)) + 'px';
+}
+
+function endSwipe() {
+    if (!isDragging) return;
+    isDragging = false;
+
+    const rect = track.getBoundingClientRect();
+    const currentPos = parseInt(thumb.style.left) || 5;
+    const maxX = rect.width - thumb.offsetWidth - 5;
+
+    // Success: 85% swipe par trigger
+    if (currentPos >= maxX * 0.85) {
+        thumb.style.transition = "all 0.2s ease";
+        fill.style.transition = "all 0.2s ease";
+        
+        thumb.style.left = maxX + 'px';
+        fill.style.width = "100%";
+        swipeText.innerHTML = "Redirecting... ✨";
+        
+        // Data save aur redirect
+        localStorage.setItem('selectedServices', JSON.stringify(selectedServices));
+        
+        setTimeout(() => {
+            window.location.href = "booking.html"; 
+        }, 600);
+        
+    } else {
+        // Reset animation
+        thumb.style.transition = "all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+        fill.style.transition = "all 0.3s ease";
+        thumb.style.left = "5px";
+        fill.style.width = "0";
+    }
+}
+    </script>
+
+   </body>
+
+</html>

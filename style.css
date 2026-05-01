@@ -1,0 +1,1041 @@
+--- Root Variables ---
+:root {
+    --pink: #ff4d7d;
+    --dark-pink: #c82356;
+    --light-pink: #fffafa;
+    --glass: rgba(255, 255, 255, 0.85);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* --- Global Styles --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    color: #333;
+}
+
+.py-100 {
+    padding: 100px 0;
+}
+
+.bg-light-pink {
+    background-color: var(--light-pink);
+}
+
+/* --- Responsive Typography --- */
+h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 1.1;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+}
+
+h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-family: 'Playfair Display', serif;
+}
+
+h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+/* --- Navbar Section --- */
+.custom-nav {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    transition: var(--transition);
+    padding: 12px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-icon {
+    background: var(--pink);
+    color: white;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: 900;
+    margin-right: 12px;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #333;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.logo-text-wrapper small {
+    display: block;
+    font-size: 9px;
+    text-transform: uppercase;
+    color: var(--pink);
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.main-info-list {
+    list-style: none;
+    padding: 0 15px;
+}
+
+.main-info-list a i {
+    color: #000000 !important; /* Blue ki jagah black karne ke liye */
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+/* Jab mouse icon par jaye tab color change karne ke liye (Optional) */
+.main-info-list a i:hover {
+    color: blue /* Hover karne par pink ho jayega */
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #333 !important;
+}
+
+.nav-btn {
+    background: var(--pink);
+    color: white !important;
+    padding: 10px 25px !important;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(255, 77, 125, 0.3);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.hero-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-slideshow .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: translateX(100%);
+    animation: slideAnimation 12s cubic-bezier(0.645, 0.045, 0.355, 1) infinite;
+}
+
+.hero-slideshow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.2), rgba(0,0,0,0.5));
+    z-index: 5;
+}
+
+
+/* --- About Section Main --- */
+.about-section {
+    position: relative;
+    padding: 120px 0;
+    background-color: #fffafa;
+    overflow: hidden;
+}
+
+/* --- Layer 1: Cursive Watermark Animation --- */
+.watermark-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5; /* Bahut halka dikhega stylish look ke liye */
+    transform: rotate(-45deg);
+}
+
+.watermark-text {
+    font-family: 'Playfair Display', cursive;
+    font-size: 5rem;
+    white-space: nowrap;
+    padding: 20px 0;
+    animation: moveWatermark 15s linear infinite;
+    font-style: italic;
+    color: #ff4d7d;
+}
+
+@keyframes moveWatermark {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* --- Layer 2: Floating Boxes (As per image) --- */
+.animation-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.shape {
+    position: absolute;
+    border: 4px solid #7d8f92; /* Light Cyan color like your image */
+    border-radius: 8px;
+    opacity: 0.5;
+    animation: floatBox 8s ease-in-out infinite;
+}
+
+.box-1 { width: 90px; height: 90px; top: 12%; left: 7%; transform: rotate(15deg); }
+.box-2 { width: 60px; height: 60px; top: 60%; left: 5%; transform: rotate(-10deg); animation-delay: 2s; }
+.box-3 { width: 30px; height: 30px; top: 80%; left: 45%; transform: rotate(45deg); animation-delay: 4s; }
+.box-4 { width: 50px; height: 50px; top: 20%; right: 10%; transform: rotate(20deg); animation-delay: 1s; }
+.box-5 { width: 70px; height: 70px; top: 50%; right: 5%; transform: rotate(-25deg); animation-delay: 3s; }
+
+@keyframes floatBox {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(20deg); }
+}
+
+/* About heading */
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   FOUNDER DIVIDER SECTION STYLES
+   ========================================= */
+
+.founder-divider-layer {
+    width: 100%;
+    height: 250px; /* Section ki height */
+    position: relative;
+    overflow: hidden;
+    /* Rich pink gradient background */
+    background: linear-gradient(138deg, #f8f1f5 0%, #f8c8e3 100%); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Soft shadow */
+    z-index: 10; /* Taaki ye sections ke beech ek layer lage */
+}
+
+/* 1. Parallel Lines Animation Background */
+.lines-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%; /* Zyada width taaki animation smooth chale */
+    height: 100%;
+    /* CSS standard for creating diagonal parallel lines */
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 255, 255, 0.4) 10px,
+        rgba(255, 255, 255, 0.4) 20px
+    );
+    animation: moveLines 10s linear infinite;
+    opacity: 0.6;
+}
+
+/* Content Section */
+/* Services Grid Styling */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.service-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    border-bottom: 3px solid #ff758c;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+}
+
+.service-card i {
+    font-size: 2rem;
+    color: #ff4d6d;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Button Styling */
+.view-all-btn {
+    display: block;
+    margin: 20px auto;
+    background: linear-gradient(45deg, #ff758c, #ff4d6d);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+}
+
+/* Animation trigger (Pehele wale JS se connected) */
+.float-content.active {
+    display: block;
+    animation: slideInRightToLeft 0.7s ease-out forwards;
+}
+
+@keyframes slideInRightToLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/* Content section */
+/* Keyframes for Moving Lines from Right to Left */
+@keyframes moveLines {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Half width tak move karega */
+    }
+}
+
+/* 2. Content Styling */
+.founder-content {
+    position: relative;
+    z-index: 2; /* Lines ke upar dikhega */
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.founder-info-block {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center alignment */
+    gap: 30px; /* Image aur text ke beech ka gap */
+}
+
+/* Circular Image Wrapper */
+.founder-image-wrapper {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid #fff; /* White border */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    flex-shrink: 0; /* Image squeeze na ho */
+    transition: transform 0.3s ease;
+}
+
+/* Image styling */
+.founder-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Image fit ho jaye container mein */
+}
+
+/* Text Container Styling */
+.founder-text-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+/* "Founder:- Seema Katara" styling */
+.founder-name {
+    font-family: 'Playfair Display', serif; /* Premium Font */
+    font-size: 2rem;
+    font-weight: 700;
+    color: #831843; /* Darker pink/maroon for contrast */
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+/* Tagline styling */
+.founder-tagline {
+    font-size: 1rem;
+    color: #be185d;
+    font-weight: 300;
+    font-style: italic;
+}
+
+/* Simple Hover Effect on Image */
+.founder-divider-layer:hover .founder-image-wrapper {
+    transform: scale(1.05) rotate(5deg);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Mobile ke liye)
+   ========================================= */
+@media (max-width: 768px) {
+    .founder-divider-layer {
+        height: auto; /* Height auto taaki contents fit hon */
+        padding: 10px 0;
+    }
+
+    .founder-info-block {
+        flex-direction: column; /* Mobile par image upar, text niche */
+        gap: 15px;
+        text-align: center;
+    }
+
+    .founder-image-wrapper {
+        width: 90px;
+        height: 90px;
+    }
+
+    .founder-name {
+        font-size: 1.5rem;
+    }
+
+    .founder-tagline {
+        font-size: 0.9rem;
+    }
+}
+
+/* About heading style  */
+/* Container: Layer jo Home aur About ke beech fit hogi */
+.trending-founder-layer {
+    width: 100%;
+    min-height: 200px;
+    background: #fff5f7; /* Very light base color */
+    position: relative;
+    overflow: hidden; /* Bahar nikalte hue orbs ko chupane ke liye */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+/* Background Glow Orbs - Ye trendy feel dete hain */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 1;
+    opacity: 0.6;
+}
+
+.orb-1 {
+    width: 250px; height: 250px;
+    background: #ffcce5; /* Pinkish Glow */
+    top: -50px; left: 10%;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+    width: 300px; height: 300px;
+    background: #fff4cc; /* Golden Glow */
+    bottom: -80px; right: 15%;
+    animation: float 12s ease-in-out infinite alternate-reverse;
+}
+
+.orb-3 {
+    width: 150px; height: 150px;
+    background: #e0f2fe; /* Light Blue Glow for contrast */
+    top: 20%; right: 40%;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    from { transform: translate(0, 0); }
+    to { transform: translate(30px, 40px); }
+}
+
+/* Founder Glass Card - Modern Glassmorphism Look */
+.founder-card-glass {
+    position: relative;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px); /* Glass effect */
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 30px 60px;
+    border-radius: 100px; /* Capsule shape trending hai */
+    display: flex;
+    margin-top: 9px;
+    align-items: center;
+    gap: 40px;
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.1);
+
+}
+.position-relative {
+    position: relative;
+    margin-top: -85px; /* Founder card ko thoda upar laane ke liye */
+}
+
+
+/* Image Frame with Rotating Border */
+.circle-frame {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3, #ffd700);
+    position: relative;
+}
+
+.circle-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+}
+
+/* Text Styling */
+.badge {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ff4d6d;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.founder-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #333;
+    margin: 5px 0;
+}
+
+.experience-text {
+    font-size: 1.1rem;
+    color: #666;
+    font-style: italic;
+}
+@media (max-width: 480px) {
+    .founder-card-glass {
+        padding: 10px 15px;
+        gap: 12px;
+        border-radius: 50px; /* Chota capsule */
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+    
+    .circle-frame {
+        width: 110px;
+        height: 110px;
+    }
+    
+    .founder-title {
+        font-size: 1rem; /* Phone screen par bilkul fit aayega */
+    }
+
+    .experience-text {
+        font-size: 0.7rem;
+    }
+}
+/*  */
+
+/* --- Layer 3: About Content Glass Card --- */
+.about-glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(1px);
+    padding: 60px;
+    border-radius: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    z-index: 10;
+}
+
+.parlor-didi-badge {
+    background: #7d83e0;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.about-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    color: #2c3e50;
+}
+
+.accent-text {
+    color: #ff4d7d;
+}
+
+.fancy-divider {
+    height: 4px;
+    width: 100px;
+    background: #ff4d7d;
+    margin: 20px auto;
+    border-radius: 10px;
+    position: relative;
+}
+
+.fancy-divider span {
+    position: absolute;
+    width: 20px;
+    height: 10px;
+    background: #ff4d7d;
+    top: -3px;
+    left: 40%;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.about-description p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #555;
+    margin-bottom: 20px;
+}
+/* Best services section */
+
+/* Stat Item Styling */
+.stat-item {
+    padding: 30px;
+    background: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.stat-item i {
+    font-size: 2.5rem;
+    color: #ff758c;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+/* Jab click ho (Active State) */
+.stat-item.active {
+    border-color: #ff758c;
+    background: #fff5f7;
+    transform: scale(0.95);
+}
+
+.stat-item.active i {
+    transform: scale(1.2);
+    color: #ff4d6d;
+}
+
+/* Content Area Styling */
+.content-display-wrapper {
+    position: relative;
+    overflow: hidden;
+    min-height: 150px;
+    width: 100%;
+}
+
+.tab-content {
+    display: none; /* Default me chupa rahega */
+    width: 100%;
+}
+
+.float-content {
+   height: 250px;
+}
+
+/* Jab content active ho (Slide Animation) */
+.tab-content.active-content {
+    display: block;
+    animation: slideInRight 0.6s ease forwards;
+}
+
+/* Media quesry for Service sliding section */
+@media (max-width: 768px){
+    .stat-item {
+        padding: 30px;
+        background: #fff;
+        border-radius: 20px;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .stat-item i {
+        font-size: 2.5rem;
+        color: #ff758c;
+        margin-bottom: 15px;
+        transition: transform 0.3s ease;
+    }
+
+    /* Jab click ho (Active State) */
+    .stat-item.active {
+        border-color: #ff758c;
+        background: #fff5f7;
+        transform: scale(0.95);
+    }
+
+    .stat-item.active i {
+        transform: scale(1.2);
+        color: #ff4d6d;
+    }
+
+    /* Content Area Styling */
+    .content-display-wrapper {
+        position: relative;
+        overflow: hidden;
+        min-height: 150px;
+        width: 100%;
+    }
+
+    .tab-content {
+        display: none; /* Default me chupa rahega */
+        width: 100%;
+    }
+
+    .float-content {
+    height: 250px;
+    }
+
+    /* Jab content active ho (Slide Animation) */
+    .tab-content.active-content {
+        display: block;
+        animation: slideInRight 0.6s ease forwards;
+    }
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(100px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .content-card {
+        background: white;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        text-align: center;
+        border-left: 5px solid #ff758c;
+    }
+
+    .btn-parlor {
+        background: linear-gradient(to right, #ff758c, #ff4d6d);
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 50px;
+        margin-top: 15px;
+        cursor: pointer;
+    }
+    /* Best services Section */
+
+    .stat-item i {
+        font-size: 2.5rem;
+        color: #ff4d7d;
+        margin-bottom: 15px;
+    }
+
+    .stat-item h4 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+    }
+}
+@keyframes slideAnimation {
+    0% { transform: translateX(100%); opacity: 1; }
+    8% { transform: translateX(0); opacity: 1; }
+    25% { transform: translateX(0); opacity: 1; }
+    33% { transform: translateX(-100%); opacity: 0; }
+    100% { transform: translateX(-100%); opacity: 0; }
+}
+
+.hero-slideshow .slide:nth-child(1) { animation-delay: 0s; }
+.hero-slideshow .slide:nth-child(2) { animation-delay: 3s; }
+.hero-slideshow .slide:nth-child(3) { animation-delay: 6s; }
+.hero-slideshow .slide:nth-child(4) { animation-delay: 9s; }
+
+.hero-container {
+    position: relative;
+    z-index: 10;
+}
+
+.accent {
+    color: var(--pink);
+}
+
+/* --- About Section --- */
+.about-section {
+    padding: 100px 0;
+}
+
+.about-image-stack {
+    position: relative;
+    padding: 2px;
+}
+
+.img-main {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 10px 20px 40px rgba(0,0,0,0.1);
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -10px;
+    background-color: rgb(102, 124, 172);
+    color: white;
+    padding: 20px 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.experience-badge .years {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.experience-badge .text {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Services Section --- */
+.services-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.s-card {
+    position: relative;
+    height: 480px;
+    border-radius: 25px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+.s-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: var(--transition);
+}
+
+.s-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 30px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    color: white;
+    transform: translateY(40px);
+    transition: var(--transition);
+}
+
+.s-card:hover .s-img {
+    transform: scale(1.1);
+}
+
+.s-card:hover .s-info {
+    transform: translateY(0);
+    background: linear-gradient(transparent, var(--dark-pink));
+}
+
+.price {
+    margin-top: 15px;
+    font-weight: 600;
+    color: #ffdae4;
+    font-size: 1.1rem;
+}
+
+/* --- Badges & Elements --- */
+.badge-pink {
+    background: #957d82;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.badge-new {
+    background: var(--pink);
+    color: white;
+    font-size: 10px;
+    padding: 4px 12px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.divider {
+    width: 70px;
+    height: 3px;
+    background: var(--pink);
+    margin: 15px 0;
+}
+
+/* --- Offer Section --- */
+.offer-cta-section {
+    background: linear-gradient(rgba(255, 240, 245, 0.9), rgba(255, 240, 245, 0.9)), 
+                url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=1500');
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 80px 0;
+}
+
+.offer-box {
+    padding: 60px 40px;
+    border-radius: 50px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid #fce4ec;
+    background: linear-gradient(45deg, #ffafbd, #ffc3a0, #ffafbd);
+    background-size: 200% 200%;
+    animation: moveGradient 5s ease infinite;
+}
+
+@keyframes moveGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.blink-tag {
+    background-color: #ff0055;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-weight: bold;
+    animation: blinker 2s linear infinite;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+@keyframes blinker {
+    50% { opacity: 0; transform: scale(1.1); }
+}
+
+.promo-code-wrap {
+    display: inline-block;
+    padding: 10px 30px;
+    border: 2px dashed #ff69b4;
+    border-radius: 50px;
+    background: #fff5f8;
+}
+
+/* --- Footer & Social --- */
+.footer-simple {
+    background-color: #fff;
+    border-top: 1px solid #eee;
+}
+
+.social-links a {
+    color: #333;
+    font-size: 1.5rem;
+    margin: 0 15px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    color: var(--pink);
+}
+
+.text-pink {
+    color: var(--pink) !important;
+}
+
+/* --- Mobile Responsive Fixes --- */
+@media (max-width: 768px) {
+    .about-container {
+        position: relative;
+    }
+
+    .img-main {
+        height: 450px;
+        object-fit: cover;
+        filter: brightness(0.4);
+    }
+
+    .about-text-side {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        color: white;
+    }
+
+    .about-text-side h2, 
+    .about-text-side p {
+        color: white !important;
+    }
+}
