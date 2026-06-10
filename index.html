@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -688,18 +687,18 @@ body {
 /* Best services section */
 body { background-color: #f8f9fa; padding-top: 50px; }
 
-        .stat-item {
-    position: relative;
-    z-index: 100; /* Isse shapes ke upar buttons aa jayenge */
-    padding: 25px;
-    background: #fff;
-    border-radius: 20px;
-    cursor: pointer !important; /* Cursor pointer forced */
-    transition: all 0.3s ease;
-    border: 2px solid #f0f0f0;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    text-align: center;
-}
+    .stat-item {
+        position: relative;
+        z-index: 100; /* Isse shapes ke upar buttons aa jayenge */
+        padding: 25px;
+        background: #fff;
+        border-radius: 20px;
+        cursor: pointer !important; /* Cursor pointer forced */
+        transition: all 0.3s ease;
+        border: 2px solid #f0f0f0;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        text-align: center;
+    }
 
 /* Background shapes ko click se hatane ke liye pointer-events none karein */
 .animation-shapes, .glow-orb {
@@ -735,7 +734,7 @@ body { background-color: #f8f9fa; padding-top: 50px; }
             max-width: 150px;
             height: auto;
         }
-        /*                               */
+
 /* --- Services Section --- */
 .services-grid {
     display: grid;
@@ -2231,136 +2230,104 @@ body { background-color: #f8f9fa; padding-top: 50px; }
         font-size: 0.65rem; /* Date choti */
     }
 }
-.swipe-wrapper {
+/* Wrapper to center the toggle */
+.toggle-wrapper {
     display: flex;
-    justify-content: center; /* Center align karne ke liye */
+    justify-content: center;
+    align-items: center;
     width: 100%;
+    margin-top: 20px;
 }
 
-.swipe-container {
-    width: 300px; /* Ya jo aapki width ho */
-    user-select: none; /* Text select na ho laptop par */
-    touch-action: none;
-    height: 60px;
-    background: rgba(171, 192, 243, 0.737);
-    backdrop-filter: blur(10px);
-    border: 2px solid #fff;
-    border-radius: 50px;
+/* Main Container - Sleek & Compact */
+.toggle-container {
     position: relative;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    margin-top: 410px;
-}
-.swipe-container img {
-    position: absolute;
-    height: 80%; /* Container se thoda bada taaki background cover kare */
-    top: 50%;
-    left: 90%;
-    transform: translate(-50%, -50%); /* Bilkul center mein laane ke liye */
-    opacity: 6.2; /* Isse image halki (faint) ho jayegi */
-    pointer-events: none; /* User image par click na kar sake */
-    z-index: 1; /* Sabse niche */
-    filter: grayscale(100%) brightness(1.5); /* Agar dark image hai to use white/silver tone dene ke liye */
+    width: 460px; /* Chhota aur compact size */
+    height: 48px;
+    background-color: rgba(39, 38, 37, 0.6); /* Dark transparent background */
+    border: 1px solid rgba(228, 233, 182, 0.962);
+    border-radius: 40px;
+    padding: 4px; /* Inner padding background slide ke liye */
+    box-shadow: 0 4px 15px black
+    backdrop-filter: blur(80px);
+    margin-top: 20px;
 }
 
-.swipe-text {
-    color: black;
-    font-weight: 500;
-    user-select: none;
-    pointer-events: none;
-    font-size: 14px;
+/* Sliding Background - The Active Indicator */
+
+.toggle-bg {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: calc(33.33% - 7px); /* Ab parda 1/3 hissa cover karega */
+    height: calc(100% - 10px);
+    background: linear-gradient(135deg, #ff4d79, #8e2de2);
+    border-radius: 35px;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     z-index: 1;
+    pointer-events: none; /* Click block nahi karega */
+}
+
+/* Buttons Styling */
+.toggle-btn {
     position: relative;
-}
-
-.swipe-handle {
-    width: 50px;
-    height: 50px;
-    background: #f6057d; /* Pink color */
-    color: rgb(252, 252, 252);
-    border-radius: 50%;
-    position: absolute;
-    left: 5px;
+    flex: 1; /* Dono buttons barabar jagah lenge */
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: grab;
-    box-shadow: 0 2px 10px rgba(26, 232, 149, 0.599);
-    transition: transform 0.1s linear;
-    z-index: 10;
-}
-
-.swipe-handle:active {
-    cursor: grabbing;
-}
-#swipeContainer {
-    position: relative; /* Calculation rect.left ke liye zaroori hai */
-    overflow: hidden;
-}
-
-#swipeHandle {
-    position: absolute; /* Taaki left position move ho sake */
-    left: 5px;
-    z-index: 10;
-    cursor: grab;
-}
-
-#swipeHandle:active {
-    cursor: grabbing;
-}
-@media (max-width: 768px) {
-    .swipe-wrapper {
-        display: flex;
-        justify-content: center; /* Center align karne ke liye */
-        width: 100%;
-    }
-    .swipe-container {
-        width: 280px;
-        height: 60px;
-        background: rgba(86, 243, 7, 0.973);
-        backdrop-filter: blur(10px);
-        border: 2px solid #fff;
-        border-radius: 50px;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        margin-top: 610px;
-    }
-    .swipe-handle{
-        width: 50px;
-    height: 50px;
-        background: #f6057d; /* Pink color */
-    color: rgb(252, 252, 252);
-    border-radius: 50%;
-    position: absolute;
-    left: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    gap: 8px; /* Icon aur text ke beech space */
+    background: none;
+    border: none;
+    color: #a0a0a0; /* Unselected text color (Grey) */
+    font-size: 14px;
+    font-weight: 600;
+    font-family: sans-serif;
     cursor: pointer;
-    box-shadow: 0 2px 10px rgba(26, 232, 149, 0.599);
-    transition: transform 0.1s ease;
-    z-index: 10;
-    }
-}
-#swipeContainer img {
-    pointer-events: none;
+    z-index: 10; /* Background ke upar dikhne ke liye */
+    transition: color 0.1s ease;
 }
 
+/* Jab button active ho tab text white ho jaye */
+.toggle-btn.active {
+    color: #f2eaea;
+}
+
+/* Custom Image Icon Styling */
+.btn-icon {
+    height: 20px;
+    opacity: 0.9; /* Unselected icon thoda faded rahega */
+    transition: opacity 0.4s ease;
+}
+
+.toggle-btn.active .btn-icon {
+    opacity: 1; /* Selected icon fully visible */
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 400px) {
+    .toggle-container {
+        width: 430px;
+        height: 42px;
+        margin-top: 1px;
+    }
+    .toggle-btn {
+        font-size: 12px;
+    }
+    .btn-icon {
+        height: 16px;
+    }
+}
     </style>
 </head>
 
 <body>
     <div id="preloader">
-    <div class="loader-content">
-        <h1 class="logo-text">Khushi</h1>
-        <div class="sparkle"></div>
+        <div class="loader-content">
+            <h1 class="logo-text">Khushi</h1>
+            <div class="sparkle"></div>
+        </div>
     </div>
-</div>
     <nav class="navbar navbar-expand-lg fixed-top custom-nav">
         <div class="container">
             <a class="navbar-brand logo-box" href="#">
@@ -2392,20 +2359,27 @@ body { background-color: #f8f9fa; padding-top: 50px; }
 
     <section id="home" class="hero-section">
         <div class="hero-slideshow">
-            <div class="slide active" style="background-image: url('images/');"></div>
+            <div class="slide active" style="background-image: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAHFTYZKDtg4jbiF8JQCXSxedJsCdAFZiIekSLKdrvNKXGTHLyd6PSMq1ViSaQVDzvk59QXqOBRnAeyTS-CrUrWa2U7Yhb95J-v9M0WXWlHADCyHnVX1MtpPamN1S6soSNFKjQtlzVySyXNm=s1360-w1360-h1020-rw');"></div>
             <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1722181366197-a033eb62c392?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8aW5kaWFuJTIwYnJpZGFsJTIwbWFrZXVwfGVufDB8fDB8fHww');"></div>
-            <div class="slide" style="background-image: url('images/');"></div>
+            <div class="slide" style="background-image: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAHSVunqbGkFkpZRlPN9nb98kAGbeW4VB5bIrRxmJDYF5_-vfowZBuBctQ46jeDMtvH3s26VaokaLKmcfEoCkbNOR6zn_cR3S31lUugFIfu4CSZbVvDfUfatpPYWMf2ginDJ_VN8GJX3oUT4=s1360-w1360-h1020-rw');"></div>
             <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1762709414755-864441676f5d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTc1fHxpbmRpYW4lMjBicmlkYWwlMjBtYWtldXB8ZW58MHx8MHx8fDA%3D');"></div>
-            <div class="swipe-wrapper mt-4">
-                    <div class="swipe-container" id="swipeContainer">
-                        <div class="swipe-text">Slide right for Mehandi</div>
-                        <img src="images/mehndi.png" alt="">
-                        <div class="swipe-handle" id="swipeHandle">
-                            <i class="ri-arrow-right-line"></i>
-                        </div>
-                    </div>
+            <div class="toggle-wrapper">
+                <div class="toggle-container">
+                    <div class="toggle-bg" id="toggleBg"></div> 
+
+                    <button class="toggle-btn" id="btn-home" onclick="switchTab('home', this)">
+                        <i class="ri-home-smile-line"></i> Home
+                    </button>
+
+                    <button class="toggle-btn" id="btn-mehandi" onclick="switchTab('mehandi', this)">
+                        <img src="images/mehndi.png" alt="Mehndi Icon" class="btn-icon"> Mehandi
+                    </button>
+
+                    <button class="toggle-btn" id="btn-shop" onclick="switchTab('shop', this)">
+                        <i class="ri-shopping-cart-2-line"></i> Shop
+                    </button>
+                </div>
             </div>
-        </div>
         <div class="container hero-container">
             <div class="row min-vh-100 align-items-center">
                 <div class="col-xl-7 col-lg-8 col-md-10 content-column">
@@ -3305,94 +3279,35 @@ document.addEventListener("DOMContentLoaded", () => {
         console.error("Counter section not found! Check HTML structure.");
     }
 });
+function switchTab(tabName, clickedElement) {
+    // 1. Saare toggle buttons se 'active' class hatao (Reference code ki tarah)
+    const allButtons = document.querySelectorAll('.toggle-btn');
+    allButtons.forEach(btn => btn.classList.remove('active'));
 
-// mehnadi slide button ke liye swipe logic
-document.addEventListener("DOMContentLoaded", () => {
-    const handle = document.getElementById('swipeHandle');
-    const container = document.getElementById('swipeContainer');
-    const swipeText = container.querySelector('.swipe-text');
-    let isDragging = false;
+    // 2. Sirf click kiye huye button par 'active' class lagao
+    clickedElement.classList.add('active');
 
-    // Helper to get X position for both Touch and Mouse
-    const getEventX = (e) => {
-        return e.touches ? e.touches.clientX : e.clientX;
-    };
-
-    handle.addEventListener('mousedown', startSwipe);
-    handle.addEventListener('touchstart', startSwipe, { passive: false });
-
-    // Window par listeners taaki smooth chale
-    window.addEventListener('mousemove', moveSwipe);
-    window.addEventListener('touchmove', moveSwipe, { passive: false });
-
-    window.addEventListener('mouseup', endSwipe);
-    window.addEventListener('touchend', endSwipe);
-
-    function startSwipe(e) {
-        isDragging = true;
-        handle.style.transition = "none";
-        // Desktop selection prevent karne ke liye
-        document.body.style.userSelect = "none";
+    // 3. Background slide logic
+    const bg = document.getElementById('toggleBg');
+    if (tabName === 'home') {
+        bg.style.transform = 'translateX(0%)';
+    } else if (tabName === 'mehandi') {
+        bg.style.transform = 'translateX(100%)';
+    } else if (tabName === 'shop') {
+        bg.style.transform = 'translateX(200%)';
     }
 
-    function moveSwipe(e) {
-        if (!isDragging) return;
+    // 4. Page redirect (Thode delay ke sath taaki animation dikhe)
+    let targetPage = '';
+    if (tabName === 'home') targetPage = 'index.html';
+    if (tabName === 'mehandi') targetPage = 'mehandi.html';
+    if (tabName === 'shop') targetPage = 'shop.html';
 
-        // Mobile scroll ko block karna
-        if (e.cancelable) e.preventDefault();
+    setTimeout(() => {
+        window.location.href = targetPage;
+    }, 400);
+}
 
-        const rect = container.getBoundingClientRect();
-        let clientX = getEventX(e);
-
-        // Handle ki position calculate karna
-        let x = clientX - rect.left - (handle.offsetWidth / 2); 
-
-        // Boundaries check (Container ke andar rahe)
-        const minX = 5;
-        const maxX = rect.width - handle.offsetWidth - 5;
-
-        if (x < minX) x = minX;
-        if (x > maxX) x = maxX;
-
-        handle.style.left = x + 'px';
-        
-        // Optional: Text fade out effect as you slide
-        if (swipeText) {
-            swipeText.style.opacity = 1 - (x / maxX);
-        }
-    }
-
-    function endSwipe() {
-        if (!isDragging) return;
-        isDragging = false;
-        document.body.style.userSelect = "auto";
-
-        const rect = container.getBoundingClientRect();
-        const currentPos = parseInt(handle.style.left) || 5;
-        const maxX = rect.width - handle.offsetWidth - 5;
-
-        // Success: 85% swipe par trigger
-        if (currentPos >= maxX * 0.85) {
-            handle.style.transition = "all 0.2s ease";
-            handle.style.left = maxX + 'px';
-            
-            if (swipeText) swipeText.innerHTML = "Opening Mehandi... ✨";
-            
-            // Redirect logic
-            setTimeout(() => {
-                window.location.href = "mehndi.html"; 
-            }, 400);
-            
-        } else {
-            // Reset animation
-            handle.style.transition = "all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
-            handle.style.left = "5px";
-            if (swipeText) swipeText.style.opacity = 1;
-        }
-    }
-});
-
-    </script>
+ </script>
    </body>
-
 </html>

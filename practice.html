@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khushi Beauty Parlour - Services</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --soft-pink: #ff4a74;
+            --light-bg: #fff5f6;
+            --dark-text: #2c2c2c;
+            --gray-text: #6c757d;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fffafb;
+            color: var(--dark-text);
+            padding-top: 90px;
+        }
+
+        /* Navbar Layout Box */
+        .custom-nav {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+        }
+        .logo-box {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo-icon img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .logo-text-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--soft-pink);
+            line-height: 1.1;
+        }
+        .logo-text-wrapper small {
+            font-size: 0.75rem;
+            color: var(--gray-text);
+            letter-spacing: 1px;
+        }
+        .navbar-nav .nav-link {
+            color: var(--dark-text);
+            font-weight: 500;
+            padding: 8px 16px !important;
+            transition: color 0.3s;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+            color: var(--soft-pink);
+        }
+        .nav-btn {
+            background: var(--soft-pink);
+            color: white !important;
+            border-radius: 20px;
+            padding: 8px 24px !important;
+            box-shadow: 0 4px 10px rgba(255, 74, 116, 0.3);
+        }
+
+        /* Hero Container Header */
+        .hero-services {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: radial-gradient(circle at 80% 20%, #ffeef1 0%, transparent 50%);
+        }
+        .hero-services p {
+            color: var(--soft-pink);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        .hero-services h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        .hero-subtitle {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: var(--gray-text);
+            font-size: 1rem;
+        }
+
+        /* Trust Badges Box */
+        .badge-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            max-width: 800px;
+            margin: 0 auto;
+            gap: 15px;
+        }
+        @media(max-width: 768px) {
+            .badge-container { grid-template-columns: repeat(2, 1fr); }
+        }
+        .badge-box {
+            text-align: center;
+            padding: 15px;
+            border-right: 1px solid #f0f0f0;
+        }
+        .badge-box:last-child { border-right: none; }
+        .badge-box i {
+            color: var(--soft-pink);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        .badge-box p {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Section Headings */
+        .section-tag {
+            color: var(--soft-pink);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            display: block;
+            margin-top: 50px;
+        }
+        .section-main-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-text);
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+        }
+
+        /* --- DYNAMIC BRIDAL PACKAGES SLIDER LAYOUT --- */
+        .slider-outer-wrapper {
+            position: relative;
+            max-width: 1140px;
+            margin: 0 auto 60px;
+            padding: 0 50px; /* Space for absolute navigation arrows */
+        }
+        
+        .slider-inner-container {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .bridal-slider-track {
+            display: flex;
+            gap: 25px;
+            transition: transform 0.4s ease-in-out;
+            width: 100%;
+        }
+
+        .bridal-card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid #f7f7f7;
+            position: relative;
+            transition: transform 0.3s, border-color 0.3s;
+            flex: 0 0 calc(33.333% - 17px); /* Three visible cards on Desktop */
+            box-sizing: border-box;
+        }
+
+        /* Responsive Breakpoints for Slider Viewports */
+        @media(max-width: 991px) {
+            .bridal-card { flex: 0 0 calc(50% - 13px); } /* Two visible cards on Tablet */
+        }
+        @media(max-width: 650px) {
+            .slider-outer-wrapper { padding: 0 40px; }
+            .bridal-card { flex: 0 0 100%; } /* Single visible card on Mobile */
+        }
+
+        .bridal-card.selected {
+            border-color: #28a745;
+            background-color: #f8fff9;
+        }
+        .bridal-card.popular {
+            border: 2px solid var(--soft-pink);
+        }
+        .bridal-card.popular.selected {
+            border: 2px solid #28a745;
+        }
+        .popular-tag {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--soft-pink);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 18px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .bridal-icon {
+            font-size: 2.2rem;
+            color: var(--soft-pink);
+            margin-bottom: 15px;
+        }
+        .bridal-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .bridal-card .desc {
+            font-size: 0.85rem;
+            color: var(--gray-text);
+            margin-bottom: 20px;
+        }
+        .bridal-card .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--soft-pink);
+            display: block;
+            margin-bottom: 25px;
+            border-top: 1px dashed #eee;
+            border-bottom: 1px dashed #eee;
+            padding: 10px 0;
+        }
+        .bridal-features {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        .bridal-features li {
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            color: #444;
+        }
+        .bridal-features li i {
+            color: #28a745;
+            margin-right: 8px;
+        }
+
+        /* Left and Right Control Triggers */
+        .slider-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #eee;
+            color: var(--soft-pink);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .slider-nav-btn:hover {
+            background: var(--soft-pink);
+            color: white;
+            border-color: var(--soft-pink);
+            box-shadow: 0 4px 12px rgba(255, 74, 116, 0.3);
+        }
+        .slider-nav-btn.prev-btn { left: 0; }
+        .slider-nav-btn.next-btn { right: 0; }
+        .slider-nav-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        
+        /* Category Sections Component Layout */
+        .category-header-bar {
+            max-width: 1100px;
+            margin: 50px auto 20px;
+            padding: 0 20px;
+            border-left: 4px solid var(--soft-pink);
+        }
+        .category-header-bar h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .image-services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto 30px;
+            padding: 0 20px;
+        }
+        @media(max-width: 991px) {
+            .image-services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media(max-width: 650px) {
+            .image-services-grid { grid-template-columns: 1fr; }
+        }
+
+        .img-service-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.02);
+            border: 1px solid #f5f5f5;
+            padding: 12px;
+            transition: all 0.3s;
+        }
+        .img-service-card.selected {
+            border-color: #28a745;
+            background-color: #f8fff9;
+        }
+        .img-service-card img {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 15px;
+        }
+        .img-card-details {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .img-card-details h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .img-card-details .price {
+            font-weight: 700;
+            color: var(--soft-pink);
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        /* Layout Actions Control Triggers */
+        .action-btn {
+            background: transparent;
+            border: 1px solid var(--soft-pink);
+            color: var(--soft-pink);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 20px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            align-self: flex-start;
+            outline: none;
+        }
+        .bridal-card .action-btn {
+            width: 100%;
+            padding: 10px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            background: var(--soft-pink);
+            color: white;
+            align-self: center;
+        }
+        .bridal-card .action-btn:hover {
+            background: #e0365d;
+        }
+
+        /* Swipe Processing Bar Control Element */
+        .floating-swipe-nav {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            background: white;
+            padding: 12px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2000;
+        }
+        .floating-swipe-nav.show { bottom: 25px; }
+        .swipe-track {
+            position: relative;
+            height: 50px;
+            background: #fff0f2;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .swipe-bg-fill {
+            position: absolute;
+            left: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #ff4a74, #ff7695);
+            border-radius: 30px;
+        }
+        .swipe-thumb {
+            position: absolute;
+            left: 5px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--soft-pink);
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            z-index: 3;
+            user-select: none;
+        }
+        .swipe-text {
+            position: relative;
+            z-index: 2;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--soft-pink);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-services">
+        <p>Premium Doorstep Salon</p>
+        <h1>Our Signature <span style="color: var(--soft-pink);">Services</span></h1>
+        <p class="hero-subtitle">From bridal makeovers to advanced skincare, we bring beauty, luxury, and care to your doorstep.</p>
+        
+        <div class="badge-container">
+            <div class="badge-box"><i class="fa-solid fa-sparkles"></i><p>Premium Products</p></div>
+            <div class="badge-box"><i class="fa-solid fa-award"></i><p>Certified Experts</p></div>
+            <div class="badge-box"><i class="fa-solid fa-shield-heart"></i><p>Hygienic & Safe</p></div>
+            <div class="badge-box"><i class="fa-solid fa-house-chimney-window"></i><p>Doorstep Service</p></div>
+        </div>
+    </section>
+
+    <span class="section-tag">Bridal Packages</span>
+    <h2 class="section-main-title">Bridal Makeover Packages</h2>
+    <p class="section-subtitle">Choose the perfect package for your big day</p>
+
+    <div class="slider-outer-wrapper">
+        <button class="slider-nav-btn prev-btn" id="prevSlide" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+        
+        <div class="slider-inner-container">
+            <div class="bridal-slider-track" id="bridalTrack">
+                
+                <div class="bridal-card" data-name="Essential Bridal">
+                    <div class="bridal-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3>Essential Bridal</h3>
+                    <p class="desc">Perfect for intimate celebrations</p>
+                    <span class="price">₹12,999</span>
+                    <ul class="bridal-features">
+                        <li><i class="fa-solid fa-circle-check"></i> HD Bridal Makeup</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Hair Styling & Draping</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Basic Skin Prep</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Eyelashes & Bindi</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Saree Draping</li>
+                    </ul>
+                    <button class="action-btn" onclick="toggleService(this, 'Essential Bridal')">Choose Package</button>
+                </div>
+                
+                <div class="bridal-card popular" data-name="Premium Bridal">
+                    <div class="popular-tag">Most Popular</div>
+                    <div class="bridal-icon"><i class="fa-solid fa-crown"></i></div>
+                    <h3>Premium Bridal</h3>
+                    <p class="desc">Complete bridal glow experience</p>
+                    <span class="price">₹24,999</span>
+                    <ul class="bridal-features">
+                        <li><i class="fa-solid fa-circle-check"></i> HD Airbrush Makeup</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Advanced Hair Styling</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Pre-Bridal Skincare</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Eyelashes, Bindi & Nails</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Saree / Lehenga Draping</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Touch-up & Assistance</li>
+                    </ul>
+                    <button class="action-btn" onclick="toggleService(this, 'Premium Bridal')">Choose Package</button>
+                </div>
+                
+                <div class="bridal-card" data-name="Luxury Bridal">
+                    <div class="bridal-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Luxury Bridal</h3>
+                    <p class="desc">For the royal bride in you</p>
+                    <span class="price">₹39,999</span>
+                    <ul class="bridal-features">
+                        <li><i class="fa-solid fa-circle-check"></i> Airbrush HD Makeup</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Premium Hair & Extensions</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Pre-Bridal Skincare (3 Sessions)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> HD Lashes, Nails & Draping</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Outfit Change & Touch-ups</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Bridal Assistance</li>
+                    </ul>
+                    <button class="action-btn" onclick="toggleService(this, 'Luxury Bridal')">Choose Package</button>
+                </div>
+
+            </div>
+        </div>
+        
+        <button class="slider-nav-btn next-btn" id="nextSlide" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <div class="category-header-bar">
+        <h2>Skin & Facials</h2>
+    </div>
+    <div class="image-services-grid">
+        <div class="img-service-card" data-name="Skin Aesthetics">
+            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=400" alt="Skin Aesthetics">
+            <div class="img-card-details">
+                <h4>Skin Aesthetics (Advance Glow)</h4>
+                <span class="price">₹1,999</span>
+                <button class="action-btn" onclick="toggleService(this, 'Skin Aesthetics')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Organic Facial">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400" alt="Organic Facial">
+            <div class="img-card-details">
+                <h4>Organic Facial (Natural)</h4>
+                <span class="price">₹1,499</span>
+                <button class="action-btn" onclick="toggleService(this, 'Organic Facial')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Hydra Facial">
+            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=400" alt="Hydra Facial">
+            <div class="img-card-details">
+                <h4>Premium Hydra Facial</h4>
+                <span class="price">₹3,499</span>
+                <button class="action-btn" onclick="toggleService(this, 'Hydra Facial')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Skin Tightening">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400" alt="Skin Tightening">
+            <div class="img-card-details">
+                <h4>Skin Tightening Treatment</h4>
+                <span class="price">₹2,499</span>
+                <button class="action-btn" onclick="toggleService(this, 'Skin Tightening')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="D-Tan">
+            <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=400" alt="D-Tan">
+            <div class="img-card-details">
+                <h4>Full Face & Neck D-Tan</h4>
+                <span class="price">₹899</span>
+                <button class="action-btn" onclick="toggleService(this, 'D-Tan')">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="category-header-bar">
+        <h2>Hair Care & Styling</h2>
+    </div>
+    <div class="image-services-grid">
+        <div class="img-service-card" data-name="Hair Spa">
+            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400" alt="Hair Spa">
+            <div class="img-card-details">
+                <h4>Luxury Hair Spa</h4>
+                <span class="price">₹1,199</span>
+                <button class="action-btn" onclick="toggleService(this, 'Hair Spa')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Keratin Treatment">
+            <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=400" alt="Keratin Treatment">
+            <div class="img-card-details">
+                <h4>Keratin Smoothing</h4>
+                <span class="price">₹3,999</span>
+                <button class="action-btn" onclick="toggleService(this, 'Keratin Treatment')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Hair Coloring">
+            <img src="https://images.unsplash.com/photo-1605497746444-13065b99be4a?w=400" alt="Hair Coloring">
+            <div class="img-card-details">
+                <h4>Global Hair Color / Highlights</h4>
+                <span class="price">₹2,499</span>
+                <button class="action-btn" onclick="toggleService(this, 'Hair Coloring')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Advanced Haircut">
+            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400" alt="Advanced Haircut">
+            <div class="img-card-details">
+                <h4>Advanced Haircut & Styling</h4>
+                <span class="price">₹699</span>
+                <button class="action-btn" onclick="toggleService(this, 'Advanced Haircut')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Smoothing/Rebonding">
+            <img src="https://images.unsplash.com/photo-1522337094846-8a8101f4641c?w=400" alt="Smoothing/Rebonding">
+            <div class="img-card-details">
+                <h4>Permanent Smoothing</h4>
+                <span class="price">₹4,499</span>
+                <button class="action-btn" onclick="toggleService(this, 'Smoothing/Rebonding')">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="category-header-bar">
+        <h2>Bridal & Makeup</h2>
+    </div>
+    <div class="image-services-grid">
+        <div class="img-service-card" data-name="Bridal Makeup">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400" alt="Bridal Makeup">
+            <div class="img-card-details">
+                <h4>Elite Bridal Makeup</h4>
+                <span class="price">₹9,999</span>
+                <button class="action-btn" onclick="toggleService(this, 'Bridal Makeup')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Engagement Makeup">
+            <img src="https://images.unsplash.com/photo-1526045431048-f857369aba09?w=400" alt="Engagement Makeup">
+            <div class="img-card-details">
+                <h4>Engagement / Roka Makeup</h4>
+                <span class="price">₹4,999</span>
+                <button class="action-btn" onclick="toggleService(this, 'Engagement Makeup')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Party Makeup">
+            <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?w=400" alt="Party Makeup">
+            <div class="img-card-details">
+                <h4>Glam Party Makeup</h4>
+                <span class="price">₹2,999</span>
+                <button class="action-btn" onclick="toggleService(this, 'Party Makeup')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Sider Makeup">
+            <img src="https://images.unsplash.com/photo-1527633593822-74ab428d4ac9?w=400" alt="Sider Makeup">
+            <div class="img-card-details">
+                <h4>Sider / Guest Makeup</h4>
+                <span class="price">₹1,499</span>
+                <button class="action-btn" onclick="toggleService(this, 'Sider Makeup')">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="category-header-bar">
+        <h2>Other Services</h2>
+    </div>
+    <div class="image-services-grid">
+        <div class="img-service-card" data-name="Waxing">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400" alt="Waxing">
+            <div class="img-card-details">
+                <h4>Full Body Waxing (Rica)</h4>
+                <span class="price">₹1,299</span>
+                <button class="action-btn" onclick="toggleService(this, 'Waxing')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Manicure/Pedicure">
+            <img src="https://images.unsplash.com/photo-1604654894610-df490651e56c?w=400" alt="Manicure/Pedicure">
+            <div class="img-card-details">
+                <h4>Spa Mani-Pedi</h4>
+                <span class="price">₹999</span>
+                <button class="action-btn" onclick="toggleService(this, 'Manicure/Pedicure')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Threading">
+            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=400" alt="Threading">
+            <div class="img-card-details">
+                <h4>Eyebrow & Threading</h4>
+                <span class="price">₹49</span>
+                <button class="action-btn" onclick="toggleService(this, 'Threading')">Add</button>
+            </div>
+        </div>
+        <div class="img-service-card" data-name="Nail Art">
+            <img src="https://images.unsplash.com/photo-1632345031435-8797b2d58045?w=400" alt="Nail Art">
+            <div class="img-card-details">
+                <h4>Nail Extension & Art</h4>
+                <span class="price">₹1,499</span>
+                <button class="action-btn" onclick="toggleService(this, 'Nail Art')">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-swipe-nav" id="floatingNav">
+        <div class="swipe-track" id="swipeTrack">
+            <div class="swipe-bg-fill" id="swipeFill"></div>
+            <div class="swipe-thumb" id="swipeThumb">→</div>
+            <span class="swipe-text">Swipe to Finalize (<span id="count">0</span>)</span>
+        </div>
+    </div>
+
+    <script>
+        let selectedServices = [];
+
+        function toggleService(btn, serviceName) {
+            const card = btn.closest('.img-service-card') || btn.closest('.bridal-card');
+            
+            if (selectedServices.includes(serviceName)) {
+                selectedServices = selectedServices.filter(s => s !== serviceName);
+                if(card) card.classList.remove('selected');
+                
+                if(card && card.classList.contains('bridal-card')) {
+                    btn.innerText = "Choose Package";
+                    btn.style.background = "";
+                    btn.style.color = "";
+                } else {
+                    btn.innerText = "Add";
+                    btn.style.background = "";
+                    btn.style.color = "";
+                }
+            } else {
+                selectedServices.push(serviceName);
+                if(card) card.classList.add('selected');
+                btn.innerText = "Added";
+                btn.style.background = "#28a745";
+                btn.style.color = "white";
+            }
+            updateSwipeBar();
+        }
+
+        function updateSwipeBar() {
+            const nav = document.getElementById('floatingNav');
+            const countSpan = document.getElementById('count');
+            if (selectedServices.length > 0) {
+                nav.classList.add('show');
+                countSpan.innerText = selectedServices.length;
+            } else {
+                nav.classList.remove('show');
+            }
+        }
+
+        // --- CORE RESILIENT BRIDAL CAROUSEL CONTROLLER ---
+        const trackElement = document.getElementById('bridalTrack');
+        const prevButton = document.getElementById('prevSlide');
+        const nextButton = document.getElementById('nextSlide');
+        
+        let currentIndex = 0;
+
+        function getVisibleCardsCount() {
+            if (window.innerWidth <= 650) return 1;
+            if (window.innerWidth <= 991) return 2;
+            return 3;
+        }
+
+        function updateSliderPosition() {
+            const cards = document.querySelectorAll('.bridal-card');
+            const totalCards = cards.length;
+            const visibleCount = getVisibleCardsCount();
+            const maxIndex = totalCards - visibleCount;
+
+            // Restrict lower and higher boundary thresholds
+            if (currentIndex < 0) currentIndex = 0;
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+            // Calculate shift translation matrix dynamically
+            if (totalCards > 0) {
+                const cardWidth = cards.getBoundingClientRect().width;
+                const gap = 25; // Matching spacing architecture from styles
+                const totalShift = currentIndex * (cardWidth + gap);
+                trackElement.style.transform = `translateX(-${totalShift}px)`;
+            }
+
+            // Handle functional states for navigation toggles
+            if (currentIndex === 0) prevButton.classList.add('disabled');
+            else prevButton.classList.remove('disabled');
+
+            if (currentIndex >= maxIndex) nextButton.classList.add('disabled');
+            else nextButton.classList.remove('disabled');
+        }
+
+        nextButton.addEventListener('click', () => {
+            currentIndex++;
+            updateSliderPosition();
+        });
+
+        prevButton.addEventListener('click', () => {
+            currentIndex--;
+            updateSliderPosition();
+        });
+
+        // Event sync targets for screen width changes
+        window.addEventListener('resize', () => {
+            // Recalculate alignments gracefully
+            updateSliderPosition();
+        });
+
+        // Initialize state configuration triggers post loading sequence
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(updateSliderPosition, 100);
+        });
+
+        // --- Core Responsive Swipe Handler ---
+        const thumb = document.getElementById('swipeThumb');
+        const track = document.getElementById('swipeTrack');
+        const fill = document.getElementById('swipeFill');
+        const swipeText = document.querySelector('.swipe-text');
+        let isDragging = false;
+
+        const getEventX = (e) => {
+            return e.touches ? e.touches.clientX : e.clientX;
+        };
+
+        thumb.addEventListener('mousedown', startSwipe);
+        thumb.addEventListener('touchstart', startSwipe, { passive: false });
+
+        window.addEventListener('mousemove', moveSwipe);
+        window.addEventListener('touchmove', moveSwipe, { passive: false });
+
+        window.addEventListener('mouseup', endSwipe);
+        window.addEventListener('touchend', endSwipe);
+
+        function startSwipe(e) {
+            if (selectedServices.length === 0) return; 
+            isDragging = true;
+            thumb.style.transition = "none";
+            fill.style.transition = "none";
+        }
+
+        function moveSwipe(e) {
+            if (!isDragging) return;
+            if (e.cancelable) e.preventDefault();
+
+            const rect = track.getBoundingClientRect();
+            let clientX = getEventX(e);
+            let x = clientX - rect.left - (thumb.offsetWidth / 2); 
+
+            const minX = 5;
+            const maxX = rect.width - thumb.offsetWidth - 5;
+
+            if (x < minX) x = minX;
+            if (x > maxX) x = maxX;
+
+            thumb.style.left = x + 'px';
+            fill.style.width = (x + (thumb.offsetWidth / 2)) + 'px';
+        }
+
+        function endSwipe() {
+            if (!isDragging) return;
+            isDragging = false;
+
+            const rect = track.getBoundingClientRect();
+            const currentPos = parseInt(thumb.style.left) || 5;
+            const maxX = rect.width - thumb.offsetWidth - 5;
+
+            if (currentPos >= maxX * 0.85) {
+                thumb.style.transition = "all 0.2s ease";
+                fill.style.transition = "all 0.2s ease";
+                
+                thumb.style.left = maxX + 'px';
+                fill.style.width = "100%";
+                swipeText.innerHTML = "Redirecting... ✨";
+                
+                localStorage.setItem('selectedServices', JSON.stringify(selectedServices));
+                
+                setTimeout(() => {
+                    window.location.href = "booking.html"; 
+                }, 600);
+                
+            } else {
+                thumb.style.transition = "all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+                fill.style.transition = "all 0.3s ease";
+                thumb.style.left = "5px";
+                fill.style.width = "0";
+            }
+        }
+    </script>
+</body>
+</html>

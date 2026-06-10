@@ -6,732 +6,708 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Khushi Beauty Parlour</title>
     <link rel="Short-cut icon" href="images/logo.png" type="image/logo">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <style>
-        /* --- Root Variables --- */
-        :root {
-            --pink: #ff4d7d;
-            --dark-pink: #c82356;
-            --light-pink: #fffafa;
-            --glass: rgba(255, 255, 255, 0.85);
-            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
+           /* --- Root Variables --- */
+:root {
+    --pink: #ff4d7d;
+    --dark-pink: #c82356;
+    --light-pink: #fffafa;
+    --glass: rgba(255, 255, 255, 0.85);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
 
-        /* --- Global Styles --- */
-        body {
-            font-family: 'Poppins', sans-serif;
-            overflow-x: hidden;
-            color: #333;
-        }
+/* --- Global Styles --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    color: #333;
+}
 
-        .py-100 {
-            padding: 100px 0;
-        }
+.py-100 {
+    padding: 100px 0;
+}
 
-        .bg-light-pink {
-            background-color: var(--light-pink);
-        }
+.bg-light-pink {
+    background-color: var(--light-pink);
+}
+.bg-light {
+    --bs-bg-opacity: 1;
+    background-color: rgb(214 228 242) !important;
+}
 
-        /* --- Responsive Typography --- */
-        h1 {
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            line-height: 1.1;
-            font-family: 'Playfair Display', serif;
-            font-weight: 900;
-        }
+/* --- Responsive Typography --- */
+h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 1.1;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+}
 
-        h2 {
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            font-family: 'Playfair Display', serif;
-        }
+h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-family: 'Playfair Display', serif;
+}
 
-        h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            margin-bottom: 10px;
-        }
+h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
 
-        /* --- Navbar Section --- */
-        .custom-nav {
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            transition: var(--transition);
-            padding: 12px 0;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        }
+/* --- Navbar Section --- */
+.custom-nav {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    transition: var(--transition);
+    padding: 12px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
 
-        .logo-box {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
+.logo-box {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
 
-        .logo-icon {
-            color: white;
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            font-weight: 900;
-            margin-right: 12px;
-        }
+.logo-icon {
+    color: white;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: 900;
+    margin-right: 12px;
+}
 
-        .logo-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 24px;
-            color: #f15c5c;
-            font-weight: 700;
-            line-height: 1;
-        }
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #f15c5c;
+    font-weight: 700;
+    line-height: 1;
+}
 
-        .logo-text-wrapper small {
-            display: block;
-            font-size: 9px;
-            text-transform: uppercase;
-            color: var(--pink);
-            letter-spacing: 2px;
-            font-weight: 600;
-        }
+.logo-text-wrapper small {
+    display: block;
+    font-size: 9px;
+    text-transform: uppercase;
+    color: var(--pink);
+    letter-spacing: 2px;
+    font-weight: 600;
+}
 
-        .main-info-list {
-            list-style: none;
-            padding: 0 15px;
-        }
+.main-info-list {
+    list-style: none;
+    padding: 0 15px;
+}
 
-        .main-info-list a i {
-            color: #000000 !important;
-            /* Blue ki jagah black karne ke liye */
-            font-size: 1.2rem;
-            transition: 0.3s;
-        }
+.main-info-list a i {
+    color: #000000 !important; /* Blue ki jagah black karne ke liye */
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
 
-        /* Jab mouse icon par jaye tab color change karne ke liye (Optional) */
-        .main-info-list a i:hover {
-            color: blue
-                /* Hover karne par pink ho jayega */
-        }
+/* Jab mouse icon par jaye tab color change karne ke liye (Optional) */
+.main-info-list a i:hover {
+    color: blue /* Hover karne par pink ho jayega */
+}
 
-        .nav-link {
-            font-weight: 500;
-            color: #333 !important;
-        }
+.nav-link {
+    font-weight: 500;
+    color: #333 !important;
+}
 
-        .nav-btn {
-            background: var(--pink);
-            color: white !important;
-            padding: 10px 25px !important;
-            border-radius: 50px;
-            box-shadow: 0 4px 15px rgba(255, 77, 125, 0.3);
-        }
+.nav-btn {
+    background: var(--pink);
+    color: white !important;
+    padding: 10px 25px !important;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(255, 77, 125, 0.3);
+}
 
-        /* --- Hero Section --- */
-        .hero-section {
-            position: relative;
-            height: 100vh;
-            width: 100%;
-            overflow: hidden;
-            background-color: #000;
-        }
+/* --- Hero Section --- */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
 
-        .hero-slideshow {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
+.hero-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
 
-        .hero-slideshow .slide {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            transform: translateX(100%);
-            /* Shuruat mein screen ke bahar */
-            animation: slideAnimation 12s infinite;
-            /* 12 second ka total loop */
-        }
+.hero-slideshow .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: translateX(100%); /* Shuruat mein screen ke bahar */
+    animation: slideAnimation 12s infinite; /* 12 second ka total loop */
+}
 
-        .hero-slideshow::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5));
-            z-index: 5;
-        }
+.hero-slideshow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.2), rgba(0,0,0,0.5));
+    z-index: 5;
+}
 
 
-        /* --- About Section Main --- */
-        .about-section {
-            position: relative;
-            padding: 70px 0;
-            background-color: #fffafa;
-            overflow: hidden;
-        }
+/* --- About Section Main --- */
+.about-section {
+    position: relative;
+    padding: 88px 0;
+    background-color: #fffafa;
+    overflow: hidden;
+}
 
-        /* --- Layer 1: Cursive Watermark Animation --- */
-        .watermark-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 200%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-            opacity: 0.5;
-            /* Bahut halka dikhega stylish look ke liye */
-            transform: rotate(-45deg);
-        }
+/* --- Layer 1: Cursive Watermark Animation --- */
+.watermark-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5; /* Bahut halka dikhega stylish look ke liye */
+    transform: rotate(-45deg);
+}
 
-        .watermark-text {
-            font-family: 'Playfair Display', cursive;
-            font-size: 5rem;
-            white-space: nowrap;
-            padding: 20px 0;
-            animation: moveWatermark 15s linear infinite;
-            font-style: italic;
-            color: #ff4d7d;
-        }
+.watermark-text {
+    font-family: 'Playfair Display', cursive;
+    font-size: 5rem;
+    white-space: nowrap;
+    padding: 20px 0;
+    animation: moveWatermark 15s linear infinite;
+    font-style: italic;
+    color: #ff4d7d;
+}
 
-        @keyframes moveWatermark {
-            from {
-                transform: translateX(0);
-            }
+@keyframes moveWatermark {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
 
-            to {
-                transform: translateX(-50%);
-            }
-        }
+/* --- Layer 2: Floating Boxes (As per image) --- */
+.animation-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
 
-        /* --- Layer 2: Floating Boxes (As per image) --- */
-        .animation-shapes {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-        }
+.shape {
+    position: absolute;
+    border: 4px solid #7d8f92; /* Light Cyan color like your image */
+    border-radius: 8px;
+    opacity: 0.5;
+    animation: floatBox 8s ease-in-out infinite;
+}
 
-        .shape {
-            position: absolute;
-            border: 4px solid #7d8f92;
-            /* Light Cyan color like your image */
-            border-radius: 8px;
-            opacity: 0.5;
-            animation: floatBox 8s ease-in-out infinite;
-        }
+.box-1 { width: 90px; height: 90px; top: 12%; left: 7%; transform: rotate(15deg); }
+.box-2 { width: 60px; height: 60px; top: 60%; left: 5%; transform: rotate(-10deg); animation-delay: 2s; }
+.box-3 { width: 30px; height: 30px; top: 80%; left: 45%; transform: rotate(45deg); animation-delay: 4s; }
+.box-4 { width: 50px; height: 50px; top: 20%; right: 10%; transform: rotate(20deg); animation-delay: 1s; }
+.box-5 { width: 70px; height: 70px; top: 50%; right: 5%; transform: rotate(-25deg); animation-delay: 3s; }
 
-        .box-1 {
-            width: 90px;
-            height: 90px;
-            top: 12%;
-            left: 7%;
-            transform: rotate(15deg);
-        }
+@keyframes floatBox {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(20deg); }
+}
 
-        .box-2 {
-            width: 60px;
-            height: 60px;
-            top: 60%;
-            left: 5%;
-            transform: rotate(-10deg);
-            animation-delay: 2s;
-        }
+/* About heading */
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .box-3 {
-            width: 30px;
-            height: 30px;
-            top: 80%;
-            left: 45%;
-            transform: rotate(45deg);
-            animation-delay: 4s;
-        }
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
 
-        .box-4 {
-            width: 50px;
-            height: 50px;
-            top: 20%;
-            right: 10%;
-            transform: rotate(20deg);
-            animation-delay: 1s;
-        }
-
-        .box-5 {
-            width: 70px;
-            height: 70px;
-            top: 50%;
-            right: 5%;
-            transform: rotate(-25deg);
-            animation-delay: 3s;
-        }
-
-        @keyframes floatBox {
-
-            0%,
-            100% {
-                transform: translateY(0) rotate(0deg);
-            }
-
-            50% {
-                transform: translateY(-30px) rotate(20deg);
-            }
-        }
-
-        /* About heading */
-        /* General Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            overflow-x: hidden;
-        }
-
-        /* =========================================
+/* =========================================
    FOUNDER DIVIDER SECTION STYLES
    ========================================= */
 
-        .founder-divider-layer {
-            width: 100%;
-            height: 250px;
-            /* Section ki height */
-            position: relative;
-            overflow: hidden;
-            /* Rich pink gradient background */
-            background: linear-gradient(138deg, #f8f1f5 0%, #f8c8e3 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            /* Soft shadow */
-            z-index: 10;
-            /* Taaki ye sections ke beech ek layer lage */
-        }
+.founder-divider-layer {
+    width: 100%;
+    height: 250px; /* Section ki height */
+    position: relative;
+    overflow: hidden;
+    /* Rich pink gradient background */
+    background: linear-gradient(138deg, #f8f1f5 0%, #f8c8e3 100%); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Soft shadow */
+    z-index: 10; /* Taaki ye sections ke beech ek layer lage */
+}
 
-        /* 1. Parallel Lines Animation Background */
-        .lines-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 200%;
-            /* Zyada width taaki animation smooth chale */
-            height: 100%;
-            /* CSS standard for creating diagonal parallel lines */
-            background-image: repeating-linear-gradient(45deg,
-                    transparent,
-                    transparent 10px,
-                    rgba(255, 255, 255, 0.4) 10px,
-                    rgba(255, 255, 255, 0.4) 20px);
-            animation: moveLines 10s linear infinite;
-            opacity: 0.6;
-        }
+/* 1. Parallel Lines Animation Background */
+.lines-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%; /* Zyada width taaki animation smooth chale */
+    height: 100%;
+    /* CSS standard for creating diagonal parallel lines */
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 255, 255, 0.4) 10px,
+        rgba(255, 255, 255, 0.4) 20px
+    );
+    animation: moveLines 10s linear infinite;
+    opacity: 0.6;
+}
 
-        /* Content Section */
-        /* Services Grid Styling */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            padding: 20px;
-        }
+/* Content Section */
+/* Services Grid Styling */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
 
-        .service-card {
-            background: #fff;
-            border-radius: 15px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-            border-bottom: 3px solid #ff758c;
-        }
+.service-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    border-bottom: 3px solid #ff758c;
+}
 
-        .service-card:hover {
-            transform: translateY(-10px);
-        }
+.service-card:hover {
+    transform: translateY(-10px);
+}
 
-        .service-card i {
-            font-size: 2rem;
-            color: #ff4d6d;
-            margin-bottom: 15px;
-        }
+.service-card i {
+    font-size: 2rem;
+    color: #ff4d6d;
+    margin-bottom: 15px;
+}
 
-        .service-card h3 {
-            font-size: 1.2rem;
-            color: #333;
-            margin-bottom: 10px;
-        }
+.service-card h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 10px;
+}
 
-        .service-card p {
-            font-size: 0.9rem;
-            color: #666;
-        }
+.service-card p {
+    font-size: 0.9rem;
+    color: #666;
+}
 
-        /* Button Styling */
-        .view-all-btn {
-            display: block;
-            margin: 20px auto;
-            background: linear-gradient(45deg, #ff758c, #ff4d6d);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 50px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
-        }
+/* Button Styling */
+.view-all-btn {
+    display: block;
+    margin: 20px auto;
+    background: linear-gradient(45deg, #ff758c, #ff4d6d);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+}
 
-        /* Animation trigger (Pehele wale JS se connected) */
-        .float-content.active {
-            display: block;
-            animation: slideInRightToLeft 0.7s ease-out forwards;
-        }
+/* Animation trigger (Pehele wale JS se connected) */
+.float-content.active {
+    display: block;
+    animation: slideInRightToLeft 0.7s ease-out forwards;
+}
 
-        @keyframes slideInRightToLeft {
-            0% {
-                opacity: 0;
-                transform: translateX(100px);
-            }
+@keyframes slideInRightToLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/* Content section */
+/* Keyframes for Moving Lines from Right to Left */
+@keyframes moveLines {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Half width tak move karega */
+    }
+}
 
-            100% {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
+/* 2. Content Styling */
+.founder-content {
+    position: relative;
+    z-index: 2; /* Lines ke upar dikhega */
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
 
-        /* Content section */
-        /* Keyframes for Moving Lines from Right to Left */
-        @keyframes moveLines {
-            0% {
-                transform: translateX(0);
-            }
+.founder-info-block {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center alignment */
+    gap: 30px; /* Image aur text ke beech ka gap */
+}
 
-            100% {
-                transform: translateX(-50%);
-                /* Half width tak move karega */
-            }
-        }
+/* Circular Image Wrapper */
+.founder-image-wrapper {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid #fff; /* White border */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    flex-shrink: 0; /* Image squeeze na ho */
+    transition: transform 0.3s ease;
+}
 
-        /* 2. Content Styling */
-        .founder-content {
-            position: relative;
-            z-index: 2;
-            /* Lines ke upar dikhega */
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+/* Image styling */
+.founder-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Image fit ho jaye container mein */
+}
 
-        .founder-info-block {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            /* Center alignment */
-            gap: 30px;
-            /* Image aur text ke beech ka gap */
-        }
+/* Text Container Styling */
+.founder-text-wrapper {
+    display: flex;
+    flex-direction: column;
+}
 
-        /* Circular Image Wrapper */
-        .founder-image-wrapper {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            border: 4px solid #fff;
-            /* White border */
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            flex-shrink: 0;
-            /* Image squeeze na ho */
-            transition: transform 0.3s ease;
-        }
+/* "Founder:- Seema Katara" styling */
+.founder-name {
+    font-family: 'Playfair Display', serif; /* Premium Font */
+    font-size: 2rem;
+    font-weight: 700;
+    color: #831843; /* Darker pink/maroon for contrast */
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
 
-        /* Image styling */
-        .founder-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            /* Image fit ho jaye container mein */
-        }
+/* Tagline styling */
+.founder-tagline {
+    font-size: 1rem;
+    color: #be185d;
+    font-weight: 300;
+    font-style: italic;
+}
 
-        /* Text Container Styling */
-        .founder-text-wrapper {
-            display: flex;
-            flex-direction: column;
-        }
+/* Simple Hover Effect on Image */
+.founder-divider-layer:hover .founder-image-wrapper {
+    transform: scale(1.05) rotate(5deg);
+}
 
-        /* "Founder:- Seema Katara" styling */
-        .founder-name {
-            font-family: 'Playfair Display', serif;
-            /* Premium Font */
-            font-size: 2rem;
-            font-weight: 700;
-            color: #831843;
-            /* Darker pink/maroon for contrast */
-            margin-bottom: 5px;
-            letter-spacing: 0.5px;
-        }
-
-        /* Tagline styling */
-        .founder-tagline {
-            font-size: 1rem;
-            color: #be185d;
-            font-weight: 300;
-            font-style: italic;
-        }
-
-        /* Simple Hover Effect on Image */
-        .founder-divider-layer:hover .founder-image-wrapper {
-            transform: scale(1.05) rotate(5deg);
-        }
-
-        /* =========================================
+/* =========================================
    RESPONSIVE DESIGN (Mobile ke liye)
    ========================================= */
 
-        /* About heading style  */
-        /* Container: Layer jo Home aur About ke beech fit hogi */
-        .trending-founder-layer {
-            width: 100%;
-            min-height: 200px;
-            background: #fff5f7;
-            /* Very light base color */
-            position: relative;
-            overflow: hidden;
-            /* Bahar nikalte hue orbs ko chupane ke liye */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 0;
-        }
+/* About heading style  */
+/* Container: Layer jo Home aur About ke beech fit hogi */
+.trending-founder-layer {
+    width: 100%;
+    min-height: 200px;
+    background: #fff5f7; /* Very light base color */
+    position: relative;
+    overflow: hidden; /* Bahar nikalte hue orbs ko chupane ke liye */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+}
 
-        /* Background Glow Orbs - Ye trendy feel dete hain */
-        .glow-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(60px);
-            z-index: 1;
-            opacity: 0.6;
-        }
+/* Background Glow Orbs - Ye trendy feel dete hain */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 1;
+    opacity: 0.6;
+}
 
-        .orb-1 {
-            width: 250px;
-            height: 250px;
-            background: #ffcce5;
-            /* Pinkish Glow */
-            top: -50px;
-            left: 10%;
-            animation: float 8s ease-in-out infinite alternate;
-        }
+.orb-1 {
+    width: 250px; height: 250px;
+    background: #ffcce5; /* Pinkish Glow */
+    top: -50px; left: 10%;
+    animation: float 8s ease-in-out infinite alternate;
+}
 
-        .orb-2 {
-            width: 300px;
-            height: 300px;
-            background: #fff4cc;
-            /* Golden Glow */
-            bottom: -80px;
-            right: 15%;
-            animation: float 12s ease-in-out infinite alternate-reverse;
-        }
+.orb-2 {
+    width: 300px; height: 300px;
+    background: #fff4cc; /* Golden Glow */
+    bottom: -80px; right: 15%;
+    animation: float 12s ease-in-out infinite alternate-reverse;
+}
 
-        .orb-3 {
-            width: 150px;
-            height: 150px;
-            background: #e0f2fe;
-            /* Light Blue Glow for contrast */
-            top: 20%;
-            right: 40%;
-            animation: float 6s ease-in-out infinite;
-        }
+.orb-3 {
+    width: 150px; height: 150px;
+    background: #e0f2fe; /* Light Blue Glow for contrast */
+    top: 20%; right: 40%;
+    animation: float 6s ease-in-out infinite;
+}
 
-        @keyframes float {
-            from {
-                transform: translate(0, 0);
-            }
+@keyframes float {
+    from { transform: translate(0, 0); }
+    to { transform: translate(30px, 40px); }
+}
 
-            to {
-                transform: translate(30px, 40px);
-            }
-        }
+/* Founder Glass Card - Modern Glassmorphism Look */
+.founder-card-glass {
+    position: relative;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px); /* Glass effect */
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 30px 60px;
+    border-radius: 100px; /* Capsule shape trending hai */
+    display: flex;
+    margin-top: 9px;
+    align-items: center;
+    gap: 40px;
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.1);
 
-        /* Founder Glass Card - Modern Glassmorphism Look */
-        .founder-card-glass {
-            position: relative;
-            z-index: 5;
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(10px);
-            /* Glass effect */
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            padding: 30px 60px;
-            border-radius: 100px;
-            /* Capsule shape trending hai */
-            display: flex;
-            margin-top: 9px;
-            align-items: center;
-            gap: 40px;
-            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.1);
-
-        }
-
-        .position-relative {
-            position: relative;
-            margin-top: -85px;
-            /* Founder card ko thoda upar laane ke liye */
-        }
+}
+.position-relative {
+    position: relative;
+    margin-top: -85px; /* Founder card ko thoda upar laane ke liye */
+}
 
 
-        /* Image Frame with Rotating Border */
-        .circle-frame {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            padding: 5px;
-            background: linear-gradient(45deg, #ff758c, #ff7eb3, #ffd700);
-            position: relative;
-        }
+/* Image Frame with Rotating Border */
+.circle-frame {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3, #ffd700);
+    position: relative;
+}
 
-        .circle-frame img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid white;
-        }
+.circle-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+}
 
-        /* Text Styling */
-        .badge {
-            font-size: 10px;
-            letter-spacing: 2px;
-            color: #ff4d6d;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
+/* Text Styling */
+.badge {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ff4d6d;
+    font-weight: 700;
+    text-transform: uppercase;
+}
 
-        .founder-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            color: #333;
-            margin: 5px 0;
-        }
+.founder-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #333;
+    margin: 5px 0;
+}
 
-        .experience-text {
-            font-size: 1.1rem;
-            color: #666;
-            font-style: italic;
-        }
+.experience-text {
+    font-size: 1.1rem;
+    color: #666;
+    font-style: italic;
+}
+/*  Mobile resonsive*/
+/* Mobile View ke liye Capsule Design */
+@media (max-width: 768px) {
+    .trending-founder-layer {
+        padding: 20px 10px;
+        background: #fdf2f5; /* Light pinkish background jaisa image mein hai */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 
-        /*  */
+    .founder-card-glass {
+        display: flex;
+        flex-direction: row; /* Capsule look ke liye image aur text side-by-side */
+        align-items: center;
+        background: rgba(255, 255, 255, 0.9); /* White glass effect */
+        border-radius: 100px; /* Isse exact capsule shape banega */
+        padding: 10px 25px 10px 10px; /* Right side extra padding capsule feel ke liye */
+        box-shadow: 0 10px 25px rgba(255, 77, 125, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        max-width: 95%;
+        margin: 0 auto;
+        gap: 15px;
+    }
 
-        /* --- Layer 3: About Content Glass Card --- */
-        .about-glass-card {
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(1px);
-            padding: 60px;
-            border-radius: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            position: relative;
-            z-index: 10;
-        }
+    .image-section {
+        flex-shrink: 0;
+    }
 
-        .parlor-didi-badge {
-            background: #7d83e0;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 5px;
-            font-size: 14px;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 15px;
-        }
+    .circle-frame {
+        width: 80px; /* Mobile ke liye size adjust kiya gaya hai */
+        height: 80px;
+        border-radius: 50%;
+        padding: 3px;
+        background: linear-gradient(45deg, #ff4d7d, #ff9a9e); /* Orange-Pink gradient border */
+    }
 
-        .about-title {
-            font-family: 'Playfair Display', serif;
-            font-weight: 800;
-            color: #2c3e50;
-        }
+    .circle-frame img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid white;
+    }
 
-        .accent-text {
-            color: #ff4d7d;
-        }
+    .text-section {
+        text-align: left; /* Side-by-side view mein text left aligned rahega */
+    }
 
-        .fancy-divider {
-            height: 4px;
-            width: 100px;
-            background: #ff4d7d;
-            margin: 20px auto;
-            border-radius: 10px;
-            position: relative;
-        }
+    .badge {
+        font-size: 9px;
+        letter-spacing: 1px;
+        color: #ff4d7d;
+        font-weight: 700;
+        display: block;
+        margin-bottom: 4px;
+    }
 
-        .fancy-divider span {
-            position: absolute;
-            width: 20px;
-            height: 10px;
-            background: #ff4d7d;
-            top: -3px;
-            left: 40%;
-            border-radius: 50%;
-            border: 2px solid white;
-        }
+    .founder-title {
+        font-size: 18px; /* image_27ad3a.png ke comparison mein optimized */
+        margin: 0;
+        color: #2d3436;
+        font-family: 'Playfair Display', serif; /* Agar font available hai */
+    }
 
-        .about-description p {
-            font-size: 1.1rem;
-            line-height: 1.9;
-            color: #555;
-            margin-bottom: 20px;
-        }
+    .experience-text {
+        font-size: 12px;
+        margin: 2px 0 0 0;
+        color: #636e72;
+    }
 
-        /* Best services section */
-        body {
-            background-color: #f8f9fa;
-            padding-top: 50px;
-        }
+    /* Background orbs ko mobile par chhota ya hide karne ke liye */
+    .glow-orb {
+        display: none; 
+    }
+}
+/*  */
 
-        .stat-item {
-            position: relative;
-            z-index: 100;
-            /* Isse shapes ke upar buttons aa jayenge */
-            padding: 25px;
-            background: #fff;
-            border-radius: 20px;
-            cursor: pointer !important;
-            /* Cursor pointer forced */
-            transition: all 0.3s ease;
-            border: 2px solid #f0f0f0;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            text-align: center;
-        }
+/* --- Layer 3: About Content Glass Card --- */
+.about-glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(1px);
+    padding: 60px;
+    border-radius: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    z-index: 10;
+}
 
-        /* Background shapes ko click se hatane ke liye pointer-events none karein */
-        .animation-shapes,
-        .glow-orb {
-            pointer-events: none;
-            z-index: 1;
-        }
+.parlor-didi-badge {
+    background: #7d83e0;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 15px;
+}
 
-        .stat-item i {
-            font-size: 2rem;
-            color: #ff758c;
-            margin-bottom: 10px;
-        }
+.about-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    color: #2c3e50;
+}
+
+.accent-text {
+    color: #ff4d7d;
+}
+
+.fancy-divider {
+    height: 4px;
+    width: 100px;
+    background: #ff4d7d;
+    margin: 20px auto;
+    border-radius: 10px;
+    position: relative;
+}
+
+.fancy-divider span {
+    position: absolute;
+    width: 20px;
+    height: 10px;
+    background: #ff4d7d;
+    top: -3px;
+    left: 40%;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.about-description p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #555;
+    margin-bottom: 20px;
+}
+/* Best services section */
+body { background-color: #f8f9fa; padding-top: 50px; }
+
+    .stat-item {
+        position: relative;
+        z-index: 100; /* Isse shapes ke upar buttons aa jayenge */
+        padding: 25px;
+        background: #fff;
+        border-radius: 20px;
+        cursor: pointer !important; /* Cursor pointer forced */
+        transition: all 0.3s ease;
+        border: 2px solid #f0f0f0;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        text-align: center;
+    }
+
+/* Background shapes ko click se hatane ke liye pointer-events none karein */
+.animation-shapes, .glow-orb {
+    pointer-events: none; 
+    z-index: 1;
+}
+
+        .stat-item i { font-size: 2rem; color: #ff758c; margin-bottom: 10px; }
 
         /* Active Button State */
         .stat-item.active {
@@ -747,7 +723,7 @@
             background: white;
             padding: 20px;
             border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             display: flex;
             justify-content: center;
             gap: 20px;
@@ -760,885 +736,1608 @@
             height: auto;
         }
 
-        /*                               */
-        /* --- Services Section --- */
-        .services-grid {
-            display: grid;
-            gap: 30px;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        }
+/* --- Services Section --- */
+.services-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
 
-        .s-card {
-            position: relative;
-            height: 480px;
-            border-radius: 25px;
-            overflow: hidden;
-            cursor: pointer;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
-        }
+.s-card {
+    position: relative;
+    height: 480px;
+    border-radius: 25px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
 
-        .s-img {
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            transition: var(--transition);
-        }
+.s-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: var(--transition);
+}
 
-        .s-info {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            padding: 40px 30px;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
-            color: white;
-            transform: translateY(40px);
-            transition: var(--transition);
-        }
+.s-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 30px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    color: white;
+    transform: translateY(40px);
+    transition: var(--transition);
+}
 
-        .s-card:hover .s-img {
-            transform: scale(1.1);
-        }
+.s-card:hover .s-img {
+    transform: scale(1.1);
+}
 
-        .s-card:hover .s-info {
-            transform: translateY(0);
-            background: linear-gradient(transparent, var(--dark-pink));
-        }
+.s-card:hover .s-info {
+    transform: translateY(0);
+    background: linear-gradient(transparent, var(--dark-pink));
+}
 
-        .price {
-            margin-top: 15px;
-            font-weight: 600;
-            color: #ffdae4;
-            font-size: 1.1rem;
-        }
+.price {
+    margin-top: 15px;
+    font-weight: 600;
+    color: #ffdae4;
+    font-size: 1.1rem;
+}
 
-        /* --- Badges & Elements --- */
-        .badge-pink {
-            background: #957d82;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            display: inline-block;
-            margin-bottom: 15px;
-        }
+/* --- Badges & Elements --- */
+.badge-pink {
+    background: #957d82;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 15px;
+}
 
-        .badge-new {
-            background: var(--pink);
-            color: white;
-            font-size: 10px;
-            padding: 4px 12px;
-            border-radius: 5px;
-            text-transform: uppercase;
-            font-weight: 700;
-            margin-bottom: 12px;
-            display: inline-block;
-        }
+.badge-new {
+    background: var(--pink);
+    color: white;
+    font-size: 10px;
+    padding: 4px 12px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: inline-block;
+}
 
-        .divider {
-            width: 70px;
-            height: 3px;
-            background: var(--pink);
-            margin: 15px 0;
-        }
+.divider {
+    width: 70px;
+    height: 3px;
+    background: var(--pink);
+    margin: 15px 0;
+}
 
-        /* --- Offer Section --- */
-        .offer-cta-section {
-            background: linear-gradient(rgba(255, 240, 245, 0.9), rgba(255, 240, 245, 0.9)),
+/* --- Offer Section --- */
+.offer-cta-section {
+    background: linear-gradient(rgba(255, 240, 245, 0.9), rgba(255, 240, 245, 0.9)), 
                 url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=1500');
-            background-size: cover;
-            background-attachment: fixed;
-            padding: 80px 0;
-        }
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 80px 0;
+}
 
-        .offer-box {
-            padding: 60px 40px;
-            border-radius: 50px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
-            border: 1px solid #fce4ec;
-            background: linear-gradient(45deg, #ffafbd, #ffc3a0, #ffafbd);
-            background-size: 200% 200%;
-            animation: moveGradient 5s ease infinite;
-        }
+.offer-box {
+    padding: 60px 40px;
+    border-radius: 50px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid #fce4ec;
+    background: linear-gradient(45deg, #ffafbd, #ffc3a0, #ffafbd);
+    background-size: 200% 200%;
+    animation: moveGradient 5s ease infinite;
+}
 
-        @keyframes moveGradient {
-            0% {
-                background-position: 0% 50%;
-            }
+@keyframes moveGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
 
-            50% {
-                background-position: 100% 50%;
-            }
+.blink-tag {
+    background-color: #ff0055;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-weight: bold;
+    animation: blinker 2s linear infinite;
+    display: inline-block;
+    margin-bottom: 15px;
+}
 
-            100% {
-                background-position: 0% 50%;
-            }
-        }
+@keyframes blinker {
+    50% { opacity: 0; transform: scale(1.1); }
+}
 
-        .blink-tag {
-            background-color: #ff0055;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 50px;
-            font-weight: bold;
-            animation: blinker 2s linear infinite;
-            display: inline-block;
-            margin-bottom: 15px;
-        }
+.promo-code-wrap {
+    display: inline-block;
+    padding: 10px 30px;
+    border: 2px dashed #ff69b4;
+    border-radius: 50px;
+    background: #fff5f8;
+}
 
-        @keyframes blinker {
-            50% {
-                opacity: 0;
-                transform: scale(1.1);
-            }
-        }
+/* Mobile Responsive for Offer CTA Section */
+@media (max-width: 768px) {
+    /* Section ki overall padding kam ki */
+    .offer-cta-section {
+        padding: 40px 0 !important; /* py-80 ko mobile par 40px kiya */
+    }
 
-        .promo-code-wrap {
-            display: inline-block;
-            padding: 10px 30px;
-            border: 2px dashed #ff69b4;
-            border-radius: 50px;
-            background: #fff5f8;
-        }
+    /* Offer Box ke andar ki space choti ki */
+    .offer-box {
+        padding: 30px 20px !important;
+        margin: 0 15px; /* Side se thodi jagah chodi */
+        border-radius: 15px !important;
+    }
 
-        /* --- Footer & Social --- */
-        .footer-simple {
-            background-color: #fff;
-            border-top: 1px solid #eee;
-        }
+    /* Limited Time Offer Tag */
+    .blink-tag {
+        font-size: 0.75rem !important;
+        padding: 4px 10px !important;
+    }
 
-        .social-links a {
-            color: #333;
-            font-size: 1.5rem;
-            margin: 0 15px;
-            transition: 0.3s;
-            text-decoration: none;
-        }
+    /* Main Heading "Book Online & Save Big" */
+    .offer-content h2 {
+        font-size: 1.6rem !important; /* Heading size chota kiya */
+        line-height: 1.2;
+    }
 
-        .social-links a:hover {
-            color: var(--pink);
-        }
+    /* Paragraph Text */
+    .offer-content p.lead {
+        font-size: 0.9rem !important; /* Text size kam kiya */
+        line-height: 1.5;
+        margin-bottom: 20px !important;
+    }
 
-        .text-pink {
-            color: var(--pink) !important;
-        }
+    /* Promo Code Box */
+    .promo-code-wrap {
+        margin-bottom: 20px !important;
+    }
 
-        /* Initial Hidden State */
-        .tab-content {
-            display: none !important;
-            opacity: 0;
-            transform: translateY(20px);
-        }
+    .promo-text {
+        font-size: 0.95rem !important;
+        padding: 8px 15px !important;
+    }
 
-        /* Jab active ho tab dikhe */
-        .tab-content.active-content {
-            display: block !important;
-            opacity: 1;
-            transform: translateY(0);
-            transition: all 0.4s ease;
-        }
+    /* Button "Book My Appointment" */
+    .nav-btn.d-inline-block {
+        padding: 10px 20px !important;
+        font-size: 0.9rem !important;
+        width: 100%; /* Mobile par button full width accha lagta hai */
+        max-width: 250px; /* Lekin zyada bada na ho */
+    }
+}
 
-        .hero-slideshow .slide:nth-child(1) {
-            animation-delay: 0s;
-        }
+/* --- Footer & Social --- */
+.footer-simple {
+    background-color: #fff;
+    border-top: 1px solid #eee;
+}
 
-        .hero-slideshow .slide:nth-child(2) {
-            animation-delay: 4s;
-        }
+.social-links a {
+    color: #333;
+    font-size: 1.5rem;
+    margin: 0 15px;
+    transition: 0.3s;
+    text-decoration: none;
+}
 
-        .hero-slideshow .slide:nth-child(3) {
-            animation-delay: 8s;
-        }
+.social-links a:hover {
+    color: var(--pink);
+}
 
-        /* Agar 4th image hai toh delay 12s aur total time 16s kar dena */
+.text-pink { color: #ff4d7d; }
 
-        @keyframes slideAnimation {
-            0% {
-                transform: translateX(100%);
-                opacity: 0;
-            }
+/* Main Container Jo Scroll Hoga */
+.review-scroll-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px;
+    scroll-behavior: smooth;
+}
 
-            5% {
-                transform: translateX(0);
-                opacity: 1;
-            }
+/* Chrome/Safari ke liye scrollbar hide karne ke liye */
+.review-scroll-container::-webkit-scrollbar {
+    display: none;
+}
 
-            30% {
-                transform: translateX(0);
-                opacity: 1;
-            }
+/* Individual Rectangle Card */
+.review-card {
+    min-width: 300px;
+    max-width: 350px;
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); /* Soft Shadow */
+    border-top: 4px solid #ff4d7d; /* Pink accent line */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
 
-            35% {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
+.review-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff4d7d;
+}
 
-            100% {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
-        }
+/* Header inside Card */
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.review-header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
 
-        .hero-container {
-            position: relative;
-            z-index: 10;
-            /* Ye slideshow ki overlay layer (z-index 5) se upar hona chahiye */
-        }
+.review-header h5 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 600;
+}
 
-        @media (max-width: 991px) {
-            .navbar-collapse {
-                background: white;
-                padding: 20px;
-                border-radius: 15px;
-                margin-top: 10px;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            }
+.stars {
+    color: #ffb400; /* Gold color for stars */
+    font-size: 0.9rem;
+    margin-top: 2px;
+}
 
-            .nav-btn {
-                text-align: center;
-                margin-top: 10px;
-            }
-        }
+.review-card p {
+    font-style: italic;
+    color: #555;
+    line-height: 1.5;
+    margin: 10px 0;
+    flex-grow: 1;
+}
 
-        @media (max-width: 991px) {
-            .navbar-collapse {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                /* Shuruat mein screen ke bahar right mein */
-                width: 280px;
-                height: 100vh;
-                background: white;
-                transition: 0.4s ease-in-out;
-                display: block !important;
-                /* Bootstrap default ko override karne ke liye */
-                z-index: 9999;
-                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
-                padding: 20px;
-            }
+.review-date {
+    font-size: 0.85rem;
+    color: #999;
+    margin-top: 10px;
+}
 
-            /* Jab menu open ho (show class lagne par) */
-            .navbar-collapse.show {
-                right: 0;
-                /* Screen ke andar aa jayega */
-            }
+/* Owner Reply Styling */
+.owner-reply {
+    background: #fff5f7;
+    border-left: 3px solid #ff4d7d;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
 
-            .navbar-nav {
-                flex-direction: column;
-                align-items: flex-start !important;
-            }
+.owner-tag {
+    font-weight: bold;
+    color: #ff4d7d;
+    display: block;
+    margin-bottom: 5px;
+}/* Mobile Responsive */
+@media (max-width: 768px) {
+    /* Main Heading ko chota karne ke liye */
+    #reviews h2 {
+        font-size: 1.5rem !important; /* Heading size kam kiya */
+        margin-bottom: 10px;
+    }
 
-            .main-info-list {
-                width: 100%;
-                padding: 10px 0;
-                border-bottom: 1px solid #f0f0f0;
-            }
+    #reviews p.text-muted {
+        font-size: 0.85rem; /* Sub-text chota kiya */
+    }
 
-            .nav-btn {
-                width: 100%;
-                margin-top: 15px;
-            }
-        }
+    /* Scroll container ki padding kam ki */
+    .review-scroll-container {
+        padding: 10px 15px !important;
+        gap: 12px !important; /* Cards ke beech ki jagah kam ki */
+    }
 
-        @media (max-width: 767px) {
+    /* Review Card ko chota kiya */
+    .review-card {
+        min-width: 260px !important; /* Width kam ki taaki phone par fit aaye */
+        max-width: 260px !important;
+        padding: 15px !important; /* Card ke andar ki jagah kam ki */
+        border-radius: 12px !important;
+    }
 
-            /* 1. Parent Row ko flex-nowrap karke stack hone se rokna */
-            .container.mt-5 .row.text-center.g-3 {
-                display: flex !important;
-                flex-wrap: nowrap !important;
-                /* Force cards to stay in one line */
-                overflow-x: auto;
-                /* Agar screen bahut choti ho toh scroll mil jaye */
-                padding-bottom: 10px;
-            }
+    /* User Image aur Name chota kiya */
+    .review-header img {
+        width: 35px !important; /* Avatar chota kiya */
+        height: 35px !important;
+    }
 
-            /* 2. Har column (col-md-4) ki width 33% fix karna */
-            .container.mt-5 .col-md-4 {
-                flex: 0 0 33.33% !important;
-                max-width: 33.33% !important;
-                padding: 0 5px !important;
-                /* Gap manage karne ke liye */
-            }
+    .review-header h5 {
+        font-size: 0.9rem !important; /* Name chota kiya */
+    }
 
-            /* 3. Stat Item (Card) ka size mobile ke hisab se chota karna */
-            .stat-item {
-                padding: 10px 5px !important;
-                /* Padding kam ki taki text fit ho */
-                min-height: 80px;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-            }
+    .stars {
+        font-size: 0.7rem !important; /* Stars chote kiye */
+    }
 
-            .stat-item i {
-                font-size: 1.2rem !important;
-                margin-bottom: 5px !important;
-            }
+    /* Review Text chota kiya */
+    .review-card p {
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
+        margin-top: 8px !important;
+    }
 
-            .stat-item p {
-                font-size: 9px !important;
-                /* Bahut chota font taki "Trusted Clients" ek line mein aaye */
-                line-height: 1.1;
-                font-weight: 600;
-                text-transform: uppercase;
-                white-space: normal;
-                /* Text wrap hone dega */
-            }
+    .review-date {
+        font-size: 0.7rem !important;
+    }
 
-            /* 4. Content Display Area (Jahan logo hai) */
-            .content-display-wrapper {
-                margin-top: 15px !important;
-            }
+    /* Owner Reply section ko compact kiya */
+    .owner-reply {
+        padding: 8px !important;
+        margin-top: 10px !important;
+        font-size: 0.8rem !important;
+    }
 
-            .content-card img {
-                max-width: 100px !important;
-                /* AirroGo logo ka size mobile pe control */
-            }
-        }
+    .owner-tag {
+        font-size: 0.75rem !important;
+    }
+}
+.tab-content {
+    display: none !important;
+    opacity: 0;
+    transform: translateY(20px);
+}
 
-        .counter-box {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+/* Jab active ho tab dikhe */
+.tab-content.active-content {
+    display: block !important;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.4s ease;
+}
+.hero-slideshow .slide:nth-child(1) { animation-delay: 0s; }
+.hero-slideshow .slide:nth-child(2) { animation-delay: 4s; }
+.hero-slideshow .slide:nth-child(3) { animation-delay: 8s; }
+/* Agar 4th image hai toh delay 12s aur total time 16s kar dena */
 
-        /* =========================================
+@keyframes slideAnimation {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    5% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    30% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    35% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+.hero-container {
+    position: relative;
+    z-index: 10; /* Ye slideshow ki overlay layer (z-index 5) se upar hona chahiye */
+}
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .nav-btn {
+        text-align: center;
+        margin-top: 10px;
+    }
+}
+@media (max-width: 991px) {
+    .navbar-collapse {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Shuruat mein screen ke bahar right mein */
+        width: 280px;
+        height: 100vh;
+        background: white;
+        transition: 0.4s ease-in-out;
+        display: block !important; /* Bootstrap default ko override karne ke liye */
+        z-index: 9999;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        padding: 20px;
+    }
+
+    /* Jab menu open ho (show class lagne par) */
+    .navbar-collapse.show {
+        right: 0; /* Screen ke andar aa jayega */
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+
+    .main-info-list {
+        width: 100%;
+        padding: 10px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .nav-btn {
+        width: 100%;
+        margin-top: 15px;
+    }
+}
+@media (max-width: 767px) {
+    /* 1. Parent Row ko flex-nowrap karke stack hone se rokna */
+    .container.mt-5 .row.text-center.g-3 {
+        display: flex !important;
+        flex-wrap: nowrap !important; /* Force cards to stay in one line */
+        overflow-x: auto; /* Agar screen bahut choti ho toh scroll mil jaye */
+        padding-bottom: 10px;
+    }
+
+    /* 2. Har column (col-md-4) ki width 33% fix karna */
+    .container.mt-5 .col-md-4 {
+        flex: 0 0 33.33% !important;
+        max-width: 33.33% !important;
+        padding: 0 5px !important; /* Gap manage karne ke liye */
+    }
+
+    /* 3. Stat Item (Card) ka size mobile ke hisab se chota karna */
+    .stat-item {
+        padding: 10px 5px !important; /* Padding kam ki taki text fit ho */
+        min-height: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .stat-item i {
+        font-size: 1.2rem !important;
+        margin-bottom: 5px !important;
+    }
+
+    .stat-item p {
+        font-size: 9px !important; /* Bahut chota font taki "Trusted Clients" ek line mein aaye */
+        line-height: 1.1;
+        font-weight: 600;
+        text-transform: uppercase;
+        white-space: normal; /* Text wrap hone dega */
+    }
+
+    /* 4. Content Display Area (Jahan logo hai) */
+    .content-display-wrapper {
+        margin-top: 15px !important;
+    }
+    
+    .content-card img {
+        max-width: 100px !important; /* AirroGo logo ka size mobile pe control */
+    }
+}
+     .counter-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* =========================================
 --- PREMIUM STATS SECTION STYLES --- 
 =========================================
 */
 
-        /* 1. SECTION BACKGROUND (Marble Texture) */
-        .premium-stats-section {
-            position: relative;
-            background-color: #fdfafb;
-            /* Fallback light pinkish color */
-            background-image: url('https://images.unsplash.com/photo-1722181366203-8822cc2256f7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aW5kaWFuJTIwYnJpZGFsJTIwbWFrZXVwfGVufDB8fDB8fHww');
-            /* High-quality Marble Texture */
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            /* Parallax effect for trendy look */
-            overflow: hidden;
-        }
-
-        /* Add a soft gradient overlay for text readability */
-        .premium-stats-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(rgba(255, 250, 250, 0.7), rgba(255, 255, 255, 0.9));
-            z-index: 1;
-        }
-
-        .premium-stats-section .container {
-            position: relative;
-            z-index: 2;
-            /* Content above the overlay */
-        }
-
-        /* 2. COUNTER BOX STYLING */
-        .counter-box {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.3s ease-out;
-        }
-
-        /* Glowing/Neumorphic Effect on Hover */
-        .glow-effect:hover {
-            transform: translateY(-10px);
-            /* Box moves up on hover */
-        }
-
-        /* 3. CIRCLE PROGRESS STYLING (Decorated) */
-        .circle-progress {
-            position: relative;
-            width: 150px;
-            height: 150px;
-            /* FILL COLOR ADJUSTMENT: Yahan se box ke andar ka color badlein */
-            background: #83f3f1f9;
-            border-radius: 50%;
-            box-shadow: 0 10px 25px rgba(89, 252, 1, 0.13);
-        }
-
-        .circle-progress:hover {
-            box-shadow: 0 15px 45px rgba(255, 77, 125, 0.2);
-            /* Enhanced glow on hover */
-        }
-
-        .circle-progress svg {
-            width: 150px;
-            height: 150px;
-            transform: rotate(-90deg);
-            /* Start progress from top */
-        }
-
-        .circle-progress circle {
-            fill: none;
-            stroke: #eee;
-            /* Light Grey background border */
-            stroke-width: 8;
-            stroke-linecap: round;
-        }
-
-        /* 4. NEW GRADIENT FILLING (Gold to Pink) */
-        .circle-progress .progress-bar-gradient {
-            /* PROGRESS COLOR: Yahan se bar ka color badlein */
-            stroke: #ff4d7d;
-            stroke-width: 9;
-            stroke-linecap: round;
-            stroke-dasharray: 440;
-            stroke-dashoffset: 440;
-            /* Initial */
-            transition: stroke-dashoffset 2s ease-out;
-        }
-
-        /* 5. TEXT STYLING */
-        .counter-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-        }
-
-        .counter-text h2.count-num {
-            font-size: 36px;
-            font-weight: 800;
-            margin-bottom: -5px;
-            color: #2c3e50;
-            font-family: 'Playfair Display', serif;
-            /* Premium Font */
-        }
-
-        .counter-text span {
-            font-size: 13px;
-            color: #888;
-            text-transform: uppercase;
-            font-weight: 500;
-            letter-spacing: 1px;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        /* Container jo images ko screen se bahar jane par chupayega */
-        .marquee-container {
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            padding: 20px 0;
-            background: #f0eded;
-            /* Aap apne according color change kar sakte hain */
-        }
-
-        /* Animation wrapper */
-        .marquee-content {
-            display: inline-flex;
-            gap: 30px;
-            /* Images ke beech ka gap */
-            animation: scroll-left 25s linear infinite;
-            /* Speed yahan se control karein */
-        }
-
-        .marquee-content img {
-            width: 250px;
-            /* Image size */
-            height: 250px;
-            object-fit: cover;
-            border-radius: 19px;
-            /* Trendy rounded corners */
-            border: 2px solid #ff4d7d;
-            /* Pink border */
-            transition: transform 0.4s ease;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Hover karne par animation pause ho jaye aur image badi ho */
-        .marquee-container:hover .marquee-content {
-            animation-play-state: paused;
-        }
-
-        .marquee-content img:hover {
-            transform: scale(1.1);
-            border-color: #ffd700;
-            /* Gold border on hover */
-        }
-
-        /* .py-5 {
-            padding-top: 1rem !important;
-            padding-bottom: 2rem !important;
-        } */
-
-        /* Animation Keyframes */
-        @keyframes scroll-left {
-            0% {
-                transform: translateX(0);
-            }
-
-            100% {
-                transform: translateX(-50%);
-                /* Half images cross hone par loop reset */
-            }
-        }
-
-        /* Mobile responsive fixes */
-        @media (max-width: 768px) {
-            .marquee-content img {
-                width: 150px;
-                height: 150px;
-            }
-
-            .marquee-content {
-                animation: scroll-left 25s linear infinite;
-                /* Mobile par thoda tez loop */
-            }
-
-            .marquee-container:hover .marquee-content {
-                animation-play-state: paused;
-            }
-
-        }
-
-        /* --- UPDATED MOBILE RESPONSIVE CODE --- */
-        @media (max-width: 767px) {
-
-            /* 1. Parent Row: Ensure it doesn't cut off other circles */
-            .row:has(.circle-progress) {
-                display: flex !important;
-                flex-direction: row !important;
-                flex-wrap: nowrap !important;
-                /* Stacking bilkul band */
-                justify-content: space-around !important;
-                /* Proper spacing teeno ke beech */
-                align-items: center !important;
-                width: 100vw !important;
-                /* Full screen width use karega */
-                margin: 0 !important;
-                padding: 10px 5px !important;
-                overflow: visible !important;
-                /* Taki circles dikhein */
-            }
-
-            /* 2. Column Adjustment: Equal distribution */
-            .row:has(.circle-progress)>div[class*="col-"] {
-                flex: 1 1 33% !important;
-                /* Teeno ko barabar 33% space dena */
-                max-width: 33% !important;
-                padding: 0 !important;
-                display: flex !important;
-                justify-content: center !important;
-            }
-
-            /* 3. Circle Container: 80px size fits better for 3-in-a-row on mobile */
-            .circle-progress {
-                width: 80px !important;
-                height: 80px !important;
-                background: #83f3f1 !important;
-                /* Same Cyan as requested */
-                border-radius: 50% !important;
-                position: relative !important;
-                display: flex !important;
-                justify-content: center !important;
-                align-items: center !important;
-            }
-
-            /* 4. Text Overlay: Perfect center fix */
-            .counter-text {
-                position: absolute !important;
-                top: 50% !important;
-                left: 50% !important;
-                transform: translate(-50%, -50%) !important;
-                text-align: center !important;
-                width: 100% !important;
-                z-index: 10 !important;
-            }
-
-            .counter-text h2.count-num {
-                font-size: 15px !important;
-                margin: 0 !important;
-                line-height: 1 !important;
-                font-weight: 800 !important;
-            }
-
-            .counter-text span {
-                font-size: 6px !important;
-                /* Text chota kiya taki circle ke andar rahe */
-                font-weight: 700 !important;
-                display: block !important;
-                text-transform: uppercase !important;
-                margin-top: 1px !important;
-            }
-
-            /* 5. SVG Progress: Responsive to 80px container */
-            .circle-progress svg {
-                width: 80px !important;
-                height: 80px !important;
-                position: absolute !important;
-                top: 0;
-                left: 0;
-                z-index: 5 !important;
-            }
-
-            .circle-progress svg circle {
-                r: 36 !important;
-                /* Adjusted for 80px */
-                cx: 40 !important;
-                cy: 40 !important;
-                stroke-width: 4 !important;
-            }
-        }
-
-        /* 1. Logo Container styling */
-        .logo-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            vertical-align: middle;
-            padding: 5px;
-            /* Thoda space logo ke charo taraf */
-        }
-
-        /* 2. Actual Image styling */
-        .logo-icon img {
-            height: 60px;
-            /* Header ke hisaab se height adjust karein */
-            width: auto;
-            /* Aspect ratio maintain rahega */
-            object-fit: contain;
-            transition: transform 0.2s ease;
-            /* Hover effect ke liye */
-            border-radius: 50%;
-            /* Thoda rounded corners for trendy look */
-        }
-
-        /* 3. Mobile optimization */
-        @media (max-width: 767px) {
-            .logo-icon img {
-                height: 45px;
-                /* Mobile par logo thoda chota dikhega */
-            }
-
-            .logo-icon {
-                padding: 3px;
-            }
-        }
-
-        /* 4. Optional: Hover effect (Trending look) */
-        .logo-icon img:hover {
-            transform: scale(1.05);
-            /* Mouse le jane par halka zoom */
-        }
-
-        @media (max-width: 767px) {
-
-            /* 1. Card Container: Padding kam ki taki screen space bache */
-            .about-glass-card {
-                padding: 20px 15px !important;
-                margin: 0 10px !important;
-                border-radius: 20px !important;
-            }
-
-            /* 2. Badge & Title: Font size chota kiya */
-            .parlor-didi-badge {
-                font-size: 10px !important;
-                padding: 4px 12px !important;
-                margin-bottom: 10px !important;
-            }
-
-            .about-title {
-                font-size: 20px !important;
-                /* Title ko compact kiya */
-                line-height: 1.3 !important;
-                margin-bottom: 15px !important;
-            }
-
-            .about-title br {
-                display: none;
-                /* Mobile par line break hata diya taki title ek sath dikhe */
-            }
-
-            .accent-text {
-                font-size: 22px !important;
-                display: block;
-                margin-top: 5px;
-            }
-
-            /* 3. Description: Paragraph spacing aur size adjust kiya */
-            .about-description p {
-                font-size: 13px !important;
-                line-height: 1.6 !important;
-                margin-bottom: 12px !important;
-                text-align: justify;
-            }
-
-            /* 4. Stat Items (Icons & Text): Ek line mein lane ke liye */
-            .about-glass-card .row.mt-5 {
-                margin-top: 20px !important;
-                display: flex !important;
-                flex-wrap: nowrap !important;
-                /* Items ko stack hone se roka */
-                overflow-x: auto;
-                /* Agar screen bahut choti ho toh scroll ho jaye */
-                gap: 10px !important;
-            }
-
-            .stat-item {
-                padding: 12px 8px !important;
-                min-width: 100px;
-                /* Sabhi boxes barabar rahein */
-            }
-
-            .stat-item i {
-                font-size: 20px !important;
-                margin-bottom: 8px !important;
-            }
-
-            .stat-item h4 {
-                font-size: 10px !important;
-                font-weight: 700 !important;
-                margin: 0 !important;
-                text-transform: uppercase;
-            }
-
-            /* 5. Fancy Divider: Chota aur neat kiya */
-            .fancy-divider {
-                margin: 15px auto !important;
-            }
-
-            .fancy-divider span {
-                width: 50px !important;
-                height: 3px !important;
-            }
-        }
-
-        :root {
-            --gold: #D4AF37;
-            --dark: #1a1a1a;
-            --white: #ffffff;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--dark);
-            color: var(--white);
-            margin: 0;
-            padding: 0;
-        }
-
-        /* Header Style */
-        .gallery-header {
-            text-align: center;
-            padding: 60px 20px;
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80');
-            /* Replace with your shop cover */
-            background-size: cover;
-            background-position: center;
-        }
-
-        .gallery-header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            color: var(--gold);
-            margin-bottom: 10px;
-        }
-
-        /* Trending Grid Layout */
-        .gallery-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            grid-auto-rows: 300px;
-            gap: 15px;
-            padding: 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: 12px;
-            cursor: pointer;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1) rotate(2deg);
-        }
-
-        /* Overlay Effect */
-        .item-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(212, 175, 55, 0.4);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: 0.4s;
-        }
-
-        .gallery-item:hover .item-overlay {
-            opacity: 1;
-        }
-
-        /* Full Mode Lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .lightbox img {
-            max-width: 90%;
-            max-height: 85%;
-            border: 3px solid var(--gold);
-            border-radius: 5px;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 30px;
-            right: 40px;
-            font-size: 40px;
-            color: white;
-            cursor: pointer;
-        }
-
-        /* Loading Spinner */
-        #loader {
-            text-align: center;
-            padding: 50px;
-            color: var(--gold);
-        }
+/* 1. SECTION BACKGROUND (Marble Texture) */
+.premium-stats-section {
+    position: relative;
+    background-color: #fdfafb; /* Fallback light pinkish color */
+    background-image: url('https://images.unsplash.com/photo-1722181366203-8822cc2256f7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aW5kaWFuJTIwYnJpZGFsJTIwbWFrZXVwfGVufDB8fDB8fHww'); /* High-quality Marble Texture */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect for trendy look */
+    overflow: hidden;
+}
+
+/* Add a soft gradient overlay for text readability */
+.premium-stats-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(rgba(255, 250, 250, 0.7), rgba(255, 255, 255, 0.9));
+    z-index: 1;
+}
+
+.premium-stats-section .container {
+    position: relative;
+    z-index: 2; /* Content above the overlay */
+}
+
+/* 2. COUNTER BOX STYLING */
+.counter-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease-out;
+}
+
+/* Glowing/Neumorphic Effect on Hover */
+.glow-effect:hover {
+    transform: translateY(-10px); /* Box moves up on hover */
+}
+
+/* 3. CIRCLE PROGRESS STYLING (Decorated) */
+.circle-progress {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    /* FILL COLOR ADJUSTMENT: Yahan se box ke andar ka color badlein */
+    background: #83f3f1f9; 
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(89, 252, 1, 0.13);
+}
+
+.circle-progress:hover {
+    box-shadow: 0 15px 45px rgba(255, 77, 125, 0.2); /* Enhanced glow on hover */
+}
+
+.circle-progress svg {
+    width: 150px;
+    height: 150px;
+    transform: rotate(-90deg); /* Start progress from top */
+}
+
+.circle-progress circle {
+    fill: none;
+    stroke: #eee; /* Light Grey background border */
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+/* 4. NEW GRADIENT FILLING (Gold to Pink) */
+.circle-progress .progress-bar-gradient {
+    /* PROGRESS COLOR: Yahan se bar ka color badlein */
+    stroke: #ff4d7d; 
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440; /* Initial */
+    transition: stroke-dashoffset 2s ease-out;
+}
+
+/* 5. TEXT STYLING */
+.counter-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.counter-text h2.count-num {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: -5px;
+    color: #2c3e50;
+    font-family: 'Playfair Display', serif; /* Premium Font */
+}
+
+.counter-text span {
+    font-size: 13px;
+    color: #888;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Container jo images ko screen se bahar jane par chupayega */
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    padding: 20px 0;
+    background: #f0eded; /* Aap apne according color change kar sakte hain */
+}
+
+/* Animation wrapper */
+.marquee-content {
+    display: inline-flex;
+    gap: 30px; /* Images ke beech ka gap */
+    animation: scroll-left 40s linear infinite; /* Speed yahan se control karein */
+}
+
+.marquee-content img {
+    width: 250px; /* Image size */
+    height: 250px;
+    object-fit: cover;
+    border-radius: 19px; /* Trendy rounded corners */
+    border: 2px solid #ff4d7d; /* Pink border */
+    transition: transform 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Hover karne par animation pause ho jaye aur image badi ho */
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+.marquee-content img:hover {
+    transform: scale(1.1);
+    border-color: #ffd700; /* Gold border on hover */
+}
+.py-5{
+    padding-top: 0rem !important;
+    padding-bottom: 0rem !important;
+}
+
+/* Animation Keyframes */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Half images cross hone par loop reset */
+    }
+}
+
+/* Mobile responsive fixes */
+@media (max-width: 768px) {
+    .marquee-content img {
+        width: 150px;
+        height: 150px;
+    }
+    .marquee-content {
+        animation: scroll-left 45s linear infinite; /* Mobile par thoda tez loop */
+    }
+    .marquee-container:hover .marquee-content {
+        animation-play-state: paused;
+    }
+
+}
+/* --- UPDATED MOBILE RESPONSIVE CODE --- */
+@media (max-width: 767px) {
+    /* 1. Parent Row: Ensure it doesn't cut off other circles */
+    .row:has(.circle-progress) {
+        display: flex !important;
+        flex-direction: row !important; 
+        flex-wrap: nowrap !important;   /* Stacking bilkul band */
+        justify-content: space-around !important; /* Proper spacing teeno ke beech */
+        align-items: center !important;
+        width: 100vw !important; /* Full screen width use karega */
+        margin: 0 !important;
+        padding: 10px 5px !important;
+        overflow: visible !important; /* Taki circles dikhein */
+    }
+
+    /* 2. Column Adjustment: Equal distribution */
+    .row:has(.circle-progress) > div[class*="col-"] {
+        flex: 1 1 33% !important; /* Teeno ko barabar 33% space dena */
+        max-width: 33% !important;
+        padding: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    /* 3. Circle Container: 80px size fits better for 3-in-a-row on mobile */
+    .circle-progress {
+        width: 80px !important; 
+        height: 80px !important;
+        background: #83f3f1 !important; /* Same Cyan as requested */
+        border-radius: 50% !important;
+        position: relative !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    
+    /* 4. Text Overlay: Perfect center fix */
+    .counter-text {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        text-align: center !important;
+        width: 100% !important;
+        z-index: 10 !important;
+    }
+
+    .counter-text h2.count-num {
+        font-size: 15px !important;
+        margin: 0 !important;
+        line-height: 1 !important;
+        font-weight: 800 !important;
+    }
+    
+    .counter-text span {
+        font-size: 6px !important; /* Text chota kiya taki circle ke andar rahe */
+        font-weight: 700 !important;
+        display: block !important;
+        text-transform: uppercase !important;
+        margin-top: 1px !important;
+    }
+
+    /* 5. SVG Progress: Responsive to 80px container */
+    .circle-progress svg {
+        width: 80px !important;
+        height: 80px !important;
+        position: absolute !important;
+        top: 0;
+        left: 0;
+        z-index: 5 !important;
+    }
+
+    .circle-progress svg circle {
+        r: 36 !important; /* Adjusted for 80px */
+        cx: 40 !important;
+        cy: 40 !important;
+        stroke-width: 4 !important;
+    }
+}
+/* 1. Logo Container styling */
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    padding: 5px; /* Thoda space logo ke charo taraf */
+}
+
+/* 2. Actual Image styling */
+.logo-icon img {
+    height: 60px; /* Header ke hisaab se height adjust karein */
+    width: auto;  /* Aspect ratio maintain rahega */
+    object-fit: contain;
+    transition: transform 0.2s ease; /* Hover effect ke liye */
+    border-radius: 50%; /* Thoda rounded corners for trendy look */
+}
+
+/* 3. Mobile optimization */
+@media (max-width: 767px) {
+    .logo-icon img {
+        height: 45px; /* Mobile par logo thoda chota dikhega */
+    }
+    .logo-icon{
+        padding: 3px;
+    }
+}
+
+/* 4. Optional: Hover effect (Trending look) */
+.logo-icon img:hover {
+    transform: scale(1.05); /* Mouse le jane par halka zoom */
+}
+@media (max-width: 767px) {
+    /* 1. Card Container: Padding kam ki taki screen space bache */
+    .about-glass-card {
+        padding: 20px 15px !important;
+        margin: 0 10px !important;
+        border-radius: 20px !important;
+    }
+
+    /* 2. Badge & Title: Font size chota kiya */
+    .parlor-didi-badge {
+        font-size: 10px !important;
+        padding: 4px 12px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .about-title {
+        font-size: 20px !important; /* Title ko compact kiya */
+        line-height: 1.3 !important;
+        margin-bottom: 15px !important;
+    }
+
+    .about-title br {
+        display: none; /* Mobile par line break hata diya taki title ek sath dikhe */
+    }
+
+    .accent-text {
+        font-size: 22px !important;
+        display: block;
+        margin-top: 5px;
+    }
+
+    /* 3. Description: Paragraph spacing aur size adjust kiya */
+    .about-description p {
+        font-size: 13px !important;
+        line-height: 1.6 !important;
+        margin-bottom: 12px !important;
+        text-align: justify;
+    }
+
+    /* 4. Stat Items (Icons & Text): Ek line mein lane ke liye */
+    .about-glass-card .row.mt-5 {
+        margin-top: 20px !important;
+        display: flex !important;
+        flex-wrap: nowrap !important; /* Items ko stack hone se roka */
+        overflow-x: auto; /* Agar screen bahut choti ho toh scroll ho jaye */
+        gap: 10px !important;
+    }
+
+    .stat-item {
+        padding: 12px 8px !important;
+        min-width: 100px; /* Sabhi boxes barabar rahein */
+    }
+
+    .stat-item i {
+        font-size: 20px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .stat-item h4 {
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        text-transform: uppercase;
+    }
+
+    /* 5. Fancy Divider: Chota aur neat kiya */
+    .fancy-divider {
+        margin: 15px auto !important;
+    }
+    
+    .fancy-divider span {
+        width: 50px !important;
+        height: 3px !important;
+    }
+}
+/*  */
+:root {
+        --primary-pink: #ff4d7d;
+        --dark-bg: #0f0f0f;
+        --text-gray: #a1a1a1;
+    }
+
+    footer {
+        background: var(--dark-bg);
+        color: white;
+        padding: 10px 1% 30px;
+        font-family: 'Poppins', sans-serif;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Top Glowing Line */
+    footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--primary-pink), transparent);
+    }
+
+    .footer-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 5px;
+    }
+
+    /* Brand Section */
+    .footer-brand {
+        flex: 1.5;
+        min-width: 300px;
+    }
+
+    .footer-brand h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    .footer-brand h2 span.highlight {
+        color: var(--primary-pink);
+    }
+
+    .footer-brand p {
+        color: var(--text-gray);
+        line-height: 1.8;
+        font-size: 0.95rem;
+        margin-bottom: 30px;
+    }
+
+    /* Links & Contact Sections */
+    .footer-box {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .footer-box h4 {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .footer-box h4::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 40%;
+        height: 2px;
+        background: var(--primary-pink);
+    }
+
+    .footer-box ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-box ul li {
+        margin-bottom: 15px;
+    }
+
+    .footer-box ul li a {
+        color: var(--text-gray);
+        text-decoration: none;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .footer-box ul li a:hover {
+        color: var(--primary-pink);
+        transform: translateX(5px);
+    }
+
+    /* Contact Items Styling */
+    .c-detail {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .c-detail i {
+        color: var(--primary-pink);
+        font-size: 1.3rem;
+        background: rgba(255, 77, 125, 0.1);
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .c-detail div span {
+        display: block;
+        color: white;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    .c-detail div p {
+        color: var(--text-gray);
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    /* Social Icons Modern */
+    .social-circle {
+        display: flex;
+        gap: 15px;
+    }
+
+    .social-circle a {
+        height: 45px;
+        width: 45px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: 0.4s;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .social-circle a:hover {
+        background: var(--primary-pink);
+        border-color: var(--primary-pink);
+        box-shadow: 0 0 20px rgba(255, 77, 125, 0.4);
+        transform: rotate(360deg);
+    }
+
+    /* Bottom Bar */
+    .footer-bottom {
+    padding: 30px 7%;
+    background: #0a0a0a;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.copyright-text {
+    color: #888;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* Developer Badge Main Container */
+.dev-badge {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    align-self: flex-start; /* Image jaisa left side alignment */
+}
+
+/* Circular Profile Image */
+.dev-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #ff0072; /* Beauty theme pink border */
+    box-shadow: 0 0 10px rgba(255, 0, 114, 0.3);
+}
+
+.dev-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Text Info Styling */
+.dev-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dev-label {
+    font-size: 10px;
+    color: #eae7e8;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+}
+
+.dev-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dev-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #a2f098; /* Pink color for name */
+    letter-spacing: 0.5px;
+}
+
+/* Mini Social Icons */
+.dev-socials {
+    display: flex;
+    gap: 8px;
+}
+
+.dev-socials a {
+    color: #fff;
+    font-size: 16px;
+    transition: 0.3s;
+    opacity: 0.7;
+}
+
+.dev-socials a:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.dev-socials .ri-whatsapp-line:hover { color: #25D366; }
+.dev-socials .ri-mail-line:hover { color: #EA4335; }
+
+/* Responsive: Mobile par center karne ke liye */
+/* --- Mobile Compact Footer --- */
+/* --- Mobile Compact Footer Fixed --- */
+@media (max-width: 480px) {
+    .footer-wrapper {
+        display: flex !important;
+        flex-wrap: wrap !important; /* Content ko side-by-side laane ke liye */
+        padding: 20px 15px !important;
+        gap: 15px 0 !important; /* Vertical gap 15px, horizontal 0 */
+        background-color: #0a0a0a !important;
+    }
+
+    .footer-brand {
+        width: 100% !important; /* Brand description full width lega */
+        text-align: left;
+        margin-bottom: 10px;
+    }
+
+    .footer-brand h2 {
+        font-size: 1.1rem !important;
+    }
+
+    /* Quick Links aur Contact Us ko 50-50% width dena */
+    .footer-box {
+        width: 50% !important; 
+        padding-right: 5px;
+    }
+
+    .footer-box h4 {
+        font-size: 13px !important;
+        margin-bottom: 12px !important;
+        border-bottom: 1px solid rgba(255, 0, 114, 0.3);
+        display: inline-block;
+        padding-bottom: 3px;
+    }
+
+    /* Links Adjustment */
+    .footer-box ul li {
+        margin-bottom: 8px !important;
+    }
+
+    .footer-box ul li a {
+        font-size: 11px !important;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Contact Details Adjustment (No overlap) */
+    .c-detail {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .c-detail i {
+        font-size: 14px !important;
+        min-width: 25px; /* Icon ko fixed space dena */
+        height: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 0, 114, 0.1);
+        border-radius: 4px;
+    }
+
+    .c-detail div span {
+        font-size: 9px !important;
+        display: block;
+        color: #ff0072;
+    }
+
+    .c-detail div p, .map-link {
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+        margin: 0 !important;
+    }
+
+    /* Social Icons Chote aur aligned */
+    .social-circle {
+        justify-content: flex-start !important;
+        gap: 10px !important;
+        margin-top: 10px;
+    }
+
+    .social-circle a {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 14px !important;
+    }
+
+    /* Bottom Section & Developer Badge */
+    .footer-bottom {
+        padding: 20px 10px !important;
+        background: #050505 !important;
+    }
+
+    .dev-badge {
+        flex-direction: row !important;
+        justify-content: center !important;
+        transform: scale(0.9); /* Poora badge halka sa chota */
+    }
+}
+/* Star Rating Animation */
+.star-rating i {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.star-rating i:hover,
+.star-rating i.active {
+    color: #f1c40f;
+    transform: scale(1.2);
+}
+
+.modal-content {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.form-control:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 0.25rem rgba(255, 77, 125, 0.1);
+}
+@media (max-width: 767px) {
+    /* Mobile specific styles yahan aayenge */
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+@media (max-width: 768px) {
+    /* 1. Share Review Button styling for mobile */
+    .text-center.mt-5 .nav-btn {
+        width: 90%; /* Mobile par button bada aur easy-to-click hona chahiye */
+        padding: 15px !important;
+        font-size: 16px !important;
+        margin-top: -10px;
+        border-radius: 12px !important;
+    }
+
+    /* 2. Modal/Popup Layout */
+    .modal-dialog {
+        margin: 15px; /* Side se thodi jagah chodi */
+    }
+
+    .modal-content {
+        border-radius: 20px !important; /* Rounded corners for modern look */
+    }
+
+    .modal-header {
+        padding: 15px 20px !important;
+    }
+
+    .modal-header .modal-title {
+        font-size: 1.1rem !important;
+    }
+
+    /* 3. Star Rating size for mobile */
+    .star-rating {
+        font-size: 2rem !important; /* Ungli se select karne ke liye thoda bada size */
+        display: flex;
+        justify-content: space-around;
+        padding: 10px 0;
+    }
+
+    /* 4. Form Inputs */
+    .modal-body {
+        padding: 20px !important;
+    }
+
+    .form-label {
+        font-size: 13px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .form-control {
+        font-size: 14px !important;
+        padding: 10px !important;
+        background-color: #f9f9f9;
+    }
+
+    /* 5. Submit Button inside Popup */
+    #reviewForm .nav-btn {
+        width: 100% !important;
+        margin-top: 10px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+}
+.reviews-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+}
+
+.review-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-top: 5px solid #ff4d7d; /* Khushi Beauty Parlour theme color */
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.review-header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.review-header h5 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.stars { color: #f1c40f; font-size: 0.9rem; }
+
+.review-card p {
+    font-style: italic;
+    color: #555;
+    line-height: 1.5;
+}
+
+.review-date {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #999;
+}
+/* Reviews Section Fix */
+.review-scroll-container {
+    display: flex;
+    flex-direction: column; /* Vertical alignment */
+    gap: 15px;
+    max-height: 550px; /* 4 cards ke liye perfect height (apne according adjust karein) */
+    overflow-y: auto;  /* Vertical scroll enable */
+    overflow-x: hidden; /* Side scroll band */
+    padding: 15px;
+    scroll-behavior: smooth;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.3); /* Halka background separation ke liye */
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Custom Scrollbar styling (Stylish look ke liye) */
+.review-scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+.review-scroll-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.review-scroll-container::-webkit-scrollbar-thumb {
+    background: var(--pink);
+    border-radius: 10px;
+}
+
+/* Review Card Fix */
+.review-card {
+    min-width: 100% !important; /* Mobile aur Desktop dono par full width */
+    max-width: 100% !important;
+    margin-bottom: 5px;
+    border-top: none;
+    border-left: 4px solid var(--pink); /* Side border zyada professional lagta hai vertical list mein */
+}
+
+@media (max-width: 768px) {
+    .review-scroll-container {
+        max-height: 450px; /* Mobile par thoda chota box */
+    }
+}
+/* Reviews Container - Fixed One Row Layout */
+#dynamic-reviews {
+    display: grid !important;
+    /* 4 cards ek line mein */
+    grid-template-columns: repeat(4, 1fr) !important; 
+    /* Cards ki width control karne ke liye */
+    gap: 20px;
+    
+    /* YEH HAI MAIN FIX: */
+    /* Ek row ki height fix kar di (280px approx + padding) */
+    height: 320px; 
+    /* Isse zyada content niche chala jayega aur scrollbar aa jayega */
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+    padding: 20px;
+    background: rgba(248, 249, 250, 0.5);
+    border-radius: 20px;
+    scroll-snap-type: y mandatory; /* Smooth scrolling experience */
+}
+
+/* Review Card Styling */
+.review-card {
+    min-width: 0 !important;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 280px; /* Card ki height fix kardi */
+    scroll-snap-align: start; /* Scroll karte hi card top pe chipak jayega */
+}
+
+/* Custom Scrollbar */
+#dynamic-reviews::-webkit-scrollbar {
+    width: 6px;
+}
+#dynamic-reviews::-webkit-scrollbar-thumb {
+    background: var(--pink);
+    border-radius: 10px;
+}
+
+/* Mobile View Fix */
+@media (max-width: 991px) {
+    #dynamic-reviews {
+        grid-template-columns: repeat(2, 1fr) !important; /* Tablet par 2 cards */
+        height: 620px; /* 2 rows dikhane ke liye height badha di */
+    }
+}
+
+@media (max-width: 768px) {
+    #dynamic-reviews {
+        grid-template-columns: 1fr !important; /* Mobile par 1 card */
+        height: 400px; /* Mobile par ek card ki height + thodi space */
+    }
+}
+.stars {
+    color: #ffb400;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    white-space: nowrap; /* Stars ko ek hi line mein rakhega */
+    display: block;
+    margin-top: 5px;
+}
+/* --- Mobile View Fix (2 Cards in one row) --- */
+@media (max-width: 768px) {
+    #dynamic-reviews {
+        /* Ek row mein 2 cards fix karne ke liye */
+        grid-template-columns: repeat(2, 1fr) !important; 
+        gap: 10px; /* Space kam kardi taki fit aayein */
+        padding: 50px;
+        height: 350px; /* Box ki total height */
+    }
+
+    .review-card {
+        height: 150px; /* Card ki height thodi choti kardi */
+        padding: 12px !important; /* Card ke andar ki space kam ki */
+    }
+
+    .review-header {
+        gap: 8px; /* Image aur naam ke beech ka gap */
+        margin-bottom: 10px;
+    }
+
+    .review-header img {
+        width: 35px; /* Avatar chota kiya */
+        height: 35px;
+    }
+
+    .review-header h5 {
+        font-size: 0.8rem; /* Naam ka size chota */
+    }
+
+    .stars {
+        font-size: 0.6rem; /* Stars ka size chota */
+    }
+
+    .review-card p {
+        font-size: 0.75rem; /* Review text chota */
+        line-height: 1.3;
+    }
+
+    .review-date {
+        font-size: 0.65rem; /* Date choti */
+    }
+}
+/* Wrapper to center the toggle */
+.toggle-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Main Container - Sleek & Compact */
+.toggle-container {
+    position: relative;
+    display: flex;
+    width: 460px; /* Chhota aur compact size */
+    height: 48px;
+    background-color: rgba(39, 38, 37, 0.6); /* Dark transparent background */
+    border: 1px solid rgba(228, 233, 182, 0.962);
+    border-radius: 40px;
+    padding: 4px; /* Inner padding background slide ke liye */
+    box-shadow: 0 4px 15px black
+    backdrop-filter: blur(80px);
+    margin-top: 20px;
+}
+
+/* Sliding Background - The Active Indicator */
+
+.toggle-bg {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: calc(33.33% - 7px); /* Ab parda 1/3 hissa cover karega */
+    height: calc(100% - 10px);
+    background: linear-gradient(135deg, #ff4d79, #8e2de2);
+    border-radius: 35px;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 1;
+    pointer-events: none; /* Click block nahi karega */
+}
+
+#toggleBg { transform: translateX(200%); }
+
+    /* Home aur Mehandi se active class hata dena */
+    #btn-home, #btn-mehandi { color: #bbb; }
+    #btn-shop { color: #fff; }
+
+/* Buttons Styling */
+.toggle-btn {
+    position: relative;
+    flex: 1; /* Dono buttons barabar jagah lenge */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Icon aur text ke beech space */
+    background: none;
+    border: none;
+    color: #a0a0a0; /* Unselected text color (Grey) */
+    font-size: 14px;
+    font-weight: 600;
+    font-family: sans-serif;
+    cursor: pointer;
+    z-index: 10; /* Background ke upar dikhne ke liye */
+    transition: color 0.1s ease;
+}
+
+/* Jab button active ho tab text white ho jaye */
+.toggle-btn.active {
+    color: #f2eaea;
+}
+
+/* Custom Image Icon Styling */
+.btn-icon {
+    height: 20px;
+    opacity: 0.9; /* Unselected icon thoda faded rahega */
+    transition: opacity 0.4s ease;
+}
+
+.toggle-btn.active .btn-icon {
+    opacity: 1; /* Selected icon fully visible */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 400px) {
+    .toggle-container {
+        width: 412px;
+        height: 48px;
+        margin-top: 1px;
+    }
+    .toggle-btn {
+        font-size: 12px;
+    }
+    .btn-icon {
+        height: 16px;
+    }
+}
     </style>
 </head>
 
 <body>
+    <div id="preloader">
+        <div class="loader-content">
+            <h1 class="logo-text">Khushi</h1>
+            <div class="sparkle"></div>
+        </div>
+    </div>
     <nav class="navbar navbar-expand-lg fixed-top custom-nav">
         <div class="container">
-            <a class="navbar-brand logo-box" href="index.html#">
+            <a class="navbar-brand logo-box" href="#">
                 <span class="logo-icon"><img src="images/logo.png" alt=""></span>
                 <div id="#home" class="logo-text-wrapper">
                     <span class="logo-text">Khushi</span>
@@ -1650,134 +2349,178 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <div class="d-lg-none text-end p-3">
-                    <button type="button" class="btn-close" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                        aria-label="Close" style="font-size: 1.5rem;"></button>
+                    <button type="button" class="btn-close" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Close" style="font-size: 1.5rem;"></button>
                 </div>
                 <ul class="navbar-nav ms-auto align-items-center">
-                    <!-- <li class="main-info-list">
-                        <a href="index.html"><i class="fa-solid fa-house"></i></a>
-                    </li> -->
-                    <li class="main-info-list"><a class="nav-link" href="index.html#about">About Us</a></li>
-                    <li class="main-info-list"><a class="nav-link" href="index.html#Clients">Trusted Clients</a></li>
-                    <li class="main-info-list"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="main-info-list"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="main-info-list"><a class="nav-link" href="#Clients">Trusted Clients</a></li>
+                    <li class="main-info-list"><a class="nav-link" href="services.html">Services</a>
                     <li class="main-info-list"><a class="nav-link" href="gallery.html">Gallery</a></li>
-                    <li class="main-info-list"><a class="nav-link" href="index.html#reviews">Reviews</a></li>
-                    <li class="main-info-list"><a class="nav-link" href="index.html#contact">Contact Us</a></li>
+                    <li class="main-info-list"><a class="nav-link" href="#reviews">Reviews</a></li>
+                    <li class="main-info-list"><a class="nav-link" href="#contact">Contact Us</a></li>
                     <li class="main-info-list"><a class="nav-link nav-btn" href="booking.html">Book Now</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <section class="gallery-header">
-        <h1>Our Masterpieces</h1>
-        <p>Directly from Khushi Beauty Parlour Business Profile</p>
-    </section>
+    <div class="toggle-wrapper">
+        <div class="toggle-container">
+            <div class="toggle-bg" id="toggleBg"></div> 
 
-    <div id="loader">Fetching your latest work from Google...</div>
-    <button onclick="initClient()"
-        style="display:block; margin: 20px auto; padding: 10px 20px; background: #D4AF37; color: black; font-weight: bold; border: none; border-radius: 5px; cursor: pointer;">
-        Login to View Gallery
-    </button>
-    <a href="https://developers.google.com/my-business/content/prereqs#request-access">request</a>
+            <button class="toggle-btn" id="btn-home" onclick="switchTab('home', this)">
+                <i class="ri-home-smile-line"></i> Home
+            </button>
 
-    <div class="gallery-container" id="gallery-grid">
+            <button class="toggle-btn" id="btn-mehandi" onclick="switchTab('mehandi', this)">
+                <img src="images/mehndi.png" alt="Mehndi Icon" class="btn-icon"> Mehandi
+            </button>
+
+            <button class="toggle-btn" id="btn-shop" onclick="switchTab('shop', this)">
+                <i class="ri-shopping-cart-2-line"></i> Shop
+            </button>
+        </div>
     </div>
+    <a href="prac_shop.html" class="book-now-btn d-flex align-items-center gap-2"><i class="ri-calendar-check-line"></i> prac_shop
+            
 
-    <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
-        <span class="close-btn">&times;</span>
-        <img id="full-img" src="">
+<footer>
+        <div id="contact" class="footer-wrapper">
+            <div class="footer-brand">
+                <h2>KHUSHI <span class="highlight">BEAUTY</span> PARLOUR</h2>
+                <p>
+                    Aapki khoobsurti hamari pehchan. Beyond our world-class bridal makeup and elite skincare services, 
+                    we also offer a <b>premium collection of professional cosmetic products</b>. 
+                    Visit us to find high-end makeup essentials that keep you glowing every day.
+                </p>
+                <div class="social-circle">
+                    <a href="#"><i class="ri-instagram-line"></i></a>
+                    <a href="https://wa.me/919410448040?text=Hello!%20I%20want%20to%20book%20a%20service." target="_blank">
+                        <i class="ri-whatsapp-line"></i>
+                    </a>
+                    <a href="#"><i class="ri-facebook-fill"></i></a>
+                    <a href="#"><i class="ri-youtube-fill"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-box">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home"><i class="ri-arrow-right-s-line"></i> Home</a></li>
+                    <li><a href="#about"><i class="ri-arrow-right-s-line"></i> About Us</a></li>
+                    <li><a href="#clients"><i class="ri-arrow-right-s-line"></i>Trusted Clients</a></li>
+                    <li><a href="services.html"><i class="ri-arrow-right-s-line"></i> Our Services</a></li>
+                    <li><a href="gallery.html"><i class="ri-arrow-right-s-line"></i> Gallery</a></li>
+                    <li><a href="booking.html"><i class="ri-arrow-right-s-line"></i> Book Now</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-box">
+                <h4>Contact Us</h4>
+                <div class="c-detail">
+
+                    <i class="ri-map-pin-2-fill"></i>
+
+                    <div>
+                        <span>Our Location</span>
+                        <a href="https://www.google.com/maps/place/Khushi+Beauty+Parlour/@27.440051,78.0329252,17z/data=!3m1!4b1!4m16!1m9!4m8!1m0!1m6!1m2!1s0x397487032fe0f31b:0xc26a5e5b58d1b0db!2sKhushi+Beauty+Parlour,+Post+Office+Rd,+near+jila+sahkari+bank,+Sadabad,+Uttar+Pradesh+281306!2m2!1d78.0355001!2d27.4400463!3m5!1s0x397487032fe0f31b:0xc26a5e5b58d1b0db!8m2!3d27.4400463!4d78.0355001!16s%2Fg%2F11j11266hx?entry=ttu&g_ep=EgoyMDI2MDMzMS4wIKXMDSoASAFQAw%3D%3D"
+                        target="_blank"
+
+                        style="text-decoration: none;">
+
+                            <p class="map-link">Post Office Rd, Near Jila Sahkari Bank,<br>Sadabad, Uttar Pradesh 281306</p>
+
+                        </a>
+
+                    </div>
+
+                </div>
+                <div class="c-detail">
+                    <i class="ri-customer-service-2-fill"></i>
+                    <div>
+                        <span>Call Support</span>
+                        <p>+91 95573 20069</p>
+                    </div>
+                </div>
+                <div class="c-detail">
+                    <i class="ri-time-fill"></i>
+                    <div>
+                        <span>Working Hours</span>
+                        <p>10:00 AM - 08:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+        <div >
+            &copy; 2026 Khushi Beauty Parlour. All Rights Reserved.
+        </div>
+        <p>Designed with <span class="heart-icon">❤️</span> for a better glow.</p>
+        <div class="dev-badge">
+            <div class="dev-img">
+                <img src="images/developer.png" alt="Garv Katara"> 
+            </div>
+            <div class="dev-info">
+                <span class="dev-label">DEVELOPED & MAINTAINED BY</span>
+                <div class="dev-name-row">
+                    <span class="dev-name">Garv Katara</span>
+                    <div class="dev-socials">
+                        <a href="https://wa.me/919410448040" target="_blank"><i class="ri-whatsapp-line"></i></a>
+                        <a href="kataragarv899@gmail.com"><i class="ri-mail-line"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-
+    </footer>
     <script src="https://apis.google.com/js/api.js"></script>
 
     <script>
-        // INSERT YOUR DATA HERE
-        const CLIENT_ID = '14224039291-fq49ojalfhka735ntmt8mb0m1qq41p97.apps.googleusercontent.com';
-        const SCOPES = 'https://www.googleapis.com/auth/business.manage';
+        function switchTab(tabName, clickedElement) {
+            const bg = document.getElementById('toggleBg');
+            const allButtons = document.querySelectorAll('.toggle-btn');
 
-        function initClient() {
-            gapi.client.init({
-                clientId: CLIENT_ID,
-                scope: SCOPES
-            }).then(() => {
-                const authInstance = gapi.auth2.getAuthInstance();
-                if (authInstance.isSignedIn.get()) {
-                    loadPhotos();
-                } else {
-                    authInstance.signIn().then(loadPhotos);
-                }
-            });
+            // Turant active class badlein (User feedback ke liye)
+            allButtons.forEach(btn => btn.classList.remove('active'));
+            clickedElement.classList.add('active');
+
+            // Slide animation
+            if (tabName === 'home') bg.style.transform = 'translateX(0%)';
+            else if (tabName === 'mehandi') bg.style.transform = 'translateX(100%)';
+            else if (tabName === 'shop') bg.style.transform = 'translateX(200%)';
+
+            // Page redirect (400ms delay taaki animation dikhe)
+            const pages = { home: 'index.html', mehandi: 'mehandi.html', shop: 'shop.html' };
+            setTimeout(() => {
+                window.location.href = pages[tabName];
+            }, 400);
         }
 
-        async function loadPhotos() {
-            try {
-                // Step 1: Get Account
-                const accounts = await gapi.client.request({
-                    path: 'https://mybusinessbusinessinformation.googleapis.com/v1/accounts'
-                });
-                const accName = accounts.result.accounts.name;
+        // 2. Page load hote hi Slider ko sahi jagah par set karne ka logic
+        document.addEventListener("DOMContentLoaded", () => {
+            const path = window.location.pathname;
+            const bg = document.getElementById('toggleBg');
+            const btnHome = document.getElementById('btn-home');
+            const btnMehandi = document.getElementById('btn-mehandi');
+            const btnShop = document.getElementById('btn-shop');
 
-                // Step 2: Get Location (Parlour ID)
-                const locations = await gapi.client.request({
-                    path: `https://mybusinessbusinessinformation.googleapis.com/v1/${accName}/locations`
-                });
-                const locName = locations.result.locations.name;
+            // Saare buttons se pehle active class hatao
+            [btnHome, btnMehandi, btnShop].forEach(b => b.classList.remove('active'));
 
-                // Step 3: Get Media
-                const media = await gapi.client.request({
-                    path: `https://mybusinessbusinessinformation.googleapis.com/v1/${locName}/media`
-                });
-
-                displayGallery(media.result.mediaItems);
-            } catch (error) {
-                console.error("API Error:", error);
-                document.getElementById('loader').innerHTML = "Status: API Access Pending. <br> Please ensure your Google Project is approved for GBP access.";
+            // URL ke hisaab se slider position aur active button set karein
+            if (path.includes('mehandi.html')) {
+                bg.style.transform = 'translateX(100%)';
+                btnMehandi.classList.add('active');
+            } else if (path.includes('shop.html')) {
+                bg.style.transform = 'translateX(200%)';
+                btnShop.classList.add('active');
+            } else {
+                bg.style.transform = 'translateX(0%)';
+                btnHome.classList.add('active');
             }
-        }
-
-        function displayGallery(items) {
-            const grid = document.getElementById('gallery-grid');
-            const loader = document.getElementById('loader');
-            loader.style.display = 'none';
-
-            if (!items || items.length === 0) {
-                grid.innerHTML = "<p>No photos found in your Business Profile.</p>";
-                return;
-            }
-
-            items.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'gallery-item';
-                card.onclick = () => openFull(item.googleUrl);
-
-                card.innerHTML = `
-                    <img src="${item.googleUrl}" alt="Bridal Work">
-                    <div class="item-overlay">
-                        <span style="color:white; font-weight:bold;">VIEW FULL</span>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function openFull(url) {
-            document.getElementById('full-img').src = url;
-            document.getElementById('lightbox').style.display = 'flex';
-        }
-
-        gapi.load('client:auth2', initClient);
-        async function loadBusinessPhotos(locationName) {
-            try {
-                const response = await gapi.client.request({
-                    path: `https://mybusinessbusinessinformation.googleapis.com/v1/${locationName}/media`
-                });
-                const mediaItems = response.result.mediaItems;
-                displayGallery(mediaItems); // Ye function images ko HTML grid mein dikhayega
-            } catch (error) {
-                console.error("Photos Fetch Error:", error);
-            }
-        }
+        });
+        
     </script>
 
 </body>

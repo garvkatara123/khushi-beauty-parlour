@@ -1,284 +1,1003 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mehandi Art - Khushi Beauty Parlour</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --gold: #c5a059;
-            --deep-brown: #5c4033;
-            --bg-cream: #fef9f1;
-            --pink: #ff4d7d;
-        }
-
-        body {
-            background-color: var(--bg-cream);
-            font-family: 'Poppins', sans-serif;
-            /* Background Patterns jaisa image mein hai */
-            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
-            overflow-x: hidden;
-        }
-
-        /* --- BACKGROUND MANDALA ART --- */
-        .mandala-bg {
-            position: fixed;
-            width: 500px;
-            opacity: 0.08;
-            z-index: -1;
-        }
-        .left-mandala { top: 10%; left: -200px; }
-        .right-mandala { bottom: 10%; right: -200px; transform: rotate(180deg); }
-
-        /* --- NAVBAR --- */
-        .custom-nav {
-            background: white;
-            padding: 12px 0;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-        }
-        
-        /* Active link logic jo aapne puchi thi */
-        .nav-link {
-            transition: all 0.3s ease;
-            position: relative;
-            color: #333 !important;
-        }
-        .nav-link.active {
-            transform: scale(0.9); /* Thoda chota */
-            color: var(--gold) !important;
-        }
-        .nav-link.active::after {
-            content: "";
-            position: absolute;
-            width: 70%;
-            height: 2px;
-            background: var(--gold);
-            bottom: -5px;
-            left: 15%;
-        }
-
-        /* --- HEADER SLIDER --- */
-        .mehandi-header {
-            height: 350px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 4px solid var(--gold);
-        }
-
-        .slide {
-            position: absolute;
-            width: 100%; height: 100%;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            animation: slideAnimation 24s linear infinite;
-        }
-
-        .slide:nth-child(1) { background-image: url('images/mehndi-1.png'); animation-delay: 0s; }
-        .slide:nth-child(2) { background-image: url('images/mehndi-2.png'); animation-delay: 4s; }
-        /* Baaki slides... */
-
-        @keyframes slideAnimation {
-            0% { opacity: 0; transform: translateX(-30px); }
-            5% { opacity: 1; transform: translateX(-15px); }
-            16% { opacity: 1; transform: translateX(15px); }
-            21% { opacity: 0; transform: translateX(30px); }
-            100% { opacity: 0; }
-        }
-
-        /* --- TITLE SECTION --- */
-        .section-title {
-            text-align: center;
-            margin: 50px 0;
-            position: relative;
-        }
-        .section-title h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 42px;
-            color: #333;
-            display: inline-block;
-        }
-        .section-title h2::before, .section-title h2::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            width: 80px;
-            height: 1px;
-            background: #d4c4ac;
-        }
-        .section-title h2::before { left: -100px; }
-        .section-title h2::after { right: -100px; }
-
-        /* --- MEHNDI CARDS (EXACT AS IMAGE) --- */
-        .mehndi-card {
-            background: white;
-            border: 1px solid #f0e6d6;
-            border-radius: 15px;
-            padding: 10px;
-            transition: 0.4s;
-            text-align: center;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
-        }
-        .mehndi-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(197, 160, 89, 0.2);
-        }
-
-        .img-box {
-            position: relative;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 12px;
-        }
-        .img-box img {
-            width: 100%;
-            aspect-ratio: 1/1.1;
-            object-fit: cover;
-        }
-
-        .price-badge {
-            position: absolute;
-            top: 8px; right: 8px;
-            background: white;
-            padding: 2px 10px;
-            border-radius: 5px;
-            font-weight: 700;
-            font-size: 13px;
-            color: #333;
-        }
-
-        .design-id {
-            background: #faf3e6;
-            color: #a68b64;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 2px 10px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-bottom: 8px;
-        }
-
-        .card-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 18px;
-            color: var(--deep-brown);
-            margin-bottom: 5px;
-        }
-
-        .card-desc {
-            font-size: 11px;
-            color: #888;
-            line-height: 1.4;
-            margin-bottom: 15px;
-            min-height: 32px;
-        }
-
-        .book-btn {
-            background: var(--gold);
-            color: white;
-            border: none;
-            width: 100%;
-            padding: 8px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 13px;
-            transition: 0.3s;
-        }
-        .book-btn:hover { background: #b08d57; }
-
-    </style>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="services.css">
+    <title>Khushi Beauty Parlour</title>
 </head>
-
 <body>
-    <img src="https://www.transparentpng.com/download/mandala/mandala-vector-png-3.png" class="mandala-bg left-mandala">
-    <img src="https://www.transparentpng.com/download/mandala/mandala-vector-png-3.png" class="mandala-bg right-mandala">
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
 
-    <nav class="navbar navbar-expand-lg sticky-top custom-nav">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <img src="images/logo.png" height="50" class="me-2" style="border-radius: 50%;">
-                <div class="logo-text-wrapper">
-                    <span style="font-family: 'Playfair Display'; font-weight: 900; color: #f15c5c; font-size: 24px;">Khushi</span><br>
-                    <small style="font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--pink);">Beauty Parlour</small>
-                </div>
-            </a>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li><a class="nav-link" href="index.html">Home</a></li>
-                    <li><a class="nav-link active" href="gallery.html">Designs</a></li>
-                    <li><a class="nav-link" href="services.html">Services</a></li>
-                    <li><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
+        <div class="logo-section">
+
+            <img src="assets/logo.png" alt="logo">
+
+            <div>
+                <h2>Khushi</h2>
+                <span>BEAUTY PARLOUR</span>
             </div>
         </div>
-    </nav>
-
-    <header class="mehandi-header">
-        <div class="header-slider">
-            <div class="slide"></div>
-            <div class="slide"></div>
-            <div class="slide"></div>
-        </div>
-        <div class="container text-center" style="z-index: 1; position: relative;">
-            <h1 class="display-4 text-white fw-bold">Traditional Mehandi Designs</h1>
-            <p class="lead text-white">Exquisite patterns for your most precious moments</p>
+        <nav>
+            <a href="#">About Us</a>
+            <a href="#">Trusted Clients</a>
+            <a class="active" href="#">Services</a>
+            <a href="#">Gallery</a>
+            <a href="#">Reviews</a>
+            <a href="#">Contact Us</a>
+        </nav>
+        <button class="book-btn">
+            Book Now
+        </button>
+        <div class="menu-btn">
+            <i class="fa-solid fa-bars"></i>
         </div>
     </header>
+    <!-- ================= MOBILE MENU ================= -->
+    <div class="mobile-menu">
+        <a href="#">About Us</a>
+        <a href="#">Trusted Clients</a>
+        <a href="#">Services</a>
+        <a href="#">Gallery</a>
+        <a href="#">Reviews</a>
+        <a href="#">Contact</a>
 
-    <section class="container-fluid px-5">
-        <div class="section-title">
-            <h2>Latest Mehndi Collections</h2>
+    </div>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-container">
+
+            <!-- LEFT CONTENT -->
+
+            <div class="hero-content">
+
+                <p class="sub-heading">
+                    PREMIUM DOORSTEP SALON
+                </p>
+
+                <h1>
+                    Our Signature
+                    <span>Services</span>
+                </h1>
+
+                <p class="hero-text">
+
+                    From bridal makeovers to advanced skincare,
+                    we bring beauty, luxury and care to your doorstep.
+
+                </p>
+
+                <div class="features">
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-gem"></i>
+
+                        <span>Premium Products</span>
+
+                    </div>
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-award"></i>
+
+                        <span>Certified Experts</span>
+
+                    </div>
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-shield-heart"></i>
+
+                        <span>Hygienic & Safe</span>
+
+                    </div>
+
+                    <div class="feature">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        <span>Doorstep Service</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT IMAGE -->
+
+            <div class="hero-image">
+
+                <img src="assets/bridal.png" alt="Bride">
+
+            </div>
+
+
+            <!-- BOOKING WIDGET -->
+
+            <div class="booking-widget">
+
+                <div class="widget-icon">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                </div>
+
+                <h3>Book Your Appointment</h3>
+
+                <ul>
+
+                    <li>Select Services</li>
+                    <li>Choose Date & Time</li>
+                    <li>Confirm Booking</li>
+                    <li>Relax & Enjoy</li>
+
+                </ul>
+
+                <button>
+                    Book Now
+                </button>
+
+            </div>
+
         </div>
 
-        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-6 g-3">
-            
-            <div class="col">
-                <div class="mehndi-card">
-                    <div class="img-box">
-                        <span class="price-badge">₹5500</span>
-                        <img src="images/h1.jpg" alt="Bridal Peacock">
-                    </div>
-                    <span class="design-id">H-01</span>
-                    <h5 class="card-name">Bridal Peacock</h5>
-                    <p class="card-desc">Beautiful mehandi designs and intricate mehandi patterns.</p>
-                    <button class="book-btn">Book Now</button>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="mehndi-card">
-                    <div class="img-box">
-                        <span class="price-badge">₹2800</span>
-                        <img src="images/h2.jpg" alt="Arabian Fusion">
-                    </div>
-                    <span class="design-id">H-02</span>
-                    <h5 class="card-name">Arabian Fusion</h5>
-                    <p class="card-desc">Design elements modern and artistic fusion designs.</p>
-                    <button class="book-btn">Book Now</button>
-                </div>
-            </div>
-
-            </div>
     </section>
 
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats">
+
+        <div class="stat-box">
+
+            <i class="fa-solid fa-users"></i>
+
+            <div>
+
+                <h2>5000+</h2>
+                <p>Happy Clients</p>
+
+            </div>
+
+        </div>
+
+        <div class="stat-box">
+
+            <i class="fa-solid fa-medal"></i>
+
+            <div>
+
+                <h2>10+</h2>
+                <p>Years Experience</p>
+
+            </div>
+
+        </div>
+
+        <div class="stat-box">
+
+            <i class="fa-regular fa-face-smile"></i>
+
+            <div>
+
+                <h2>98%</h2>
+                <p>Client Satisfaction</p>
+
+            </div>
+
+        </div>
+        <div class="stat-box">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+                <h2>24/7</h2>
+                <p>Doorstep Booking</p>
+            </div>
+        </div>
+    </section>
+    <!-- ================= SERVICES LAYOUT ================= -->
+
+<section class="services-layout">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h3>Service Categories</h3>
+
+        <ul>
+
+            <li class="active-category">
+                <i class="fa-solid fa-crown"></i>
+                Bridal Packages
+            </li>
+
+            <li>
+                <i class="fa-solid fa-spa"></i>
+                Skin & Facials
+            </li>
+
+            <li>
+                <i class="fa-solid fa-scissors"></i>
+                Hair Care
+            </li>
+
+            <li>
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Makeup
+            </li>
+
+            <li>
+                <i class="fa-solid fa-hand-sparkles"></i>
+                Manicure
+            </li>
+
+            <li>
+                <i class="fa-solid fa-shoe-prints"></i>
+                Pedicure
+            </li>
+
+            <li>
+                <i class="fa-solid fa-droplet"></i>
+                Waxing
+            </li>
+
+            <li>
+                <i class="fa-solid fa-heart"></i>
+                Spa & Relaxation
+            </li>
+
+            <li>
+                <i class="fa-solid fa-face-smile"></i>
+                Threading
+            </li>
+
+            <li>
+                <i class="fa-solid fa-leaf"></i>
+                Body Treatments
+            </li>
+
+        </ul>
+
+        <div class="help-box">
+
+            <h4>Need Help?</h4>
+
+            <p>
+                Chat with our beauty expert
+            </p>
+
+            <button>
+                <i class="fa-brands fa-whatsapp"></i>
+                Chat on WhatsApp
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- RIGHT CONTENT -->
+
+    <div class="services-content">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>Bridal Packages</h2>
+
+                <p>
+                    Choose the perfect package for your big day
+                </p>
+
+            </div>
+            <div class="compare-toggle">
+                <span>Compare Packages</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+        <!-- PACKAGE CARDS -->
+        <div class="package-grid">
+            <!-- CARD 1 -->
+            <div class="package-card">
+                <div class="package-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3>Essential Bridal</h3>
+                <p class="package-desc">
+                    Perfect for intimate celebrations
+                </p>
+                <div class="price">
+                    ₹12,999
+                </div>
+                <span class="duration">
+                    (3-4 Hours)
+                </span>
+                <ul>
+                    <li>HD Bridal Makeup</li>
+                    <li>Hair Styling & Draping</li>
+                    <li>Basic Skin Prep</li>
+                    <li>Eyelashes & Bindi</li>
+                    <li>Saree Draping</li>
+                </ul>
+                <button>
+                    Choose Package
+                </button>
+                <a href="#">
+                    View Before & After
+                </a>
+            </div>
+            <!-- CARD 2 -->
+            <div class="package-card featured-package">
+                <div class="popular-tag">
+                    MOST POPULAR
+                </div>
+                <div class="save-badge">
+                    SAVE ₹5,000
+                </div>
+                <div class="package-icon">
+                    <i class="fa-regular fa-gem"></i>
+                </div>
+                <h3>Premium Bridal</h3>
+                <p class="package-desc">
+                    Complete bridal glow experience
+                </p>
+                <div class="price">
+                    ₹24,999
+                </div>
+                <span class="old-price">
+                    ₹29,999
+                </span>
+                <span class="duration">
+                    (6-8 Hours)
+                </span>
+                <ul>
+                    <li>HD Airbrush Makeup</li>
+                    <li>Advanced Hair Styling</li>
+                    <li>Pre-Bridal Skincare</li>
+                    <li>Eyelashes, Bindi & Nails</li>
+                    <li>Saree / Lehenga Draping</li>
+                    <li>Touch-up Assistance</li>
+                    <li>Free Touch-up Kit</li>
+                </ul>
+                <button>
+                    Choose Package
+                </button>
+                <a href="#">
+                    View Before & After
+                </a>
+            </div>
+            <!-- CARD 3 -->
+            <div class="package-card">
+                <div class="package-icon">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <h3>Luxury Bridal</h3>
+                <p class="package-desc">
+                    For the royal bride in you
+                </p>
+                <div class="price">
+                    ₹39,999
+                </div>
+                <span class="old-price">
+                    ₹49,999
+                </span>
+                <span class="duration">
+                    (Full Day)
+                </span>
+                <ul>
+                    <li>Airbrush HD Makeup</li>
+                    <li>Premium Hair Extensions</li>
+                    <li>3 Pre Bridal Sessions</li>
+                    <li>HD Lashes & Nails</li>
+                    <li>Outfit Change Touchups</li>
+                    <li>Bridal Assistance</li>
+                    <li>Premium Touch-up Kit</li>
+                </ul>
+                <button>
+                    Choose Package
+                </button>
+                <a href="#">
+                    View Before & After
+                </a>
+            </div>
+        </div>
+        <div class="premium-strip">
+            <span>100% Satisfaction</span>
+            <span>Premium Products</span>
+            <span>Hygienic & Safe</span>
+            <span>Doorstep Service</span>
+        </div>
+    </div>
+</section>
+<!-- ================= TRANSFORMATIONS ================= -->
+
+<section class="transformations">
+
+    <div class="title-box">
+
+        <span>REAL RESULTS</span>
+
+        <h2>
+            Client Transformations
+        </h2>
+
+        <p>
+            See the stunning transformations created by our beauty experts.
+        </p>
+
+    </div>
+
+    <div class="transform-grid">
+
+        <!-- CARD -->
+
+        <div class="transform-card">
+
+            <div class="before-after">
+
+                <div class="before">
+
+                    <img src="assets/before1.jpg">
+
+                    <span>Before</span>
+
+                </div>
+
+                <div class="after">
+
+                    <img src="assets/after1.jpg">
+
+                    <span>After</span>
+
+                </div>
+
+            </div>
+
+            <div class="transform-content">
+
+                <h3>Premium Bridal Makeup</h3>
+
+                <p>
+                    HD Airbrush Bridal Transformation
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div class="transform-card">
+
+            <div class="before-after">
+
+                <div class="before">
+
+                    <img src="assets/before2.jpg">
+
+                    <span>Before</span>
+
+                </div>
+
+                <div class="after">
+
+                    <img src="assets/after2.jpg">
+
+                    <span>After</span>
+
+                </div>
+
+            </div>
+
+            <div class="transform-content">
+
+                <h3>Hydra Facial</h3>
+
+                <p>
+                    Instant Glow & Skin Brightening
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div class="transform-card">
+
+            <div class="before-after">
+
+                <div class="before">
+
+                    <img src="assets/before3.jpg">
+
+                    <span>Before</span>
+
+                </div>
+
+                <div class="after">
+
+                    <img src="assets/after3.jpg">
+
+                    <span>After</span>
+
+                </div>
+
+            </div>
+
+            <div class="transform-content">
+
+                <h3>Party Makeup</h3>
+
+                <p>
+                    Elegant Evening Look
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURED SERVICE ================= -->
+
+<section class="featured-service">
+
+    <div class="featured-left">
+
+        <span>SERVICE OF THE MONTH</span>
+
+        <h2>
+            Premium Hydra Facial
+        </h2>
+
+        <p>
+
+            Deep cleansing, hydration and glow boosting
+            treatment using premium skincare products.
+
+        </p>
+
+        <div class="price-box">
+
+            <span class="old">
+                ₹3499
+            </span>
+
+            <span class="new">
+                ₹2999
+            </span>
+
+        </div>
+
+        <button>
+            Book Now
+        </button>
+
+    </div>
+
+    <div class="featured-right">
+
+        <img src="assets/hydra-facial.jpg">
+
+    </div>
+
+</section>
+
+
+<!-- ================= TESTIMONIALS ================= -->
+
+<section class="testimonials">
+
+    <div class="title-box">
+
+        <span>CLIENT LOVE</span>
+
+        <h2>
+            What Our Clients Say
+        </h2>
+
+    </div>
+
+    <div class="testimonial-grid">
+
+        <div class="testimonial-card">
+
+            <div class="stars">
+
+                ★★★★★
+
+            </div>
+
+            <p>
+
+                Best bridal makeup service.
+                Makeup lasted entire wedding day.
+
+            </p>
+
+            <h4>
+                Priya Sharma
+            </h4>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <div class="stars">
+
+                ★★★★★
+
+            </div>
+
+            <p>
+
+                Hydra facial results were amazing.
+                Skin looked fresh and glowing.
+
+            </p>
+
+            <h4>
+                Neha Singh
+            </h4>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <div class="stars">
+
+                ★★★★★
+
+            </div>
+
+            <p>
+
+                Professional staff and luxury experience.
+                Highly recommended.
+
+            </p>
+
+            <h4>
+                Riya Verma
+            </h4>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SKIN SERVICES ================= -->
+
+<section class="skin-services">
+
+    <div class="title-box">
+
+        <span>POPULAR SERVICES</span>
+
+        <h2>Skin & Facial Treatments</h2>
+
+        <p>
+            Professional treatments designed to give your skin
+            a healthy glow.
+        </p>
+
+    </div>
+
+    <div class="skin-grid">
+
+        <div class="skin-card">
+            <img src="assets/facial1.jpg">
+            <h3>Hydra Facial</h3>
+            <p>Deep hydration & glow treatment</p>
+            <span>₹2999</span>
+        </div>
+
+        <div class="skin-card">
+            <img src="assets/facial2.jpg">
+            <h3>D-Tan Treatment</h3>
+            <p>Instant skin brightening</p>
+            <span>₹899</span>
+        </div>
+
+        <div class="skin-card">
+            <img src="assets/facial3.jpg">
+            <h3>Gold Facial</h3>
+            <p>Luxury glow facial</p>
+            <span>₹1999</span>
+        </div>
+
+        <div class="skin-card">
+            <img src="assets/facial4.jpg">
+            <h3>Organic Facial</h3>
+            <p>Natural skincare therapy</p>
+            <span>₹1499</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MEMBERSHIP ================= -->
+
+<section class="membership">
+
+    <div class="title-box">
+
+        <span>MEMBERSHIP PLANS</span>
+
+        <h2>Save More Every Visit</h2>
+
+    </div>
+
+    <div class="membership-grid">
+
+        <div class="membership-card">
+
+            <h3>Silver</h3>
+
+            <div class="member-price">
+                ₹999
+            </div>
+
+            <ul>
+                <li>5% Discount</li>
+                <li>Priority Booking</li>
+                <li>Birthday Offer</li>
+            </ul>
+
+            <button>
+                Join Now
+            </button>
+
+        </div>
+
+        <div class="membership-card premium-member">
+
+            <div class="member-tag">
+                MOST POPULAR
+            </div>
+
+            <h3>Gold</h3>
+
+            <div class="member-price">
+                ₹1999
+            </div>
+
+            <ul>
+                <li>10% Discount</li>
+                <li>Priority Booking</li>
+                <li>Special Offers</li>
+                <li>VIP Support</li>
+            </ul>
+
+            <button>
+                Join Now
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FAQ ================= -->
+
+<section class="faq-section">
+
+    <div class="title-box">
+
+        <span>QUESTIONS</span>
+
+        <h2>Frequently Asked Questions</h2>
+
+    </div>
+
+    <div class="faq-container">
+
+        <div class="faq-item">
+
+            <button class="faq-btn">
+                Is bridal makeup included?
+            </button>
+
+            <div class="faq-answer">
+                Yes, bridal makeup is included in all bridal packages.
+            </div>
+
+        </div>
+
+        <div class="faq-item">
+
+            <button class="faq-btn">
+                Do you provide home service?
+            </button>
+
+            <div class="faq-answer">
+                Yes, we offer doorstep salon services.
+            </div>
+
+        </div>
+
+        <div class="faq-item">
+
+            <button class="faq-btn">
+                How much advance booking is required?
+            </button>
+
+            <div class="faq-answer">
+                We recommend booking at least 7 days before.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INSTAGRAM ================= -->
+
+<section class="instagram">
+
+    <div class="title-box">
+
+        <span>FOLLOW US</span>
+
+        <h2>Instagram Gallery</h2>
+
+    </div>
+
+    <div class="insta-grid">
+
+        <img src="assets/insta1.jpg">
+        <img src="assets/insta2.jpg">
+        <img src="assets/insta3.jpg">
+        <img src="assets/insta4.jpg">
+        <img src="assets/insta5.jpg">
+        <img src="assets/insta6.jpg">
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <h2>
+        Ready To Glow On Your Special Day?
+    </h2>
+
+    <p>
+        Book your bridal consultation today.
+    </p>
+
+    <button>
+        Book Appointment
+    </button>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div>
+
+        <h3>Khushi Beauty Parlour</h3>
+
+        <p>
+            Premium beauty services at your doorstep.
+        </p>
+
+    </div>
+
+    <div>
+
+        <h4>Quick Links</h4>
+
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Gallery</a>
+
+    </div>
+
+    <div>
+
+        <h4>Contact</h4>
+
+        <p>+91 9410448040</p>
+
+        <p>Hathras, Uttar Pradesh</p>
+
+    </div>
+
+</footer>
+
+
+<!-- WHATSAPP -->
+
+<a href="#" class="whatsapp">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+
+
+
+
+
+
+
+
+
+
+
     <script>
-        // Active Tab Logic: Underline and Scale down
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', function() {
-                document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
-                this.classList.add('active');
-            });
+        const menuBtn =
+        document.querySelector(".menu-btn");
+
+        const mobileMenu =
+        document.querySelector(".mobile-menu");
+
+        menuBtn.addEventListener("click",()=>{
+
+        mobileMenu.classList.toggle("show");
+
+        });
+
+        const faqBtns = document.querySelectorAll(".faq-btn");
+
+        faqBtns.forEach(btn=>{
+
+        btn.addEventListener("click",()=>{
+
+        const answer =
+        btn.nextElementSibling;
+
+        if(answer.style.display==="block"){
+
+        answer.style.display="none";
+
+        }else{
+
+        answer.style.display="block";
+
+        }
+
+        });
+
         });
     </script>
+
 </body>
+
 </html>
