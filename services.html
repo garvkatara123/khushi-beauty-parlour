@@ -10,6 +10,7 @@
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <style>
@@ -236,7 +237,7 @@ h3 {
     .hero-services {
         text-align: center;
         padding: 30px 20px 60px;
-        background: radial-gradient(circle at 20% 0%,#d4cbcd  0%, transparent 0%);
+        background: radial-gradient(circle at 100% 100%, #ffeef1 0%, transparent 0%);
     }
     .hero-services h1{
         font-size:2.7rem;
@@ -864,7 +865,7 @@ body { background-color: #f8f9fa; padding-top: 50px; }
 }
 
 .price {
-    margin-top: 15px;
+    margin-top: -10px;
     font-weight: 600;
     color: #ffdae4;
     font-size: 1.1rem;
@@ -2417,7 +2418,7 @@ body { background-color: #f8f9fa; padding-top: 50px; }
 
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #cdc7c7;
+            background-color: #ef8dae77;
             color: var(--dark-text);
             padding-top: 90px;
         }
@@ -2426,7 +2427,7 @@ body { background-color: #f8f9fa; padding-top: 50px; }
         .hero-services {
             text-align: center;
             padding: 50px 20px 60px;
-            background: radial-gradient(circle at 20% 0%, #ffeef1 0%, transparent 50%);
+            background: radial-gradient(circle at 100% 100%, #ffeef1 0%, transparent 0%);
         }
         .hero-services p {
             color: var(--soft-pink);
@@ -2485,7 +2486,7 @@ body { background-color: #f8f9fa; padding-top: 50px; }
             text-transform: uppercase;
             text-align: center;
             display: block;
-            margin-top: 50px;
+            margin-top: 10px;
         }
         .section-main-title {
             text-align: center;
@@ -2503,106 +2504,138 @@ body { background-color: #f8f9fa; padding-top: 50px; }
         /* --- DYNAMIC BRIDAL PACKAGES SLIDER LAYOUT --- */
         .slider-outer-wrapper {
             position: relative;
-            max-width: 1140px;
-            margin: 0 auto 60px;
-            padding: 0 50px; /* Space for absolute navigation arrows */
+            width: 100%;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 50px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
         }
         
         .slider-inner-container {
-            overflow: hidden;
-            width: 100%;
+            padding: 0px 0px;
+            overflow-x: auto; 
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* Hides horizontal system bar */
         }
 
         .bridal-slider-track {
             display: flex;
-            gap: 25px;
-            transition: transform 0.4s ease-in-out;
-            width: 100%;
+            gap: 25px; /* Cards gap */
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
         }
 
         .bridal-card {
-            background: white;
-            border-radius: 16px;
+            flex: 0 0 calc((100% - 50px) / 3); /* Desktop context: Exactly 3 cards visible */
+            background: #ffffff;
+            border-radius: 20px;
             padding: 35px 25px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            border: 1px solid #f7f7f7;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.03);
             position: relative;
-            transition: transform 0.3s, border-color 0.3s;
-            flex: 0 0 calc(33.333% - 17px); /* Three visible cards on Desktop */
             box-sizing: border-box;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
-
-        /* Responsive Breakpoints for Slider Viewports */
-        @media(max-width: 991px) {
-            .bridal-card { flex: 0 0 calc(50% - 13px); } /* Two visible cards on Tablet */
-        }
-        @media(max-width: 650px) {
-            .slider-outer-wrapper { padding: 0 40px; }
-            .bridal-card { flex: 0 0 100%; } /* Single visible card on Mobile */
-        }
-
-        .bridal-card.selected {
-            border-color: #28a745;
-            background-color: #f8fff9;
+        .bridal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(230, 57, 95, 0.12);
         }
         .bridal-card.popular {
-            border: 2px solid var(--soft-pink);
-        }
-        .bridal-card.popular.selected {
-            border: 2px solid #28a745;
+            border: 2px solid #e6395f; /* Highlight border match */
         }
         .popular-tag {
             position: absolute;
-            top: -12px;
+            top: 2px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--soft-pink);
-            color: white;
-            font-size: 0.7rem;
+            background: #e6395f;
+            color: #fff;
+            padding: 5px 20px;
+            font-size: 11px;
             font-weight: 700;
-            padding: 4px 18px;
-            border-radius: 20px;
             text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(230, 57, 95, 0.3);
         }
         .bridal-icon {
-            font-size: 2.2rem;
-            color: var(--soft-pink);
-            margin-bottom: 15px;
+            font-size: 32px;
+            color: #e6395f;
+            margin-bottom: -14px;
         }
+
         .bridal-card h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
+            font-size: 24px;
+            color: #2c3e50;
+            margin: 10px 0 5px 0;
+            font-weight: 600;
         }
+
         .bridal-card .desc {
-            font-size: 0.85rem;
-            color: var(--gray-text);
+            font-size: 14px;
+            color: #7f8c8d;
             margin-bottom: 20px;
         }
+
         .bridal-card .price {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--soft-pink);
+            font-size: 32px;
+            font-weight: 700;
+            color: #e6395f;
             display: block;
-            margin-bottom: 25px;
-            border-top: 1px dashed #eee;
-            border-bottom: 1px dashed #eee;
-            padding: 10px 0;
+            margin-bottom: 0px;
+            border-top: 1px dashed #f1f2f6;
+            border-bottom: 1px dashed #f1f2f6;
+            padding: 15px 0;
         }
+
+        /* Feature List Inside Card */
         .bridal-features {
             list-style: none;
             padding: 0;
+            margin: 0 0 8px 0;
             text-align: left;
-            margin-bottom: 30px;
+            flex-grow: 1; /* Pushes action button uniformly down */
         }
+
         .bridal-features li {
-            font-size: 0.85rem;
+            font-size: 14px;
+            color: #4b5563;
             margin-bottom: 12px;
-            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
+
         .bridal-features li i {
-            color: #28a745;
-            margin-right: 8px;
+            color: #2ecc71; /* Green check circle as per design */
+            font-size: 16px;
+        }
+        .bridal-card .action-btn {
+            background: #e6395f;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 5px 15px rgba(230, 57, 95, 0.2);
+        }
+
+        .bridal-card .action-btn:hover {
+            background: #d12a50;
+        }
+
+        .bridal-card .action-btn:active {
+            transform: scale(0.98);
         }
 
         /* Left and Right Control Triggers */
@@ -2613,26 +2646,76 @@ body { background-color: #f8f9fa; padding-top: 50px; }
             width: 45px;
             height: 45px;
             border-radius: 50%;
-            background: white;
-            border: 1px solid #eee;
-            color: var(--soft-pink);
-            font-size: 1.2rem;
+            background: #ffffff;
+            border: 1px solid #f1f2f6;
+            color: #e6395f;
+            font-size: 16px;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
             z-index: 10;
+            transition: all 0.3s ease;
         }
         .slider-nav-btn:hover {
-            background: var(--soft-pink);
-            color: white;
-            border-color: var(--soft-pink);
-            box-shadow: 0 4px 12px rgba(255, 74, 116, 0.3);
+            background: #e6395f;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(230, 57, 95, 0.3);
         }
-        .slider-nav-btn.prev-btn { left: 0; }
-        .slider-nav-btn.next-btn { right: 0; }
+        .slider-nav-btn.prev-btn { left: -5px; }
+        .slider-nav-btn.next-btn { right: -5px; }
+
+        @media (max-width: 992px) {
+            .bridal-card {
+                flex: 0 0 calc((100% - 25px) / 2); /* 2 Cards layout view */
+            }
+        }
+        /* mobile responsive adjustments for slider */
+        @media (max-width: 576px) {
+            .slider-outer-wrapper {
+                padding: 0 20px; /* Reduces side-padding on phone */
+                margin: 20px auto;
+            }
+
+            .slider-inner-container {
+                padding: 0px 0px;
+                /* Mobile gesture interaction framework */
+                overflow-x: auto; 
+                scroll-snap-type: x mandatory;
+                scrollbar-width: none; /* Hides horizontal system bar */
+            }
+
+            .slider-inner-container::-webkit-scrollbar {
+                display: none; /* Safari layout fix */
+            }
+
+            .bridal-slider-track {
+                gap: 15px; /* Tight cards alignment for touch UI */
+            }
+
+            .bridal-card {
+                flex: 0 0 85%; /* Card viewport scale exactly as seen in image_70e20c.png */
+                scroll-snap-align: center;
+                padding: 25px 18px; /* Slightly compact inner elements padding */
+            }
+
+            /* Adjust sizing profiles slightly down for clear display on mobile devices */
+            .bridal-card h3 { font-size: 20px; }
+            .bridal-card .price { font-size: 25px; padding: 0px 0; }
+            .bridal-icon { font-size: 28px; margin-bottom: 10px; }
+            
+            /* Navigation Arrows Hidden or Minimized based on Touch Support preferences */
+            .slider-nav-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 12px;
+            }
+            .slider-nav-btn.prev-btn { left: -10px; }
+            .slider-nav-btn.next-btn { right: -10px; }
+        }
+
+
         .slider-nav-btn.disabled {
             opacity: 0.4;
             cursor: not-allowed;
@@ -2641,73 +2724,93 @@ body { background-color: #f8f9fa; padding-top: 50px; }
         
         /* Category Sections Component Layout */
         .category-header-bar {
-            max-width: 1100px;
-            margin: 50px auto 20px;
-            padding: 0 20px;
-            border-left: 4px solid var(--soft-pink);
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            margin: 20px 0;
+            /* Soft gradient left border instead of solid thick line */
+            border-left: 4px solid #e63972; 
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.4); /* Subtle glass-like background */
+            backdrop-filter: blur(5px);
         }
         .category-header-bar h2 {
-            font-size: 1.6rem;
+            font-family: 'Playfair Display', 'Poppins', sans-serif;
+            font-size: 1.5rem;
             font-weight: 700;
+            color: #333333;
+            text-transform: capitalize;
+            letter-spacing: 0.3px;
             margin: 0;
         }
-
-        .image-services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            max-width: 1100px;
-            margin: 0 auto 30px;
-            padding: 0 20px;
+        .category-header-bar h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px; /* Short elegant accent line */
+            height: 3px;
+            background: linear-gradient(90deg, #e63972, #ff8da1); /* Premium gradient matching your theme */
+            border-radius: 2px;
         }
-        @media(max-width: 991px) {
+       .image-services-grid {
+            display: grid;
+            /* Large devices and mobile structure mapping 3 columns */
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px;
+            padding: 12px 5px;
+        }
+        /* @media(max-width: 991px) {
             .image-services-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media(max-width: 650px) {
             .image-services-grid { grid-template-columns: 1fr; }
+        } */
+        @media (max-width: 500px) {
+            .image-services-grid {
+                grid-template-columns: repeat(2, 1fr); /* falls back nicely to 2 on small screens */
+                gap: 10px;
+            }
         }
 
         .img-service-card {
-            background: white;
-            border-radius: 12px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
             overflow: hidden;
             display: flex;
-            align-items: center;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.02);
-            border: 1px solid #f5f5f5;
-            padding: 12px;
-            transition: all 0.3s;
+            flex-direction: column;
         }
         .img-service-card.selected {
             border-color: #28a745;
             background-color: #f8fff9;
         }
         .img-service-card img {
-            width: 85px;
-            height: 85px;
+            width: 100%;
+            height: 110px;
             object-fit: cover;
-            border-radius: 10px;
-            margin-right: 15px;
         }
         .img-card-details {
-            flex-grow: 1;
+            padding: 10px;
+            text-align: center;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
         }
         .img-card-details h4 {
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-bottom: 4px;
-            line-height: 1.3;
+            font-size: 0.9rem;
+            margin: 0 0 5px 0;
+            min-height: 36px;
+            color: #333;
         }
         .img-card-details .price {
+            color: #e63972;
             font-weight: 700;
-            color: var(--soft-pink);
-            font-size: 0.9rem;
-            display: block;
             margin-bottom: 8px;
+            font-size: 0.95rem;
         }
-        
+                
         /* Layout Actions Control Triggers */
         .action-btn {
             background: transparent;
@@ -2721,19 +2824,7 @@ body { background-color: #f8f9fa; padding-top: 50px; }
             align-self: flex-start;
             outline: none;
         }
-        .bridal-card .action-btn {
-            width: 100%;
-            padding: 10px;
-            font-size: 0.9rem;
-            border-radius: 20px;
-            background: var(--soft-pink);
-            color: white;
-            align-self: center;
-        }
-        .bridal-card .action-btn:hover {
-            background: #e0365d;
-        }
-
+        
         /* Swipe Processing Bar Control Element */
         .floating-swipe-nav {
             position: fixed;
@@ -2792,7 +2883,7 @@ body { background-color: #f8f9fa; padding-top: 50px; }
             font-weight: 600;
             color: var(--soft-pink);
             pointer-events: none;
-        }
+        }        
     </style>
 </head>
 
@@ -2818,7 +2909,7 @@ body { background-color: #f8f9fa; padding-top: 50px; }
                     <li class="main-info-list"><a class="nav-link" href="#Clients">Trusted Clients</a></li>
                     <li class="main-info-list"><a class="nav-link" href="services.html">Services</a>
                     <li class="main-info-list"><a class="nav-link" href="gallery.html">Gallery</a></li>
-                    <li class="main-info-list"><a class="nav-link" href="#reviews">Reviews</a></li>
+                    <li class="main-info-list"><a class="nav-link" href="index.html#reviews">Reviews</a></li>
                     <li class="main-info-list"><a class="nav-link" href="#contact">Contact Us</a></li>
                     <li class="main-info-list"><a class="nav-link nav-btn" href="booking.html">Book Now</a></li>
                 </ul>
@@ -2848,7 +2939,6 @@ body { background-color: #f8f9fa; padding-top: 50px; }
             <p></p>
             <h1>Our Signature <span style="color: var(--soft-pink);">Services</span></h1>
             <p class="hero-subtitle">From bridal makeovers to advanced skincare, we bring beauty, luxury, and care to our Clients..</p><br>
-            <!-- <p><h3>Why Choose Us?</h3></p> -->
             <div class="badge-container">
                 <div class="badge-box"><i class="fas fa-box-open"></i><p>Premium Products</p></div>
                 <div class="badge-box"><i class="fa-solid fa-award"></i><p>Certified Experts</p></div>
@@ -2866,229 +2956,467 @@ body { background-color: #f8f9fa; padding-top: 50px; }
         <button class="slider-nav-btn prev-btn" id="prevSlide" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
         
         <div class="slider-inner-container">
-            <div class="bridal-slider-track" id="bridalTrack">
-                
-                <div class="bridal-card" data-name="Essential Bridal">
-                    <div class="bridal-icon"><i class="fa-solid fa-gem"></i></div>
-                    <h3>Essential Bridal</h3>
-                    <p class="desc">Perfect for intimate celebrations</p>
-                    <span class="price">₹12,999</span>
-                    <ul class="bridal-features">
-                        <li><i class="fa-solid fa-circle-check"></i> HD Bridal Makeup</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Hair Styling & Draping</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Basic Skin Prep</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Eyelashes & Bindi</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Saree Draping</li>
-                    </ul>
-                    <button class="action-btn" onclick="toggleService(this, 'Essential Bridal')">Choose Package</button>
-                </div>
-                
-                <div class="bridal-card popular" data-name="Premium Bridal">
-                    <div class="popular-tag">Most Popular</div>
-                    <div class="bridal-icon"><i class="fa-solid fa-crown"></i></div>
-                    <h3>Premium Bridal</h3>
-                    <p class="desc">Complete bridal glow experience</p>
-                    <span class="price">₹24,999</span>
-                    <ul class="bridal-features">
-                        <li><i class="fa-solid fa-circle-check"></i> HD Airbrush Makeup</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Advanced Hair Styling</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Pre-Bridal Skincare</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Eyelashes, Bindi & Nails</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Saree / Lehenga Draping</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Touch-up & Assistance</li>
-                    </ul>
-                    <button class="action-btn" onclick="toggleService(this, 'Premium Bridal')">Choose Package</button>
-                </div>
-                
-                <div class="bridal-card" data-name="Luxury Bridal">
-                    <div class="bridal-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                    <h3>Luxury Bridal</h3>
-                    <p class="desc">For the royal bride in you</p>
-                    <span class="price">₹39,999</span>
-                    <ul class="bridal-features">
-                        <li><i class="fa-solid fa-circle-check"></i> Airbrush HD Makeup</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Premium Hair & Extensions</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Pre-Bridal Skincare (3 Sessions)</li>
-                        <li><i class="fa-solid fa-circle-check"></i> HD Lashes, Nails & Draping</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Outfit Change & Touch-ups</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Bridal Assistance</li>
-                    </ul>
-                    <button class="action-btn" onclick="toggleService(this, 'Luxury Bridal')">Choose Package</button>
-                </div>
-
-            </div>
-        </div>
+    <div class="bridal-slider-track" id="bridalTrack">
         
+        <!-- Package 1: ₹3,500 -->
+        <div class="bridal-card" data-name="Waterproof Bridal">
+            <div class="bridal-icon"><i class="fa-solid fa-droplet"></i></div>
+            <h3>Waterproof Bridal</h3>
+            
+            <p class="desc">Essential waterproof look for your special day</p>
+            <span class="price">₹3,500</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> Waterproof Bridal Makeup</li>
+                <li><i class="fa-solid fa-circle-check"></i> Professional Threading</li>
+                <li><i class="fa-solid fa-circle-check"></i> Complete Bridal Jewellery Included</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'Waterproof Bridal')">Choose Package</button>
+        </div>
+
+        <!-- Package 2: ₹4,500 -->
+        <div class="bridal-card" data-name="HD Bridal Basic">
+            <div class="bridal-icon"><i class="fa-solid fa-sparkles"></i></div>
+            <h3>HD Bridal Basic</h3>
+            <p class="desc">High definition clarity with traditional jewelry</p>
+            <span class="price">₹4,500</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> HD Bridal Makeup</li>
+                <li><i class="fa-solid fa-circle-check"></i> Elegant Hair Styling</li>
+                <li><i class="fa-solid fa-circle-check"></i> Bridal Jewellery Included</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'HD Bridal Basic')">Choose Package</button>
+        </div>
+
+        <!-- Package 3: ₹5,000 -->
+        <div class="bridal-card" data-name="Skin Glow HD Bridal">
+            <div class="bridal-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Skin Glow HD</h3>
+            <p class="desc">Customized skin prep with an HD flawless finish</p>
+            <span class="price">₹5,000</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> 1 Facial (As per Skin Type)</li>
+                <li><i class="fa-solid fa-circle-check"></i> HD Glamour Makeup</li>
+                <li><i class="fa-solid fa-circle-check"></i> Complete Bridal Jewellery</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'Skin Glow HD Bridal')">Choose Package</button>
+        </div>
+
+        <!-- Package 4: ₹6,000 -->
+        <div class="bridal-card" data-name="Classic Bridal Care">
+            <div class="bridal-icon"><i class="fa-solid fa-heart"></i></div>
+            <h3>Classic Bridal Care</h3>
+            <p class="desc">Perfect blend of grooming and classic makeup</p>
+            <span class="price">₹6,000</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> 1 Customized Facial</li>
+                <li><i class="fa-solid fa-circle-check"></i> Full Arms & Legs Waxing</li>
+                <li><i class="fa-solid fa-circle-check"></i> Eyebrow & Facial Threading</li>
+                <li><i class="fa-solid fa-circle-check"></i> Traditional Bridal Makeup</li>
+                <li><i class="fa-solid fa-circle-check"></i> Stunning Bridal Jewellery</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'Classic Bridal Care')">Choose Package</button>
+        </div>
+
+        <!-- Package 5: ₹7,000 -->
+        <div class="bridal-card" data-name="Advanced HD Glow">
+            <div class="bridal-icon"><i class="fa-solid fa-gem"></i></div>
+            <h3>Advanced HD Glow</h3>
+            <p class="desc">Multiple skin sessions for a deeply radiant look</p>
+            <span class="price">₹7,000</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> 3 Advanced Facials</li>
+                <li><i class="fa-solid fa-circle-check"></i> Full Body Waxing & Threading</li>
+                <li><i class="fa-solid fa-circle-check"></i> Premium HD Bridal Makeup</li>
+                <li><i class="fa-solid fa-circle-check"></i> Matching Bridal Jewellery</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'Advanced HD Glow')">Choose Package</button>
+        </div>
+
+        <!-- Package 6: ₹8,500 -->
+        <div class="bridal-card" data-name="Radiant Polish HD">
+            <div class="bridal-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
+            <h3>Radiant Polish HD</h3>
+            <p class="desc">Skin polishing combined with high-definition styling</p>
+            <span class="price">₹8,500</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> 3 Premium Skin Facials</li>
+                <li><i class="fa-solid fa-circle-check"></i> Full Glow Waxing Treatment</li>
+                <li><i class="fa-solid fa-circle-check"></i> Deep Hands Polishing Session</li>
+                <li><i class="fa-solid fa-circle-check"></i> Precise Threading & Shaping</li>
+                <li><i class="fa-solid fa-circle-check"></i> HD Flawless Bridal Makeup</li>
+                <li><i class="fa-solid fa-circle-check"></i> Matching Bridal Jewellery</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'Radiant Polish HD')">Choose Package</button>
+        </div>
+
+        <!-- Package 7: ₹10,000 -->
+        <div class="bridal-card" data-name="Super Elite Bridal">
+            <div class="bridal-icon"><i class="fa-solid fa-star"></i></div>
+            <h3>Super Elite Bridal</h3>
+            <p class="desc">Complete head-to-toe luxury glow prep</p>
+            <span class="price">₹10,000</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> Deluxe Manicure & Pedicure</li>
+                <li><i class="fa-solid fa-circle-check"></i> 3 Specialized Bridal Facials</li>
+                <li><i class="fa-solid fa-circle-check"></i> Full Waxing (Arms, Legs & Back)</li>
+                <li><i class="fa-solid fa-circle-check"></i> Professional Threading</li>
+                <li><i class="fa-solid fa-circle-check"></i> HD Flawless Bridal Makeup</li>
+                <li><i class="fa-solid fa-circle-check"></i> Matching Bridal Jewellery</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'Super Elite Bridal')">Choose Package</button>
+        </div>
+
+        <!-- Package 8: ₹12,000 -->
+        <div class="bridal-card" data-name="O3+ Luxury HD">
+            <div class="bridal-icon"><i class="fa-solid fa-ribbon"></i></div>
+            <h3>O3+ Luxury HD</h3>
+            <p class="desc">Premium elite O3+ skin enrichment treatment</p>
+            <span class="price">₹12,000</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> Nourishing Hair Spa Session</li>
+                <li><i class="fa-solid fa-circle-check"></i> Premium Manicure & Pedicure</li>
+                <li><i class="fa-solid fa-circle-check"></i> 3 Premium O3+ Glow Facials</li>
+                <li><i class="fa-solid fa-circle-check"></i> Complete Waxing & Brightening Bleach</li>
+                <li><i class="fa-solid fa-circle-check"></i> Professional Threading</li>
+                <li><i class="fa-solid fa-circle-check"></i> Luxury Bridal Makeup</li>
+                <li><i class="fa-solid fa-circle-check"></i> Matching Bridal Jewellery</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'O3+ Luxury HD')">Choose Package</button>
+        </div>
+
+        <!-- Package 9: ₹15,000 (Most Popular Card Style) -->
+        <div class="bridal-card popular" data-name="Royal HD Suite">
+            <div class="popular-tag">Most Popular</div>
+            <div class="bridal-icon"><i class="fa-solid fa-crown"></i></div>
+            <h3>Royal HD Suite</h3>
+            <p class="desc">The complete absolute royal transformation</p>
+            <span class="price">₹15,000</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> Full Exquisite Bridal Mehndi</li>
+                <li><i class="fa-solid fa-circle-check"></i> Full Body Waxing & Brightening Bleach</li>
+                <li><i class="fa-solid fa-circle-check"></i> 3 Advanced Glow Skin Facials</li>
+                <li><i class="fa-solid fa-circle-check"></i> Hair Cutting , Complete Waxing & Brightening Bleach</li>
+                <li><i class="fa-solid fa-circle-check"></i> Professional Threading</li>
+                <li><i class="fa-solid fa-circle-check"></i> Full Body Premium Polishing</li>
+                <li><i class="fa-solid fa-circle-check"></i> Royal HD Makeup</li>
+                <li><i class="fa-solid fa-circle-check"></i> Heavy Jewellery</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'Royal HD Suite')">Choose Package</button>
+        </div>
+
+        <!-- Package 10: ₹18,000 -->
+        <div class="bridal-card" data-name="Grand Machine Styling">
+            <div class="bridal-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Grand Machine Styling</h3>
+            <p class="desc">Advanced therapeutic styling for the luxury bride</p>
+            <span class="price">₹18,000</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> Full Body Luxury Waxing</li>
+                <li><i class="fa-solid fa-circle-check"></i> Hair Spa , Full Body Polish</li>
+                <li><i class="fa-solid fa-circle-check"></i> Manicure & Pedicure</li>
+                <li><i class="fa-solid fa-circle-check"></i> Full Bridal Mehndi (Hands & Legs)</li>
+                <li><i class="fa-solid fa-circle-check"></i> Hair Cutting & Brightening Bleach</li>
+                <li><i class="fa-solid fa-circle-check"></i> Full Body Luxury Waxing</li>
+                <li><i class="fa-solid fa-circle-check"></i> Professional Threading</li>
+                <li><i class="fa-solid fa-circle-check"></i> Ultimate HD Makeup with Full Bridal Jewellery</li>
+                <li><i class="fa-solid fa-circle-check"></i> Advanced Hair Styling with Machine</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'Grand Machine Styling')">Choose Package</button>
+        </div>
+
+        <!-- Single Service: ₹700 (Light Option) -->
+        <div class="bridal-card" data-name="Light Glam & Draping">
+            <div class="bridal-icon"><i class="fa-solid fa-scissors"></i></div>
+            <h3>Light MakeUp & Draping</h3>
+            <p class="desc">Quick gorgeous look for bridesmaids and guests</p>
+            <span class="price">₹700</span>
+            <ul class="bridal-features">
+                <li><i class="fa-solid fa-circle-check"></i> Flawless Light Party Makeup</li>
+                <li><i class="fa-solid fa-circle-check"></i> Machine Hair Setting & Styling</li>
+                <li><i class="fa-solid fa-circle-check"></i> Saree, Lehenga, or Gown Draping</li>
+            </ul>
+            <button class="action-btn" onclick="toggleService(this, 'Light Glam & Draping')">Choose Service</button>
+        </div>
+
+    </div>
+</div>
         <button class="slider-nav-btn next-btn" id="nextSlide" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
 
-    <div class="category-header-bar">
-        <h2>Skin & Facials</h2>
-    </div>
-    <div class="image-services-grid">
-        <div class="img-service-card" data-name="Skin Aesthetics">
-            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=400" alt="Skin Aesthetics">
-            <div class="img-card-details">
-                <h4>Skin Aesthetics (Advance Glow)</h4>
-                <span class="price">₹1,999</span>
-                <button class="action-btn" onclick="toggleService(this, 'Skin Aesthetics')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Organic Facial">
-            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400" alt="Organic Facial">
-            <div class="img-card-details">
-                <h4>Organic Facial (Natural)</h4>
-                <span class="price">₹1,499</span>
-                <button class="action-btn" onclick="toggleService(this, 'Organic Facial')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Hydra Facial">
-            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=400" alt="Hydra Facial">
-            <div class="img-card-details">
-                <h4>Premium Hydra Facial</h4>
-                <span class="price">₹3,499</span>
-                <button class="action-btn" onclick="toggleService(this, 'Hydra Facial')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Skin Tightening">
-            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400" alt="Skin Tightening">
-            <div class="img-card-details">
-                <h4>Skin Tightening Treatment</h4>
-                <span class="price">₹2,499</span>
-                <button class="action-btn" onclick="toggleService(this, 'Skin Tightening')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="D-Tan">
-            <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=400" alt="D-Tan">
-            <div class="img-card-details">
-                <h4>Full Face & Neck D-Tan</h4>
-                <span class="price">₹899</span>
-                <button class="action-btn" onclick="toggleService(this, 'D-Tan')">Add</button>
-            </div>
+    <!-- ================= 1. SKIN & FACIALS ================= -->
+<div class="category-header-bar">
+    <h2>Skin & Facials</h2>
+</div>
+<div class="image-services-grid">
+    <div class="img-service-card" data-name="Mix Fruit Facial">
+        <img src="https://www.shutterstock.com/image-photo/mask-made-natural-ingredients-homemade-260nw-474730195.jpg" alt="Mix Fruit Facial">
+        <div class="img-card-details">
+            <h4>Mix Fruit Facial</h4>
+            <span class="price">₹250</span>
+            <button class="action-btn" onclick="toggleService(this, 'Mix Fruit Facial')">Add</button>
         </div>
     </div>
+    <div class="img-service-card" data-name="Papaya Facial">
+        <img src="https://thumbs.dreamstime.com/b/beautiful-woman-having-fresh-papaya-facial-mask-apply-fresh-pap-caucasian-natural-skin-care-wellness-outdoors-vitamin-55779074.jpg" alt="Papaya Facial">
+        <div class="img-card-details">
+            <h4>Papaya Facial</h4>
+            <span class="price">₹300</span>
+            <button class="action-btn" onclick="toggleService(this, 'Papaya Facial')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Strawberry Gold">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQwypOSVKekDnluu_Pn0E8hFRNfNVswtdqNo1nzmsvPw&s=10" alt="Strawberry Gold">
+        <div class="img-card-details">
+            <h4>Aasthaberry Gold Facial</h4>
+            <span class="price">₹400</span>
+            <button class="action-btn" onclick="toggleService(this, 'Strawberry Gold')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Lotus Gold Diamond">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNE3k9ccrYZLZmLuIT25qTzD-NxUiAG4kFML781T_9BQ&s=10" alt="Lotus Gold Diamond">
+        <div class="img-card-details">
+            <h4>Lotus Gold & Diamond</h4>
+            <span class="price">₹550</span>
+            <button class="action-btn" onclick="toggleService(this, 'Lotus Gold Diamond')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="VLCC Diamond">
+        <img src="https://i.ytimg.com/vi/yuLASswby8k/hqdefault.jpg" alt="VLCC Diamond">
+        <div class="img-card-details">
+            <h4>VLCC Diamond Facial</h4>
+            <span class="price">₹650</span>
+            <button class="action-btn" onclick="toggleService(this, 'VLCC Diamond')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Charcoal Bridal">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjtqtbZagLsbZA_A9XGmsiF2OiUtGZK-NeIIaCC953RQ&s=10" alt="Charcoal Bridal">
+        <div class="img-card-details">
+            <h4>Charcoal Bridal Glow</h4>
+            <span class="price">₹800</span>
+            <button class="action-btn" onclick="toggleService(this, 'Charcoal Bridal')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Green Tea Facial">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqYBHf443g2qQ2U78P3weJyBbSTEEq_2aZhfP_LZaoIQ&s=10" alt="Green Tea Facial">
+        <div class="img-card-details">
+            <h4>Green Tea Detox Facial</h4>
+            <span class="price">₹700</span>
+            <button class="action-btn" onclick="toggleService(this, 'Green Tea Facial')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="O2 Plus Facial">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJKGbhD02uglZYypm_q58tFrSJlrQxppj4QcYbOo8ZaQ&s=10" alt="O2 Plus">
+        <div class="img-card-details">
+            <h4>O2+ Professional Facial</h4>
+            <span class="price">₹800</span>
+            <button class="action-btn" onclick="toggleService(this, 'O2 Plus Facial')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="O3 Plus Gold">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwSW5QYI_O3VeHsyjui06DXYbn4GFGmYKZMp_xbC1Jhw&s=10" alt="O3 Plus Gold">
+        <div class="img-card-details">
+            <h4>O3+ Luxury Gold Facial</h4>
+            <span class="price">₹1,000</span>
+            <button class="action-btn" onclick="toggleService(this, 'O3 Plus Gold')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="O3 Plus Diamond">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIgPF2tb1ofm3DItlWD9MBt3GSwDtEo0BIcevC_H9AOg&s" alt="O3 Plus Diamond">
+        <div class="img-card-details">
+            <h4>O3+ Diamond Luxury</h4>
+            <span class="price">₹1,500</span>
+            <button class="action-btn" onclick="toggleService(this, 'O3 Plus Diamond')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="D-Tan Treatment">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJOdsfZrf4ToliCq3ydC3M5QQx69ZvyoAWRl47oJwm4A&s=10" alt="D-Tan">
+        <div class="img-card-details">
+            <h4>D-Tan Treatment (Face & Neck)</h4>
+            <span class="price">₹600 - ₹899</span>
+            <button class="action-btn" onclick="toggleService(this, 'D-Tan Treatment')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Clean-up 3 Step">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREzen8YIk-pD7m8le4uMImFIL7RN1X89baGpGs0PHq9Q&s=10" alt="Clean-up">
+        <div class="img-card-details">
+            <h4>3-Step Deep Clean-up</h4>
+            <span class="price">₹150 - ₹200</span>
+            <button class="action-btn" onclick="toggleService(this, 'Clean-up 3 Step')">Add</button>
+        </div>
+    </div>
+</div>
 
-    <div class="category-header-bar">
-        <h2>Hair Care & Styling</h2>
-    </div>
-    <div class="image-services-grid">
-        <div class="img-service-card" data-name="Hair Spa">
-            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400" alt="Hair Spa">
-            <div class="img-card-details">
-                <h4>Luxury Hair Spa</h4>
-                <span class="price">₹1,199</span>
-                <button class="action-btn" onclick="toggleService(this, 'Hair Spa')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Keratin Treatment">
-            <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=400" alt="Keratin Treatment">
-            <div class="img-card-details">
-                <h4>Keratin Smoothing</h4>
-                <span class="price">₹3,999</span>
-                <button class="action-btn" onclick="toggleService(this, 'Keratin Treatment')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Hair Coloring">
-            <img src="https://images.unsplash.com/photo-1605497746444-13065b99be4a?w=400" alt="Hair Coloring">
-            <div class="img-card-details">
-                <h4>Global Hair Color / Highlights</h4>
-                <span class="price">₹2,499</span>
-                <button class="action-btn" onclick="toggleService(this, 'Hair Coloring')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Advanced Haircut">
-            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400" alt="Advanced Haircut">
-            <div class="img-card-details">
-                <h4>Advanced Haircut & Styling</h4>
-                <span class="price">₹699</span>
-                <button class="action-btn" onclick="toggleService(this, 'Advanced Haircut')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Smoothing/Rebonding">
-            <img src="https://images.unsplash.com/photo-1522337094846-8a8101f4641c?w=400" alt="Smoothing/Rebonding">
-            <div class="img-card-details">
-                <h4>Permanent Smoothing</h4>
-                <span class="price">₹4,499</span>
-                <button class="action-btn" onclick="toggleService(this, 'Smoothing/Rebonding')">Add</button>
-            </div>
+<!-- ================= 2. HAIR CARE & STYLING ================= -->
+<div class="category-header-bar">
+    <h2>Hair Care & Styling</h2>
+</div>
+<div class="image-services-grid">
+    <div class="img-service-card" data-name="Hair Spa">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq2M9tsOq7MVJ6MQP7bMtzaYL69K6sSjVFEy8Tnrqzww&s=10" alt="Hair Spa">
+        <div class="img-card-details">
+            <h4>Luxury Hair Spa</h4>
+            <span class="price">₹1,100</span>
+            <button class="action-btn" onclick="toggleService(this, 'Hair Spa')">Add</button>
         </div>
     </div>
+    <div class="img-service-card" data-name="Keratin Treatment">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZZQhCS4JFcOJqwKEXIUQUM2UacKSsoEY-NBdzpMcpfQ&s=10" alt="Keratin Treatment">
+        <div class="img-card-details">
+            <h4>Keratin Smoothing</h4>
+            <span class="price">₹999</span>
+            <button class="action-btn" onclick="toggleService(this, 'Keratin Treatment')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Hair Coloring">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKuFaYvKe-EFEFmLNKePjMXw_j2ltnxrtUkX1lZifMHw&s=10" alt="Hair Coloring">
+        <div class="img-card-details">
+            <h4>Global Hair Color / Highlights</h4>
+            <span class="price">₹2,499</span>
+            <button class="action-btn" onclick="toggleService(this, 'Hair Coloring')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Advanced Haircut">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400" alt="Advanced Haircut">
+        <div class="img-card-details">
+            <h4>Advanced Haircut & Styling</h4>
+            <span class="price">₹699</span>
+            <button class="action-btn" onclick="toggleService(this, 'Advanced Haircut')">Add</button>
+        </div>
+    </div>
+    <!-- <div class="img-service-card" data-name="Smoothing/Rebonding">
+        <img src="https://images.unsplash.com/photo-1522337094846-8a8101f4641c?w=400" alt="Smoothing/Rebonding">
+        <div class="img-card-details">
+            <h4>Permanent Smoothing</h4>
+            <span class="price">₹4,499</span>
+            <button class="action-btn" onclick="toggleService(this, 'Smoothing/Rebonding')">Add</button>
+        </div>
+    </div> -->
+</div>
 
-    <div class="category-header-bar">
-        <h2>Bridal & Makeup</h2>
-    </div>
-    <div class="image-services-grid">
-        <div class="img-service-card" data-name="Bridal Makeup">
-            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400" alt="Bridal Makeup">
-            <div class="img-card-details">
-                <h4>Elite Bridal Makeup</h4>
-                <span class="price">₹9,999</span>
-                <button class="action-btn" onclick="toggleService(this, 'Bridal Makeup')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Engagement Makeup">
-            <img src="https://images.unsplash.com/photo-1526045431048-f857369aba09?w=400" alt="Engagement Makeup">
-            <div class="img-card-details">
-                <h4>Engagement / Roka Makeup</h4>
-                <span class="price">₹4,999</span>
-                <button class="action-btn" onclick="toggleService(this, 'Engagement Makeup')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Party Makeup">
-            <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?w=400" alt="Party Makeup">
-            <div class="img-card-details">
-                <h4>Glam Party Makeup</h4>
-                <span class="price">₹2,999</span>
-                <button class="action-btn" onclick="toggleService(this, 'Party Makeup')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Sider Makeup">
-            <img src="https://images.unsplash.com/photo-1527633593822-74ab428d4ac9?w=400" alt="Sider Makeup">
-            <div class="img-card-details">
-                <h4>Sider / Guest Makeup</h4>
-                <span class="price">₹1,499</span>
-                <button class="action-btn" onclick="toggleService(this, 'Sider Makeup')">Add</button>
-            </div>
+<!-- ================= 3. WAXING & THREADING SERVICES ================= -->
+<div class="category-header-bar">
+    <h2>Waxing & Threading</h2>
+</div>
+<div class="image-services-grid">
+    <div class="img-service-card" data-name="Forehead Threading">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIJTb1csCib4rZtdtbLNzJnarsg2IWyH5kfMb53INZ3w&s=10" alt="Threading">
+        <div class="img-card-details">
+            <h4>Eyebrow & Forehead Threading</h4>
+            <span class="price">₹59</span>
+            <button class="action-btn" onclick="toggleService(this, 'Forehead Threading')">Add</button>
         </div>
     </div>
+    <div class="img-service-card" data-name="Upper Lip">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSggNlBg92Y7egiiiBqm-WXcHDvu0BW_RAnGLPV0sCbYQ&s=10" alt="Upper Lip">
+        <div class="img-card-details">
+            <h4>Upper Lip (Rica)</h4>
+            <span class="price">₹30</span>
+            <button class="action-btn" onclick="toggleService(this, 'Upper Lip')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Full Face Wax">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOd-6jr6wh-h9qJfp5-PKjWFRQqHF8RuiZsNwam_l3nQ&s=10" alt="Full Face Wax">
+        <div class="img-card-details">
+            <h4>Full Face Waxing</h4>
+            <span class="price">₹99</span>
+            <button class="action-btn" onclick="toggleService(this, 'Full Face Wax')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Full Hand Wax">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe1tFrgwLQXbrJyp6UD9XkoSe3-a39dfaQMRAyt0Lnzg&s=10" alt="Full Hand Wax">
+        <div class="img-card-details">
+            <h4>Full Hand Waxing</h4>
+            <span class="price">₹200</span>
+            <button class="action-btn" onclick="toggleService(this, 'Full Hand Wax')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Under Arms Wax">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzasluUkREz-Ipta3F3MXiF3VZi6F5tqmAZh5xp_hG0g&s=10" alt="Under Arms Wax">
+        <div class="img-card-details">
+            <h4>Under Arms Waxing</h4>
+            <span class="price">₹50</span>
+            <button class="action-btn" onclick="toggleService(this, 'Under Arms Wax')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Half Leg Wax">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw6y-puUL_fhYkC-nGGhFoqMJN_pgrBd8bRJVElW225g&s=10" alt="Half Leg Wax">
+        <div class="img-card-details">
+            <h4>Half Leg Waxing</h4>
+            <span class="price">₹200 - ₹300</span>
+            <button class="action-btn" onclick="toggleService(this, 'Half Leg Wax')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Full Body Wax">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRmi36cunDoI34OOXh99m9DBz41lS_cG0rTw3VdqXTdQ&s=10" alt="Full Body Wax">
+        <div class="img-card-details">
+            <h4>Full Body Waxing.</h4>
+            <span class="price">₹1,999</span>
+            <button class="action-btn" onclick="toggleService(this, 'Full Body Wax')">Add</button>
+        </div>
+    </div>
+</div>
 
-    <div class="category-header-bar">
-        <h2>Other Services</h2>
-    </div>
-    <div class="image-services-grid">
-        <div class="img-service-card" data-name="Waxing">
-            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400" alt="Waxing">
-            <div class="img-card-details">
-                <h4>Full Body Waxing (Rica)</h4>
-                <span class="price">₹1,299</span>
-                <button class="action-btn" onclick="toggleService(this, 'Waxing')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Manicure/Pedicure">
-            <img src="https://images.unsplash.com/photo-1604654894610-df490651e56c?w=400" alt="Manicure/Pedicure">
-            <div class="img-card-details">
-                <h4>Spa Mani-Pedi</h4>
-                <span class="price">₹999</span>
-                <button class="action-btn" onclick="toggleService(this, 'Manicure/Pedicure')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Threading">
-            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=400" alt="Threading">
-            <div class="img-card-details">
-                <h4>Eyebrow & Threading</h4>
-                <span class="price">₹49</span>
-                <button class="action-btn" onclick="toggleService(this, 'Threading')">Add</button>
-            </div>
-        </div>
-        <div class="img-service-card" data-name="Nail Art">
-            <img src="https://images.unsplash.com/photo-1632345031435-8797b2d58045?w=400" alt="Nail Art">
-            <div class="img-card-details">
-                <h4>Nail Extension & Art</h4>
-                <span class="price">₹1,499</span>
-                <button class="action-btn" onclick="toggleService(this, 'Nail Art')">Add</button>
-            </div>
+<!-- ================= 4. BRIDAL & MAKEUP ================= -->
+<!-- <div class="category-header-bar">
+    <h2>Bridal & Makeup</h2>
+</div>
+<div class="image-services-grid">
+    <div class="img-service-card" data-name="Bridal Makeup">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400" alt="Bridal Makeup">
+        <div class="img-card-details">
+            <h4>Elite Bridal Makeup</h4>
+            <span class="price">₹9,999</span>
+            <button class="action-btn" onclick="toggleService(this, 'Bridal Makeup')">Add</button>
         </div>
     </div>
+    <div class="img-service-card" data-name="Engagement Makeup">
+        <img src="https://images.unsplash.com/photo-1526045431048-f857369aba09?w=400" alt="Engagement Makeup">
+        <div class="img-card-details">
+            <h4>Engagement / Roka Makeup</h4>
+            <span class="price">₹4,999</span>
+            <button class="action-btn" onclick="toggleService(this, 'Engagement Makeup')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Party Makeup">
+        <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?w=400" alt="Party Makeup">
+        <div class="img-card-details">
+            <h4>Glam Party Makeup</h4>
+            <span class="price">₹2,999</span>
+            <button class="action-btn" onclick="toggleService(this, 'Party Makeup')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Sider Makeup">
+        <img src="https://images.unsplash.com/photo-1527633593822-74ab428d4ac9?w=400" alt="Sider Makeup">
+        <div class="img-card-details">
+            <h4>Sider / Guest Makeup</h4>
+            <span class="price">₹1,499</span>
+            <button class="action-btn" onclick="toggleService(this, 'Sider Makeup')">Add</button>
+        </div>
+    </div>
+</div> -->
+
+<!-- ================= 5. HAND, FEET & NAILS ================= -->
+<div class="category-header-bar">
+    <h2>Hand, Feet & Nails</h2>
+</div>
+<div class="image-services-grid">
+    <div class="img-service-card" data-name="Manicure/Pedicure">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVqrLvWM6aoKbvHCktp_WfATx2rO-byi72o22BtR8xbw&s" alt="Manicure/Pedicure">
+        <div class="img-card-details">
+            <h4>Spa Mani-Pedi</h4>
+            <span class="price">₹999</span>
+            <button class="action-btn" onclick="toggleService(this, 'Manicure/Pedicure')">Add</button>
+        </div>
+    </div>
+    <div class="img-service-card" data-name="Nail Art">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMR6oRSuSEfV7lUfaTuR4kC4OljlGvv-ZTyqOkYfwIWQ&s=10" alt="Nail Art">
+        <div class="img-card-details">
+            <h4>Nail Extension & Art</h4>
+            <span class="price">₹1,499</span>
+            <button class="action-btn" onclick="toggleService(this, 'Nail Art')">Add</button>
+        </div>
+    </div>
+</div>
 
     <div class="floating-swipe-nav" id="floatingNav">
         <div class="swipe-track" id="swipeTrack">

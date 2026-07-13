@@ -153,111 +153,44 @@
 
 <script>
 
-    $(document).ready(function(){
-    // 1. Clock Initialize karna
+    // Global variable discount tracking ke liye
+        let appliedDiscount = "NONE";
+let timePicker; // Agar aap Flatpickr ya mdtimepicker use kar rahe hain toh uska reference
+
+$(document).ready(function() {
+    // --- REFRESH DETECT & CLEAR LOGIC ---
+    // Agar manually page refresh/reload hua hai, toh temporary data completely clear kar do
+    const navigationEntries = performance.getEntriesByType("navigation");
+    if (navigationEntries.length > 0 && navigationEntries[0].type === "reload") {
+        localStorage.removeItem('tempBookingData');
+        localStorage.removeItem('selectedServices');
+    }
+    // ------------------------------------
+
+    // 1. Clock Initialize & Auto-Save Logic
     $('#custTime').mdtimepicker({ 
-        format: 'hh:mm tt', // 12-hour format with AM/PM
-        theme: 'red',       // Aapki pink/red theme se match karega
+        format: 'hh:mm tt', 
+        theme: 'red', 
         hourPadding: true
-    }).on('timechanged', function(e){
-        // 2. Data save logic (session storage)
-        const currentData = JSON.parse(sessionStorage.getItem('tempBookingData') || '{}');
-        currentData.time = e.value;
-        sessionStorage.setItem('tempBookingData', JSON.stringify(currentData));
+    }).on('timechanged', function(e) {
+        saveAllFormData(); // Time change hote hi save karein
     });
 
-    // 3. Restore Function update
+    // 2. Real-time Input Change listener (Jaise hi user type/change karega, save ho jayega)
+    $('#custName, #custPhone, #custDate, #custTime, #custNote').on('input change', function() {
+        saveAllFormData();
+    });
+
+    // 3. Service Page ke link par click event (Backup safety mirror)
+    $('a[href="services.html"]').on('click', function() {
+        saveAllFormData();
+    });
+
+    // 4. Page Load hote hi data restore karein
     restoreFormData();
-});
 
-function restoreFormData() {
-    const savedData = sessionStorage.getItem('tempBookingData');
-    if (savedData) {
-        const data = JSON.parse(savedData);
-        document.getElementById('custName').value = data.name || "";
-        document.getElementById('custPhone').value = data.phone || "";
-        document.getElementById('custDate').value = data.date || "";
-        
-        // Purana time wapas dikhane ke liye
-        if(data.time) {
-            $('#custTime').val(data.time).mdtimepicker('setValue', data.time);
-        }
-        
-        document.getElementById('custNote').value = data.note || "";
-    }
-    
-    const storedServices = localStorage.getItem('selectedServices');
-    if (storedServices) {
-        const services = JSON.parse(storedServices);
-        document.getElementById('custService').value = services.join(", ");
-    }
-}
-    // Aapka purana restoreFormData update karein
-    function restoreFormData() {
-        const savedData = sessionStorage.getItem('tempBookingData');
-        if (savedData) {
-            const data = JSON.parse(savedData);
-            document.getElementById('custName').value = data.name || "";
-            document.getElementById('custPhone').value = data.phone || "";
-            document.getElementById('custDate').value = data.date || "";
-            
-            // Time set karne ke liye Flatpickr ka use karein
-            if(data.time) {
-                timePicker.setDate(data.time);
-            }
-            
-            document.getElementById('custNote').value = data.note || "";
-        }
-        
-        const storedServices = localStorage.getItem('selectedServices');
-        if (storedServices) {
-            const services = JSON.parse(storedServices);
-            document.getElementById('custService').value = services.join(", ");
-        }
-    }
-
-    document.addEventListener('DOMContentLoaded', restoreFormData);
-
-    let appliedDiscount = "NONE";
-
-    // --- 1. FORM DATA AUTO-SAVE LOGIC (NEW) ---
-    // Jab user "Choose" link par click kare, tab data save hoga
-    document.querySelector('a[href="services.html"]').addEventListener('click', function() {
-        const formData = {
-            name: document.getElementById('custName').value,
-            phone: document.getElementById('custPhone').value,
-            date: document.getElementById('custDate').value,
-            time: document.getElementById('custTime').value,
-            note: document.getElementById('custNote').value
-        };
-        sessionStorage.setItem('tempBookingData', JSON.stringify(formData));
-    });
-
-    // Page load hote hi data wapas bharne ka function
-    function restoreFormData() {
-        const savedData = sessionStorage.getItem('tempBookingData');
-        if (savedData) {
-            const data = JSON.parse(savedData);
-            document.getElementById('custName').value = data.name || "";
-            document.getElementById('custPhone').value = data.phone || "";
-            document.getElementById('custDate').value = data.date || "";
-            document.getElementById('custTime').value = data.time || "";
-            document.getElementById('custNote').value = data.note || "";
-        }
-        
-        // Selected services ko localStorage se uthana (Jo pehle se tha)
-        const storedServices = localStorage.getItem('selectedServices');
-        if (storedServices) {
-            const services = JSON.parse(storedServices);
-            document.getElementById('custService').value = services.join(", ");
-        }
-    }
-
-    // DOMContentLoaded par restore function call karein
-    document.addEventListener('DOMContentLoaded', restoreFormData);
-
-    // --- 2. Promo Code Logic ---
-    document.getElementById('applyBtn').addEventListener('click', function() {
+    // 5. Promo Code Logic
+    $('#applyBtn').on('click', function() {
         const codeInput = document.getElementById('promoCode');
         const msg = document.getElementById('promoMessage');
         const code = codeInput.value.trim().toUpperCase();
@@ -268,7 +201,6 @@ function restoreFormData() {
             msg.className = "success-msg";
             this.innerHTML = "Applied";
             this.classList.add('btn-applied');
-            this.disabled = true;
             this.disabled = true;
             codeInput.disabled = true;
         } else if (code === "") {
@@ -281,9 +213,55 @@ function restoreFormData() {
             msg.style.display = "block";
         }
     });
+});
+
+// --- HELPER FUNCTIONS ---
+
+// Function: Saare form inputs ko single storage object me save karne ke liye
+function saveAllFormData() {
+    const formData = {
+        name: document.getElementById('custName')?.value || "",
+        phone: document.getElementById('custPhone')?.value || "",
+        date: document.getElementById('custDate')?.value || "",
+        time: document.getElementById('custTime')?.value || "",
+        note: document.getElementById('custNote')?.value || ""
+    };
+    localStorage.setItem('tempBookingData', JSON.stringify(formData));
+}
+
+// Function: Saved data ko wapas inputs me inject karne ke liye
+function restoreFormData() {
+    const savedData = localStorage.getItem('tempBookingData');
+    const storedServices = localStorage.getItem('selectedServices');
+
+    // Agar user direct service choose karke aa raha hai aur fields empty thi, toh fresh form fill karne denge
+    if (savedData) {
+        const data = JSON.parse(savedData);
+        if(document.getElementById('custName')) document.getElementById('custName').value = data.name || "";
+        if(document.getElementById('custPhone')) document.getElementById('custPhone').value = data.phone || "";
+        if(document.getElementById('custDate')) document.getElementById('custDate').value = data.date || "";
+        if(document.getElementById('custNote')) document.getElementById('custNote').value = data.note || "";
+        
+        // Time handler supporting both raw inputs and libraries
+        if (data.time && document.getElementById('custTime')) {
+            $('#custTime').val(data.time);
+            if (typeof $.fn.mdtimepicker === 'function') {
+                $('#custTime').mdtimepicker('setValue', data.time);
+            }
+            if (typeof timePicker !== 'undefined' && timePicker.setDate) {
+                timePicker.setDate(data.time);
+            }
+        }
+    }
+    
+    // Services render framework
+    if (storedServices && document.getElementById('custService')) {
+        const services = JSON.parse(storedServices);
+        document.getElementById('custService').value = services.join(", ");
+    }
+}
 
 // --- 3. Optimized Swipe Logic (Mobile & Desktop) ---
-// --- Optimized Swipe Logic (Fixed for Mobile) ---
 const handle = document.getElementById('swipeHandle');
 const container = document.getElementById('swipeContainer');
 const bg = document.querySelector('.swipe-bg');
@@ -294,7 +272,6 @@ let isDragging = false;
 let startX = 0;
 let maxSlide = 0;
 
-// Helper function to get X position
 const getEventX = (e) => {
     return e.touches ? e.touches[0].clientX : e.clientX;
 };
@@ -310,8 +287,6 @@ function startDrag(e) {
 
 function drag(e) {
     if (!isDragging) return;
-
-    // Mobile scroll ko block karne ke liye (important)
     if (e.cancelable) e.preventDefault();
 
     let currentX = getEventX(e);
@@ -332,7 +307,6 @@ function endDrag() {
     let currentLeft = parseInt(handle.style.left) || 4;
     maxSlide = container.offsetWidth - handle.offsetWidth - 8;
 
-    // 85% swipe par trigger hoga
     if (currentLeft >= maxSlide * 0.85) {
         handle.style.transition = "all 0.2s ease";
         bg.style.transition = "all 0.2s ease";
@@ -356,12 +330,10 @@ function endDrag() {
     }
 }
 
-// Event Listeners for Touch (Mobile)
 handle.addEventListener('touchstart', startDrag, { passive: false });
 window.addEventListener('touchmove', drag, { passive: false });
 window.addEventListener('touchend', endDrag);
 
-// Event Listeners for Mouse (Desktop)
 handle.addEventListener('mousedown', startDrag);
 window.addEventListener('mousemove', drag);
 window.addEventListener('mouseup', endDrag);
@@ -374,17 +346,17 @@ function resetSwipe() {
     text.style.color = "#888";
 }
 
-    // --- 4. WhatsApp Redirect Function ---
-    function sendToWhatsapp() {
-        const name = document.getElementById('custName').value;
-        const phone = document.getElementById('custPhone').value;
-        const service = document.getElementById('custService').value;
-        const date = document.getElementById('custDate').value;
-        const time = document.getElementById('custTime').value;
-        const note = document.getElementById('custNote').value || "None";
+// --- 4. WhatsApp Redirect Function ---
+function sendToWhatsapp() {
+    const name = document.getElementById('custName').value;
+    const phone = document.getElementById('custPhone').value;
+    const service = document.getElementById('custService').value;
+    const date = document.getElementById('custDate').value;
+    const time = document.getElementById('custTime').value;
+    const note = document.getElementById('custNote').value || "None";
 
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbxjSZ4ES0PLYKLVoVT8CR75sWql_Txvb22WgkVt3tl3dt0eNhISf6jnBO-uXHCTVeMF8g/exec';
-        fetch(scriptURL, {
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxjSZ4ES0PLYKLVoVT8CR75sWql_Txvb22WgkVt3tl3dt0eNhISf6jnBO-uXHCTVeMF8g/exec';
+    fetch(scriptURL, {
         method: 'POST',
         body: JSON.stringify({
             "name": name,
@@ -399,39 +371,32 @@ function resetSwipe() {
     .then(response => console.log('Data Saved to Sheet!'))
     .catch(error => console.error('Error!', error.message));
 
-        const waNumber = "919410448040";
-        
-        let offerSection = "";
-        if(appliedDiscount !== "NONE") {
-            offerSection = `%0A🎁 *OFFER APPLIED:* ${appliedDiscount}`;
-        }
-
-        const message = `*✨ NEW APPOINTMENT ✨*%0A` +
-                        `--------------------------%0A` +
-                        `*👤 Name:* ${name}%0A` +
-                        `*📞 Phone:* ${phone}%0A` +
-                        `*💅 Service:* ${service}%0A` +
-                        `*📅 Date:* ${date}%0A` +
-                        `*⏰ Time:* ${time}%0A` +
-                        `*📝 Note:* ${note}` + 
-                        offerSection + `%0A` +
-                        `--------------------------`;
-
-        window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
-        
-        // Form submit hone ke baad storage clear kar dein
-        sessionStorage.removeItem('tempBookingData');
-        localStorage.removeItem('selectedServices');
-        
-        resetSwipe();
+    const waNumber = "919410448040";
+    
+    let offerSection = "";
+    if(appliedDiscount !== "NONE") {
+        offerSection = `%0A🎁 *OFFER APPLIED:* ${appliedDiscount}`;
     }
-    const bookingScriptURL = 'https://script.google.com/macros/s/AKfycbw6CsAUJeH1J02dnP8WlIIjDEcQcexEIKj8JqDY99jQJZfzgGP__VfgKuDXkwwTOoOclw/exec';
 
-    // Form submit hone par fetch request bhejein
-    fetch(bookingScriptURL, { 
-        method: 'POST', 
-        body: JSON.stringify(formData) 
-    })
+    const message = `*✨ NEW APPOINTMENT ✨*%0A` +
+                    `--------------------------%0A` +
+                    `*👤 Name:* ${name}%0A` +
+                    `*📞 Phone:* ${phone}%0A` +
+                    `*💅 Service:* ${service}%0A` +
+                    `*📅 Date:* ${date}%0A` +
+                    `*⏰ Time:* ${time}%0A` +
+                    `*📝 Note:* ${note}` + 
+                    offerSection + `%0A` +
+                    `--------------------------`;
+
+    window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
+    
+    // Form submit hone ke baad dono items ko clear kar dein (Fixed Key)
+    localStorage.removeItem('tempBookingData');
+    localStorage.removeItem('selectedServices');
+    
+    resetSwipe();
+}
 
 </script>
 
