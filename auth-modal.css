@@ -1,0 +1,885 @@
+/* =========================================================
+   KHUSHI BEAUTY PARLOUR
+   LOGIN / SIGNUP MODAL
+   ========================================================= */
+
+
+/* =========================================================
+   MODAL OVERLAY
+   ========================================================= */
+
+.auth-modal-overlay {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    background: rgba(45, 25, 35, 0.48);
+
+    backdrop-filter: blur(5px);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+
+.auth-modal-overlay.active {
+    display: flex;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.auth-modal {
+
+    width: 100%;
+    max-width: 450px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    position: relative;
+
+    box-shadow:
+        0 25px 70px rgba(60, 25, 40, 0.28);
+
+    animation: authModalOpen 0.25s ease;
+}
+
+
+@keyframes authModalOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(0.96);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.auth-close-btn {
+
+    position: absolute;
+
+    top: 15px;
+    right: 18px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f8edf1;
+
+    color: #7b3b53;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.2s;
+}
+
+
+.auth-close-btn:hover {
+
+    background: #ead0da;
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.auth-header {
+
+    text-align: center;
+
+    margin-bottom: 24px;
+}
+
+
+.auth-logo {
+
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 12px;
+
+    border-radius: 50%;
+
+    background: #f7dce6;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+
+.auth-header h2 {
+
+    margin: 0;
+
+    font-family: Georgia, serif;
+
+    color: #7a3450;
+
+    font-size: 27px;
+}
+
+
+.auth-header p {
+
+    margin-top: 7px;
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.auth-form-group {
+
+    margin-bottom: 15px;
+}
+
+
+.auth-form-group label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #49323b;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+.auth-form-group input,
+.auth-form-group select {
+
+    width: 100%;
+
+    padding: 12px 13px;
+
+    border: 1px solid #ead4dc;
+
+    border-radius: 11px;
+
+    background: #fffafb;
+
+    outline: none;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+
+    box-sizing: border-box;
+}
+
+
+.auth-form-group input:focus,
+.auth-form-group select:focus {
+
+    border-color: #b85c7d;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(184, 92, 125, 0.10);
+}
+
+
+/* =========================================================
+   TWO COLUMN FORM
+   ========================================================= */
+
+.auth-two-column {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 12px;
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+   ========================================================= */
+
+.auth-submit-btn {
+
+    width: 100%;
+
+    border: none;
+
+    padding: 13px;
+
+    margin-top: 5px;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #984461,
+            #c66d90
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.auth-submit-btn:hover {
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(152, 68, 97, 0.25);
+}
+
+
+.auth-submit-btn:active {
+
+    transform:
+        translateY(0)
+        scale(0.98);
+}
+
+
+/* =========================================================
+   LOGIN / SIGNUP SWITCH
+   ========================================================= */
+
+.auth-switch {
+
+    text-align: center;
+
+    margin-top: 18px;
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+
+.auth-switch button {
+
+    border: none;
+
+    background: none;
+
+    color: #9b4668;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    padding: 0;
+
+    margin-left: 3px;
+
+    transition: 0.2s;
+}
+
+
+.auth-switch button:hover {
+
+    color: #743049;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+.auth-message {
+
+    min-height: 20px;
+
+    margin-top: 12px;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   HIDDEN FORM
+   ========================================================= */
+
+.auth-form-hidden {
+
+    display: none !important;
+}
+
+
+/* =========================================================
+   NAVBAR AUTH BUTTON AREA
+   ========================================================= */
+
+.auth-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-left: 8px;
+
+    position: relative;
+}
+
+
+/* =========================================================
+   COMMON NAV AUTH BUTTON
+   ========================================================= */
+
+.auth-buttons > button {
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    padding: 9px 17px;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    transition:
+        all 0.25s ease;
+
+    white-space: nowrap;
+
+    line-height: 1;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   LOGIN BUTTON
+   ========================================================= */
+
+#openLoginBtn {
+
+    background: transparent;
+
+    color: #8d3d59;
+
+    border:
+        1.5px solid #b96582;
+
+    box-shadow: none;
+}
+
+
+#openLoginBtn:hover {
+
+    background: #fff1f5;
+
+    color: #743049;
+
+    border-color: #8d3d59;
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 5px 15px
+        rgba(141, 61, 89, 0.12);
+}
+
+
+/* =========================================================
+   SIGN UP BUTTON
+   ========================================================= */
+
+#openSignupBtn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #8f3d5b,
+            #c66d90
+        );
+
+    color: #ffffff;
+
+    border:
+        1.5px solid transparent;
+
+    box-shadow:
+        0 5px 15px
+        rgba(143, 61, 91, 0.22);
+}
+
+
+#openSignupBtn:hover {
+
+    background:
+        linear-gradient(
+            135deg,
+            #773049,
+            #b95d82
+        );
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(143, 61, 91, 0.30);
+}
+
+
+/* =========================================================
+   CUSTOMER ACCOUNT
+   ========================================================= */
+
+.customer-account {
+
+    position: relative;
+
+    display: inline-block;
+}
+
+
+/* =========================================================
+   CUSTOMER PROFILE BUTTON
+   ========================================================= */
+
+.customer-profile-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1.5px solid #b96582;
+
+    outline: none;
+
+    cursor: pointer;
+
+    padding: 9px 15px;
+
+    min-height: 40px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff8fb,
+            #fbe8ef
+        );
+
+    color: #7d3652;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+}
+
+
+.customer-profile-btn:hover {
+
+    background:
+        linear-gradient(
+            135deg,
+            #fbe8ef,
+            #f5d7e2
+        );
+
+    border-color: #8f3d5b;
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 6px 16px
+        rgba(143, 61, 91, 0.16);
+}
+
+
+.customer-profile-btn:active {
+
+    transform:
+        translateY(0)
+        scale(0.98);
+}
+
+
+/* =========================================================
+   PROFILE ARROW
+   ========================================================= */
+
+.profile-arrow {
+
+    font-size: 11px;
+
+    transition:
+        transform 0.25s ease;
+}
+
+
+.customer-profile-btn.open
+.profile-arrow {
+
+    transform:
+        rotate(180deg);
+}
+
+
+/* =========================================================
+   CUSTOMER DROPDOWN
+   ========================================================= */
+
+.customer-dropdown {
+
+    position: absolute;
+
+    top: calc(100% + 10px);
+
+    right: 0;
+
+    width: 210px;
+
+    padding: 8px;
+
+    background: #ffffff;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 15px 35px
+        rgba(60, 25, 40, 0.18);
+
+    border:
+        1px solid #ead4dc;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform:
+        translateY(-8px)
+        scale(0.98);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+
+    z-index: 10000;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SHOW DROPDOWN
+   ========================================================= */
+
+.customer-dropdown.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+
+/* =========================================================
+   DROPDOWN BUTTONS
+   ========================================================= */
+
+.customer-dropdown button {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 13px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #49323b;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-align: left;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+
+    box-sizing: border-box;
+}
+
+
+.customer-dropdown button:hover {
+
+    background:
+        #fff1f5;
+
+    color:
+        #8d3d59;
+
+    transform:
+        translateX(2px);
+}
+
+
+/* =========================================================
+   PROFILE OPTION
+   ========================================================= */
+
+#openCustomerProfileBtn::before {
+
+    content: "👤";
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   LOGOUT OPTION
+   ========================================================= */
+
+#logoutBtn {
+
+    color: #8d3d59;
+}
+
+
+#logoutBtn:hover {
+
+    background: #fff1f5;
+
+    color: #743049;
+}
+
+
+/* =========================================================
+   BUTTON CLICK EFFECT
+   ========================================================= */
+
+.auth-buttons button:active {
+
+    transform:
+        scale(0.97);
+}
+
+
+/* =========================================================
+   MOBILE MODAL
+   ========================================================= */
+
+@media (max-width: 520px) {
+
+    .auth-modal {
+
+        padding: 25px 20px;
+
+        border-radius: 18px;
+    }
+
+
+    .auth-two-column {
+
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+
+    .auth-header h2 {
+
+        font-size: 24px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE NAVBAR
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .auth-buttons {
+
+        gap: 6px;
+
+        margin-left: 6px;
+    }
+
+
+    .auth-buttons > button {
+
+        padding:
+            8px 13px;
+
+        font-size: 13px;
+    }
+
+
+    .customer-profile-btn {
+
+        padding:
+            8px 12px;
+
+        font-size: 13px;
+    }
+
+
+    .customer-dropdown {
+
+        right: 0;
+
+        width: 195px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .auth-buttons {
+
+        gap: 5px;
+    }
+
+
+    .auth-buttons > button {
+
+        padding:
+            7px 10px;
+
+        font-size: 12px;
+    }
+
+
+    .customer-profile-btn {
+
+        padding:
+            7px 10px;
+
+        font-size: 12px;
+    }
+
+
+    .customer-dropdown {
+
+        width: 185px;
+    }
+}

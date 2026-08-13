@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | Khushi Beauty Parlour</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff5f8,#fce4ec);padding:30px 15px}
+.card{width:100%;max-width:480px;background:#fff;border-radius:24px;padding:34px;box-shadow:0 18px 50px rgba(92,45,65,.16)}
+.brand{text-align:center;margin-bottom:25px}
+.icon{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f8d7e3;font-size:28px}
+h1{font-family:Georgia,serif;color:#7a3450;font-size:30px;margin-bottom:6px}
+.brand p{color:#777;font-size:14px}
+.group{margin-bottom:15px}
+label{display:block;margin-bottom:7px;color:#4b303b;font-size:14px;font-weight:600}
+input,select{width:100%;padding:13px 14px;border:1px solid #ead4dc;border-radius:12px;outline:none;background:#fffafb;color:#333;font-size:14px}
+input:focus,select:focus{border-color:#b85c7d;box-shadow:0 0 0 3px rgba(184,92,125,.1)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{width:100%;border:0;border-radius:13px;padding:14px;margin-top:8px;background:linear-gradient(135deg,#9b4668,#c76d91);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.message{text-align:center;margin-top:15px;font-size:14px;min-height:20px}
+.login{text-align:center;margin-top:20px;color:#777;font-size:14px}
+.login a{color:#9b4668;text-decoration:none;font-weight:700}
+@media(max-width:520px){.card{padding:25px 20px}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="brand">
+<div class="icon">✦</div>
+<h1>Khushi Beauty Parlour</h1>
+<p>Create your account and book your beauty experience.</p>
+</div>
+
+<form id="signupForm">
+<div class="group"><label>Full Name</label><input id="fullName" type="text" placeholder="Enter your full name" required></div>
+
+<div class="cols">
+<div class="group"><label>Phone</label><input id="phone" type="tel" placeholder="Enter phone number" required></div>
+<div class="group"><label>Gender</label><select id="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+</div>
+
+<div class="group"><label>Email</label><input id="email" type="email" placeholder="Enter your email" required></div>
+<div class="group"><label>Password</label><input id="password" type="password" placeholder="Create a password" required></div>
+<div class="group"><label>Date of Birth</label><input id="dob" type="date"></div>
+<div class="group"><label>Address</label><input id="address" type="text" placeholder="Enter your address"></div>
+
+<button type="submit">Create My Account</button>
+<div id="message" class="message"></div>
+</form>
+
+<div class="login">Already have an account? <a href="#">Login</a></div>
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", async function(e){
+e.preventDefault();
+
+const customerData={
+fullName:document.getElementById("fullName").value.trim(),
+phone:document.getElementById("phone").value.trim(),
+email:document.getElementById("email").value.trim(),
+passwordHash:document.getElementById("password").value,
+address:document.getElementById("address").value.trim() || null,
+gender:document.getElementById("gender").value || null,
+dateOfBirth:document.getElementById("dob").value || null,
+profileImage:null,
+active:true
+};
+
+const message=document.getElementById("message");
+message.textContent="Creating your account...";
+
+try{
+const response=await fetch("http://localhost:8080/api/customers",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(customerData)
+});
+const data=await response.json();
+
+if(!response.ok) throw new Error(data.message || "Unable to create account.");
+
+message.textContent="Account created successfully! Customer ID: "+data.customerId;
+document.getElementById("signupForm").reset();
+}catch(error){
+console.error(error);
+message.textContent="Could not create account. Make sure Spring Boot is running.";
+}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Khushi Beauty Parlour</title>
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         TOP NAVBAR
+    ====================================================== -->
+
+    <header class="topbar">
+
+        <div class="brand-area">
+
+            <button id="mobileMenuBtn" class="mobile-menu-btn">
+                ☰
+            </button>
+
+            <a href="index.html" class="brand">
+                <span>KHUSHI</span>
+                BEAUTY PARLOUR
+            </a>
+
+        </div>
+
+
+        <div class="top-actions">
+
+            <button class="top-icon-btn" title="Notifications">
+                ♡
+            </button>
+
+            <button class="top-icon-btn" title="Help">
+                ?
+            </button>
+
+
+            <div class="top-profile">
+
+                <div
+                    class="top-avatar-wrapper"
+                    id="topAvatarWrapper">
+
+                    <img
+                        id="topImg"
+                        src=""
+                        alt="Customer">
+
+                </div>
+
+                <div class="top-profile-info">
+
+                    <strong id="topName">
+                        Customer
+                    </strong>
+
+                    <small>
+                        Customer
+                    </small>
+
+                </div>
+
+                <span class="top-arrow">
+                    ▾
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         PAGE WRAPPER
+    ====================================================== -->
+
+    <div class="dashboard-wrapper">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+
+            <div class="side-profile">
+
+                <div class="side-avatar-wrapper">
+
+                    <img
+                        id="sideImg"
+                        src=""
+                        alt="Profile Image"
+                        class="profile-click-image">
+
+                    <button
+                        type="button"
+                        id="cameraBtn"
+                        class="camera-btn"
+                        title="Change profile picture">
+
+                        📷
+
+                    </button>
+
+                    <input
+                        type="file"
+                        id="profileImageInput"
+                        accept="image/*"
+                        hidden>
+
+                </div>
+
+
+                <h2 id="sideName">
+                    Customer
+                </h2>
+
+                <span class="customer-badge">
+                    ✦ Customer
+                </span>
+
+            </div>
+
+
+            <!-- SIDEBAR NAVIGATION -->
+
+            <nav class="sidebar-nav">
+
+
+                <button
+                    class="nav-item active"
+                    data-page="dashboard">
+
+                    <span class="nav-icon">
+                        ⌂
+                    </span>
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="bookings">
+
+                    <span class="nav-icon">
+                        ▣
+                    </span>
+
+                    <span>
+                        My Bookings
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="payments">
+
+                    <span class="nav-icon">
+                        ₹
+                    </span>
+
+                    <span>
+                        My Payments
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="support">
+
+                    <span class="nav-icon">
+                        ?
+                    </span>
+
+                    <span>
+                        Help & Support
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="profile">
+
+                    <span class="nav-icon">
+                        ♙
+                    </span>
+
+                    <span>
+                        My Profile
+                    </span>
+
+                </button>
+
+
+                <div class="sidebar-divider"></div>
+
+
+                <button
+                    id="logout"
+                    class="nav-item logout-item">
+
+                    <span class="nav-icon">
+                        ↪
+                    </span>
+
+                    <span>
+                        Logout
+                    </span>
+
+                </button>
+
+            </nav>
+
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="sidebar-footer">
+
+                <span>Khushi Beauty Parlour</span>
+
+                <small>
+                    Your beauty, our care ❤️
+                </small>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- LOADING -->
+
+            <div id="loading" class="loading-screen">
+
+                <div class="loader"></div>
+
+                <p>
+                    Loading your profile...
+                </p>
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div
+                id="error"
+                class="error-box hide">
+            </div>
+
+
+            <!-- APP -->
+
+            <div
+                id="app"
+                class="hide">
+
+
+                <!-- =========================================
+                     DASHBOARD
+                ========================================== -->
+
+                <section
+                    id="dashboard"
+                    class="page">
+
+
+                    <!-- WELCOME -->
+
+                    <div class="welcome-card">
+
+                        <div class="welcome-content">
+
+                            <span class="section-tag">
+                                CUSTOMER DASHBOARD
+                            </span>
+
+                            <p class="welcome-small">
+                                Welcome back,
+                            </p>
+
+                            <h1 id="welcome">
+                                Customer 👋
+                            </h1>
+
+                            <p class="welcome-description">
+                                Here's your account overview.
+                                Manage your bookings, payments and profile from here.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            class="primary-outline-btn"
+                            data-page="profile">
+
+                            ♙
+                            Edit Profile
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- STAT CARDS -->
+
+                    <div class="stats-grid">
+
+
+                        <article class="stat-card pink-card">
+
+                            <div class="stat-icon">
+                                ▣
+                            </div>
+
+                            <div>
+                                <span>
+                                    Total Bookings
+                                </span>
+
+                                <strong id="totalBookings">
+                                    0
+                                </strong>
+
+                                <button data-page="bookings">
+                                    View all →
+                                </button>
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card blue-card">
+
+                            <div class="stat-icon">
+                                ◷
+                            </div>
+
+                            <div>
+                                <span>
+                                    Upcoming Appointments
+                                </span>
+
+                                <strong id="upcomingCount">
+                                    0
+                                </strong>
+
+                                <button data-page="bookings">
+                                    View all →
+                                </button>
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card yellow-card">
+
+                            <div class="stat-icon">
+                                ₹
+                            </div>
+
+                            <div>
+                                <span>
+                                    Total Spent
+                                </span>
+
+                                <strong id="spent">
+                                    ₹0
+                                </strong>
+
+                                <button data-page="payments">
+                                    Payment history →
+                                </button>
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card green-card">
+
+                            <div class="stat-icon">
+                                ★
+                            </div>
+
+                            <div>
+                                <span>
+                                    Customer Status
+                                </span>
+
+                                <strong id="since">
+                                    Active
+                                </strong>
+
+                                <small>
+                                    Account
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- DASHBOARD TWO COLUMNS -->
+
+                    <div class="dashboard-grid">
+
+
+                        <!-- UPCOMING -->
+
+                        <div class="content-card">
+
+                            <div class="card-header">
+
+                                <div>
+                                    <span class="card-label">
+                                        APPOINTMENT
+                                    </span>
+
+                                    <h2>
+                                        Upcoming Appointment
+                                    </h2>
+
+                                </div>
+
+                                <button data-page="bookings">
+                                    View all
+                                </button>
+
+                            </div>
+
+                            <div id="upcoming">
+                            </div>
+
+                        </div>
+
+
+                        <!-- ACTIVITY -->
+
+                        <div class="content-card">
+
+                            <div class="card-header">
+
+                                <div>
+                                    <span class="card-label">
+                                        ACTIVITY
+                                    </span>
+
+                                    <h2>
+                                        Recent Activity
+                                    </h2>
+
+                                </div>
+
+                                <button data-page="payments">
+                                    View all
+                                </button>
+
+                            </div>
+
+                            <div
+                                id="activity"
+                                class="activity-list">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OFFER -->
+
+                    <div class="offer-banner">
+
+                        <div>
+
+                            <span>
+                                ✨ Special Offer For You
+                            </span>
+
+                            <h3>
+                                Your next beauty experience awaits!
+                            </h3>
+
+                            <p>
+                                Book your next service with
+                                Khushi Beauty Parlour.
+                            </p>
+
+                        </div>
+
+                        <a href="index.html#services">
+                            Explore Services →
+                        </a>
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- =========================================
+                     BOOKINGS
+                ========================================== -->
+
+                <section
+                    id="bookings"
+                    class="page hide">
+
+                    <div class="page-title">
+
+                        <div>
+
+                            <span class="section-tag">
+                                MY BOOKINGS
+                            </span>
+
+                            <h1>
+                                Your Appointments
+                            </h1>
+
+                            <p>
+                                View and manage your beauty appointments.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="tabs">
+
+                        <button
+                            class="active"
+                            data-filter="ALL">
+
+                            All
+
+                        </button>
+
+                        <button data-filter="UPCOMING">
+                            Upcoming
+                        </button>
+
+                        <button data-filter="COMPLETED">
+                            Completed
+                        </button>
+
+                        <button data-filter="CANCELLED">
+                            Cancelled
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="bookingList"
+                        class="booking-list">
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     BOOKING DETAILS
+                ========================================== -->
+
+                <section
+                    id="bookingDetails"
+                    class="page hide">
+
+                    <div class="page-title">
+
+                        <span class="section-tag">
+                            BOOKING DETAILS
+                        </span>
+
+                        <h1>
+                            Appointment Details
+                        </h1>
+
+                    </div>
+
+                    <div
+                        id="bookingDetail"
+                        class="detail-card">
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     PAYMENTS
+                ========================================== -->
+
+                <section
+                    id="payments"
+                    class="page hide">
+
+                    <div class="page-title">
+
+                        <span class="section-tag">
+                            MY PAYMENTS
+                        </span>
+
+                        <h1>
+                            Payment History
+                        </h1>
+
+                        <p>
+                            Track your payments and transactions.
+                        </p>
+
+                    </div>
+
+
+                    <div class="tabs">
+
+                        <button
+                            class="active"
+                            data-pfilter="ALL">
+
+                            All
+
+                        </button>
+
+                        <button data-pfilter="SUCCESS">
+                            Paid
+                        </button>
+
+                        <button data-pfilter="PENDING">
+                            Pending
+                        </button>
+
+                        <button data-pfilter="REFUNDED">
+                            Refunded
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="paymentList"
+                        class="payment-list">
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     PAYMENT DETAILS
+                ========================================== -->
+
+                <section
+                    id="paymentDetails"
+                    class="page hide">
+
+                    <div class="page-title">
+
+                        <span class="section-tag">
+                            PAYMENT DETAILS
+                        </span>
+
+                        <h1>
+                            Transaction Details
+                        </h1>
+
+                    </div>
+
+                    <div
+                        id="paymentDetail"
+                        class="detail-card">
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     SUPPORT
+                ========================================== -->
+
+                <section
+                    id="support"
+                    class="page hide">
+
+                    <div class="page-title">
+
+                        <span class="section-tag">
+                            HELP & SUPPORT
+                        </span>
+
+                        <h1>
+                            How Can We Help?
+                        </h1>
+
+                        <p>
+                            We're always here to help you.
+                        </p>
+
+                    </div>
+
+
+                    <div class="support-grid">
+
+
+                        <a
+                            href="tel:+919410448040"
+                            class="support-card">
+
+                            <div class="support-icon">
+                                ☎
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Contact Us
+                                </h3>
+
+                                <p>
+                                    Call us for booking or service help.
+                                </p>
+
+                            </div>
+
+                        </a>
+
+
+                        <a
+                            href="index.html#faq"
+                            class="support-card">
+
+                            <div class="support-icon">
+                                ?
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    FAQs
+                                </h3>
+
+                                <p>
+                                    Find answers to common questions.
+                                </p>
+
+                            </div>
+
+                        </a>
+
+
+                        <button
+                            id="ticket"
+                            class="support-card">
+
+                            <div class="support-icon">
+                                ⚙
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Support Request
+                                </h3>
+
+                                <p>
+                                    Send us a message about any issue.
+                                </p>
+
+                            </div>
+
+                        </button>
+
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     PROFILE
+                ========================================== -->
+
+                <section
+                    id="profile"
+                    class="page hide">
+
+
+                    <div class="page-title">
+
+                        <span class="section-tag">
+                            MY PROFILE
+                        </span>
+
+                        <h1>
+                            Personal Information
+                        </h1>
+
+                        <p>
+                            Manage your Khushi Beauty Parlour account.
+                        </p>
+
+                    </div>
+
+
+                    <div class="profile-card">
+
+
+                        <!-- PROFILE PHOTO -->
+
+                        <div class="profile-photo-section">
+
+
+                            <div class="large-avatar-wrapper">
+
+                                <img
+                                    id="profileImg"
+                                    src=""
+                                    alt="Profile Image"
+                                    class="profile-click-image">
+
+                                <button
+                                    id="profileCameraBtn"
+                                    class="camera-btn large-camera"
+                                    type="button">
+
+                                    📷
+
+                                </button>
+
+                            </div>
+
+
+                            <h2 id="profileName">
+                                Customer
+                            </h2>
+
+                            <span class="profile-role">
+                                ✦ Khushi Beauty Parlour Customer
+                            </span>
+
+
+                            <p class="photo-hint">
+                                Click photo to view
+                                <br>
+                                Click camera to change
+                            </p>
+
+
+                        </div>
+
+
+                        <!-- PROFILE INFORMATION -->
+
+                        <div class="profile-information">
+
+
+                            <div class="profile-info-header">
+
+                                <div>
+
+                                    <span class="card-label">
+                                        ACCOUNT INFORMATION
+                                    </span>
+
+                                    <h2>
+                                        Your Details
+                                    </h2>
+
+                                </div>
+
+                                <button
+                                    id="edit"
+                                    class="primary-btn">
+
+                                    Edit Profile
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="fields">
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        id="pName"
+                                        readonly>
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        id="pEmail"
+                                        readonly>
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Phone Number
+                                    </label>
+
+                                    <input
+                                        id="pPhone"
+                                        readonly>
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Date of Birth
+                                    </label>
+
+                                    <input
+                                        id="pDob"
+                                        readonly>
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label>
+                                        Gender
+                                    </label>
+
+                                    <input
+                                        id="pGender"
+                                        readonly>
+
+                                </div>
+
+
+                                <div class="field full">
+
+                                    <label>
+                                        Address
+                                    </label>
+
+                                    <input
+                                        id="pAddress"
+                                        readonly>
+
+                                </div>
+
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================================
+         IMAGE FULLSCREEN VIEWER
+    ====================================================== -->
+
+    <div
+        id="imageViewer"
+        class="image-viewer hide">
+
+
+        <button
+            id="closeImageViewer"
+            class="image-viewer-close">
+
+            ×
+
+        </button>
+
+
+        <div class="image-viewer-content">
+
+            <img
+                id="fullProfileImage"
+                src=""
+                alt="Profile Image">
+
+            <p id="fullProfileName">
+                Customer
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         LOGOUT CONFIRMATION
+    ====================================================== -->
+
+    <div
+        id="logoutModal"
+        class="custom-modal hide">
+
+        <div class="custom-modal-box">
+
+            <div class="modal-icon">
+                👋
+            </div>
+
+            <h2>
+                Logout?
+            </h2>
+
+            <p>
+                Are you sure you want to logout from your account?
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    id="cancelLogout"
+                    class="modal-cancel">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    id="confirmLogout"
+                    class="modal-confirm">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="profile.js"></script>
+
+</body>
+
+</html>
